@@ -35,6 +35,9 @@ class Actor extends Module {
 	 */
 	public function display(): void {
 		$pager = new Pager('actor');
+
+		// Archived records are deleted from the admin's point of view
+		$pager->add_condition('archived', 'IS', null);
 		$pager->add_sort_permission('firstname');
 		$pager->add_sort_permission('lastname');
 		$pager->add_sort_permission('birth_date');
@@ -49,7 +52,9 @@ class Actor extends Module {
 			['field' => 'actor_role_id', 'type' => 'select', 'label' => 'Role', 'class' => 'Actor_Role'],
 			['field' => 'actor_functionality_id', 'type' => 'select', 'label' => 'Functionality', 'class' => 'Actor_Functionality'],
 			['field' => 'style_id', 'type' => 'select', 'label' => 'Style', 'class' => 'Style'],
-			['field' => 'created', 'type' => 'daterange', 'label' => 'Created'],
+			['field' => 'sgraffito_id', 'type' => 'multiselect', 'label' => 'Sgraffiti', 'class' => 'Sgraffito',
+				'join_table' => 'sgraffito_actor', 'join_remote_id' => 'actor_id', 'join_local_field' => 'actor.id',
+				'condition_field' => 'sgraffito_actor.sgraffito_id'],
 		]);
 
 		$pager->page();

@@ -5,7 +5,7 @@
 
 {% block header_breadcrumb %}
 	<li class="breadcrumb-item"><a href="/sgraffito">{% trans "Sgraffito" %}</a></li>
-	<li class="breadcrumb-item active" aria-current="page"><a href="#">{{ sgraffito.figurative_decorative|capitalize }} #{{ sgraffito.id }}</a></li>
+	<li class="breadcrumb-item active" aria-current="page"><a href="#">{{ sgraffito.get_display_name() }}</a></li>
 {% endblock header_breadcrumb %}
 
 {% block content %}
@@ -14,15 +14,15 @@
 	{% endif %}
 
 	{% if errors is defined and errors|length > 0 %}
-		{{ tabler.alert('danger', 'Please correct the following errors.'|trans, tabler.show_errors(errors), true) }}
+		{{ tabler.alert('danger', 'Please correct the fields marked in red.'|trans, '', true) }}
 	{% endif %}
 
 	<div class="row">
 		<div class="col-12 col-lg-6">
 			<form method="post" action="/sgraffito/detail?id={{ sgraffito.id }}">
-				<div class="card">
+				<div class="card mb-3">
 					<div class="card-header">
-						<h3 class="card-title">{% trans "Sgraffito" %} #{{ sgraffito.id }}</h3>
+						<h3 class="card-title">{{ sgraffito.get_display_name() }}</h3>
 					</div>
 					<div class="card-body">
 						{% include 'sgraffito/_fields.twig' %}
@@ -42,15 +42,13 @@
 				<div class="card-body">
 					<form method="post" action="/sgraffito/detail?id={{ sgraffito.id }}">
 						<div class="input-group mb-3">
-							<select name="add_building_id" class="form-select">
+							<select name="add_building_id" class="form-select" data-no-clear="1">
 								<option value="">-- {% trans "Select building" %} --</option>
 								{% for building in buildings %}
-									<option value="{{ building.id }}">
-										{% if building.name is not empty %}{{ building.name }}{% else %}{{ building.street }} {{ building.house_number }}, {{ building.city }}{% endif %}
-									</option>
+									<option value="{{ building.id }}">{{ building.get_option_label() }}</option>
 								{% endfor %}
 							</select>
-							<button type="submit" class="btn btn-primary">{% trans "Add" %}</button>
+							<button type="submit" class="btn btn-primary btn-centered-icon" title="{% trans "Add" %}">{{ tabler.icon('plus') }}</button>
 						</div>
 					</form>
 					{% if linked_buildings is not empty %}
@@ -60,9 +58,7 @@
 									{% for building in linked_buildings %}
 										<tr>
 											<td>
-												<a href="/building/detail?id={{ building.id }}">
-													{% if building.name is not empty %}{{ building.name }}{% else %}{{ building.street }} {{ building.house_number }}, {{ building.city }}{% endif %}
-												</a>
+												{{ tabler.building_name(building, '/building/detail?id=' ~ building.id) }}
 											</td>
 											<td class="w-1 text-end">
 												<button type="submit" name="remove_building_id" value="{{ building.id }}" class="btn btn-sm btn-ghost-danger" title="{% trans "Remove" %}">
@@ -87,13 +83,13 @@
 				<div class="card-body">
 					<form method="post" action="/sgraffito/detail?id={{ sgraffito.id }}">
 						<div class="input-group mb-3">
-							<select name="add_actor_id" class="form-select">
+							<select name="add_actor_id" class="form-select" data-no-clear="1">
 								<option value="">-- {% trans "Select actor" %} --</option>
 								{% for actor in actors %}
-									<option value="{{ actor.id }}">{{ actor.firstname }} {{ actor.lastname }}</option>
+									<option value="{{ actor.id }}">{{ actor.get_option_label() }}</option>
 								{% endfor %}
 							</select>
-							<button type="submit" class="btn btn-primary">{% trans "Add" %}</button>
+							<button type="submit" class="btn btn-primary btn-centered-icon" title="{% trans "Add" %}">{{ tabler.icon('plus') }}</button>
 						</div>
 					</form>
 					{% if linked_actors is not empty %}
@@ -103,7 +99,7 @@
 									{% for actor in linked_actors %}
 										<tr>
 											<td>
-												<a href="/actor/detail?id={{ actor.id }}">{{ actor.firstname }} {{ actor.lastname }}</a>
+												{{ tabler.actor_name(actor, '/actor/detail?id=' ~ actor.id) }}
 											</td>
 											<td class="w-1 text-end">
 												<button type="submit" name="remove_actor_id" value="{{ actor.id }}" class="btn btn-sm btn-ghost-danger" title="{% trans "Remove" %}">

@@ -1,0 +1,721 @@
+# .po file for project "admin" in Dutch
+
+msgid ""
+msgstr ""
+"Project-Id-Version: admin-nl.1798031614\n"
+"PO-Revision-Date: 2026-12-23 14:13+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: nl\n"
+
+msgid "A catalogue of Belgian sgraffiti, their makers, buildings and condition."
+msgstr "Een catalogus van Belgische sgraffiti, hun makers, gebouwen en staat."
+
+msgid "Actor functionalities"
+msgstr "Actorfuncties"
+
+msgid "Actor functionality"
+msgstr "Actorfunctie"
+
+msgid "Actor role"
+msgstr "Actorrol"
+
+msgid "Actor roles"
+msgstr "Actorrollen"
+
+msgid "Actors"
+msgstr "Actoren"
+
+msgid "Add"
+msgstr "Toevoegen"
+
+msgid "Add actor"
+msgstr "Actor toevoegen"
+
+msgid "Add actor functionality"
+msgstr "Actorfunctie toevoegen"
+
+msgid "Add actor role"
+msgstr "Actorrol toevoegen"
+
+msgid "Add application method"
+msgstr "Aanbrengmethode toevoegen"
+
+msgid "Add building"
+msgstr "Gebouw toevoegen"
+
+msgid "Add building type"
+msgstr "Gebouwtype toevoegen"
+
+msgid "Add condition"
+msgstr "Staat toevoegen"
+
+msgid "Add placement"
+msgstr "Plaatsing toevoegen"
+
+msgid "Add province"
+msgstr "Provincie toevoegen"
+
+msgid "Add sgraffito"
+msgstr "Sgraffito toevoegen"
+
+msgid "Add style"
+msgstr "Stijl toevoegen"
+
+msgid "Add theme"
+msgstr "Thema toevoegen"
+
+msgid "Add user"
+msgstr "Gebruiker toevoegen"
+
+msgid "Address visibility"
+msgstr "Zichtbaarheid adres"
+
+msgid "Admin"
+msgstr "Beheerder"
+
+msgid "Administrator"
+msgstr "Beheerder"
+
+msgid "All sgraffiti"
+msgstr "Alle sgraffiti"
+
+msgid "Application method"
+msgstr "Aanbrengmethode"
+
+msgid "Application methods"
+msgstr "Aanbrengmethodes"
+
+msgid "Are you sure you want to delete this record?"
+msgstr "Weet je zeker dat je dit record wil verwijderen?"
+
+msgid "Awaiting attention"
+msgstr "Wacht op aandacht"
+
+msgid "Back to sign in"
+msgstr "Terug naar aanmelden"
+
+msgid "Birth date"
+msgstr "Geboortedatum"
+
+msgid "Browse collection"
+msgstr "Collectie verkennen"
+
+msgid "Build year"
+msgstr "Bouwjaar"
+
+msgid "Building type"
+msgstr "Gebouwtype"
+
+msgid "Building types"
+msgstr "Gebouwtypes"
+
+msgid "Buildings"
+msgstr "Gebouwen"
+
+msgid "By condition"
+msgstr "Per staat"
+
+msgid "By province"
+msgstr "Per provincie"
+
+msgid "By style"
+msgstr "Per stijl"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Choose a new password"
+msgstr "Kies een nieuw wachtwoord"
+
+msgid "City"
+msgstr "Stad"
+
+msgid "Condition"
+msgstr "Staat"
+
+msgid "Coordinates"
+msgstr "Coördinaten"
+
+msgid "Country"
+msgstr "Land"
+
+msgid "Create"
+msgstr "Aanmaken"
+
+msgid "Create actor"
+msgstr "Actor aanmaken"
+
+msgid "Create actor functionality"
+msgstr "Actorfunctie aanmaken"
+
+msgid "Create actor role"
+msgstr "Actorrol aanmaken"
+
+msgid "Create application method"
+msgstr "Aanbrengmethode aanmaken"
+
+msgid "Create building"
+msgstr "Gebouw aanmaken"
+
+msgid "Create building type"
+msgstr "Gebouwtype aanmaken"
+
+msgid "Create condition"
+msgstr "Staat aanmaken"
+
+msgid "Create placement"
+msgstr "Plaatsing aanmaken"
+
+msgid "Create province"
+msgstr "Provincie aanmaken"
+
+msgid "Create sgraffito"
+msgstr "Sgraffito aanmaken"
+
+msgid "Create style"
+msgstr "Stijl aanmaken"
+
+msgid "Create theme"
+msgstr "Thema aanmaken"
+
+msgid "Create user"
+msgstr "Gebruiker aanmaken"
+
+msgid "Created"
+msgstr "Aangemaakt"
+
+msgid "Customer"
+msgstr "Klant"
+
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Death date"
+msgstr "Sterfdatum"
+
+msgid "Decorative"
+msgstr "Decoratief"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Description (EN)"
+msgstr "Beschrijving (EN)"
+
+msgid "Description (FR)"
+msgstr "Beschrijving (FR)"
+
+msgid "Description (NL)"
+msgstr "Beschrijving (NL)"
+
+msgid "Drop image here or click to upload"
+msgstr "Sleep hier een afbeelding of klik om te uploaden"
+
+msgid "Drop images here or click to upload"
+msgstr "Sleep hier afbeeldingen of klik om te uploaden"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "E-mail address"
+msgstr "E-mailadres"
+
+msgid "Edit actor"
+msgstr "Actor bewerken"
+
+msgid "Edit actor functionality"
+msgstr "Actorfunctie bewerken"
+
+msgid "Edit actor role"
+msgstr "Actorrol bewerken"
+
+msgid "Edit application method"
+msgstr "Aanbrengmethode bewerken"
+
+msgid "Edit building"
+msgstr "Gebouw bewerken"
+
+msgid "Edit building type"
+msgstr "Gebouwtype bewerken"
+
+msgid "Edit condition"
+msgstr "Staat bewerken"
+
+msgid "Edit placement"
+msgstr "Plaatsing bewerken"
+
+msgid "Edit province"
+msgstr "Provincie bewerken"
+
+msgid "Edit sgraffito"
+msgstr "Sgraffito bewerken"
+
+msgid "Edit style"
+msgstr "Stijl bewerken"
+
+msgid "Edit theme"
+msgstr "Thema bewerken"
+
+msgid "Edit user"
+msgstr "Gebruiker bewerken"
+
+msgid "Enter your e-mail address and you will receive a link to choose a new password."
+msgstr "Vul je e-mailadres in en je ontvangt een link om een nieuw wachtwoord te kiezen."
+
+msgid "European"
+msgstr "Europees"
+
+msgid "European countries"
+msgstr "Europese landen"
+
+msgid "Expiration date"
+msgstr "Vervaldatum"
+
+msgid "Figurative"
+msgstr "Figuratief"
+
+msgid "Figurative / Decorative"
+msgstr "Figuratief / Decoratief"
+
+msgid "First name"
+msgstr "Voornaam"
+
+msgid "Firstname"
+msgstr "Voornaam"
+
+msgid "Forgot password"
+msgstr "Wachtwoord vergeten"
+
+msgid "Forgot password?"
+msgstr "Wachtwoord vergeten?"
+
+msgid "From"
+msgstr "Van"
+
+msgid "Functionality"
+msgstr "Functie"
+
+msgid "Gallery"
+msgstr "Galerij"
+
+msgid "General objects"
+msgstr "Algemene objecten"
+
+msgid "Heritage Catalogue"
+msgstr "Erfgoedcatalogus"
+
+msgid "Home"
+msgstr "Start"
+
+msgid "House number"
+msgstr "Huisnummer"
+
+msgid "Identifier"
+msgstr "Identificatie"
+
+msgid "If that e-mail address belongs to an account, a reset link has been sent."
+msgstr "Als dat e-mailadres bij een account hoort, is er een herstellink verstuurd."
+
+msgid "Invalid e-mail or password."
+msgstr "Ongeldig e-mailadres of wachtwoord."
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Last name"
+msgstr "Achternaam"
+
+msgid "Lastname"
+msgstr "Achternaam"
+
+msgid "Latitude"
+msgstr "Breedtegraad"
+
+msgid "Leave empty to keep the current password."
+msgstr "Laat leeg om het huidige wachtwoord te behouden."
+
+msgid "Link selected sgraffiti"
+msgstr "Geselecteerde sgraffiti koppelen"
+
+msgid "Link sgraffiti"
+msgstr "Sgraffiti koppelen"
+
+msgid "Location"
+msgstr "Locatie"
+
+msgid "Locations"
+msgstr "Locaties"
+
+msgid "Log out"
+msgstr "Afmelden"
+
+msgid "Longitude"
+msgstr "Lengtegraad"
+
+msgid "Manage"
+msgstr "Beheren"
+
+msgid "Name"
+msgstr "Naam"
+
+msgid "Name (EN)"
+msgstr "Naam (EN)"
+
+msgid "Name (FR)"
+msgstr "Naam (FR)"
+
+msgid "Name (NL)"
+msgstr "Naam (NL)"
+
+msgid "New actor"
+msgstr "Nieuwe actor"
+
+msgid "New actor functionality"
+msgstr "Nieuwe actorfunctie"
+
+msgid "New actor role"
+msgstr "Nieuwe actorrol"
+
+msgid "New application method"
+msgstr "Nieuwe aanbrengmethode"
+
+msgid "New building"
+msgstr "Nieuw gebouw"
+
+msgid "New building type"
+msgstr "Nieuw gebouwtype"
+
+msgid "New condition"
+msgstr "Nieuwe staat"
+
+msgid "New password"
+msgstr "Nieuw wachtwoord"
+
+msgid "New placement"
+msgstr "Nieuwe plaatsing"
+
+msgid "New province"
+msgstr "Nieuwe provincie"
+
+msgid "New sgraffito"
+msgstr "Nieuwe sgraffito"
+
+msgid "New style"
+msgstr "Nieuwe stijl"
+
+msgid "New theme"
+msgstr "Nieuw thema"
+
+msgid "New user"
+msgstr "Nieuwe gebruiker"
+
+msgid "No"
+msgstr "Nee"
+
+msgid "No actors linked to this sgraffito yet."
+msgstr "Nog geen actoren gekoppeld aan deze sgraffito."
+
+msgid "No buildings linked to this sgraffito yet."
+msgstr "Nog geen gebouwen gekoppeld aan deze sgraffito."
+
+msgid "No conditions defined yet."
+msgstr "Nog geen staten gedefinieerd."
+
+msgid "No gallery pictures yet."
+msgstr "Nog geen afbeeldingen in de galerij."
+
+msgid "No provinces defined yet."
+msgstr "Nog geen provincies gedefinieerd."
+
+msgid "No sgraffiti linked to this actor yet."
+msgstr "Nog geen sgraffiti gekoppeld aan deze actor."
+
+msgid "No sgraffiti linked to this building yet."
+msgstr "Nog geen sgraffiti gekoppeld aan dit gebouw."
+
+msgid "No sgraffiti recorded yet."
+msgstr "Nog geen sgraffiti geregistreerd."
+
+msgid "No styles defined yet."
+msgstr "Nog geen stijlen gedefinieerd."
+
+msgid "None selected"
+msgstr "Niets geselecteerd"
+
+msgid "Notes (EN)"
+msgstr "Notities (EN)"
+
+msgid "Notes (FR)"
+msgstr "Notities (FR)"
+
+msgid "Notes (NL)"
+msgstr "Notities (NL)"
+
+msgid "Nothing needs attention right now."
+msgstr "Er is momenteel niets dat aandacht nodig heeft."
+
+msgid "One language is shown at a time. All languages are saved together."
+msgstr "Er wordt één taal tegelijk getoond. Alle talen worden samen bewaard."
+
+msgid "Optional, filled in automatically from the address"
+msgstr "Optioneel, automatisch ingevuld op basis van het adres"
+
+msgid "Other countries"
+msgstr "Andere landen"
+
+msgid "Paid"
+msgstr "Betaald"
+
+msgid "Password"
+msgstr "Wachtwoord"
+
+msgid "Picture"
+msgstr "Afbeelding"
+
+msgid "Placement"
+msgstr "Plaatsing"
+
+msgid "Please correct the fields marked in red."
+msgstr "Corrigeer de velden die in het rood gemarkeerd zijn."
+
+msgid "Please enter a password."
+msgstr "Vul een wachtwoord in."
+
+msgid "Please enter a valid e-mail address."
+msgstr "Vul een geldig e-mailadres in."
+
+msgid "Profile"
+msgstr "Profiel"
+
+msgid "Province"
+msgstr "Provincie"
+
+msgid "Provinces"
+msgstr "Provincies"
+
+msgid "Recently added sgraffiti"
+msgstr "Recent toegevoegde sgraffiti"
+
+msgid "Remove"
+msgstr "Verwijderen"
+
+msgid "Repeat new password"
+msgstr "Herhaal het nieuwe wachtwoord"
+
+msgid "Reset to defaults"
+msgstr "Terug naar standaardwaarden"
+
+msgid "Rest of the world"
+msgstr "Rest van de wereld"
+
+msgid "result"
+msgstr "resultaat"
+
+msgid "results"
+msgstr "resultaten"
+
+msgid "Role"
+msgstr "Rol"
+
+msgid "Save"
+msgstr "Bewaren"
+
+msgid "Search"
+msgstr "Zoeken"
+
+msgid "Search a customer..."
+msgstr "Zoek een klant..."
+
+msgid "Search building type"
+msgstr "Zoek gebouwtype"
+
+msgid "Select actor"
+msgstr "Selecteer actor"
+
+msgid "Select application method"
+msgstr "Selecteer aanbrengmethode"
+
+msgid "Select building"
+msgstr "Selecteer gebouw"
+
+msgid "Select condition"
+msgstr "Selecteer staat"
+
+msgid "Select country"
+msgstr "Selecteer land"
+
+msgid "Select functionality"
+msgstr "Selecteer functie"
+
+msgid "Select placement"
+msgstr "Selecteer plaatsing"
+
+msgid "Select province"
+msgstr "Selecteer provincie"
+
+msgid "Select role"
+msgstr "Selecteer rol"
+
+msgid "Select style"
+msgstr "Selecteer stijl"
+
+msgid "Select theme"
+msgstr "Selecteer thema"
+
+msgid "Select type"
+msgstr "Selecteer type"
+
+msgid "Send reset link"
+msgstr "Herstellink versturen"
+
+msgid "Sgraffiti"
+msgstr "Sgraffiti"
+
+msgid "sgraffiti not in good condition"
+msgstr "sgraffiti niet in goede staat"
+
+msgid "Sgraffito"
+msgstr "Sgraffito"
+
+msgid "Sgraffito conditions"
+msgstr "Sgraffitostaten"
+
+msgid "Sgraffito placements"
+msgstr "Sgraffitoplaatsingen"
+
+msgid "Show description in the public front"
+msgstr "Beschrijving tonen op de publieke site"
+
+msgid "Show notes in the public front"
+msgstr "Notities tonen op de publieke site"
+
+msgid "Show the address in the public front"
+msgstr "Het adres tonen op de publieke site"
+
+msgid "Sign in"
+msgstr "Aanmelden"
+
+msgid "Sign in to the admin interface"
+msgstr "Meld je aan voor de beheerinterface"
+
+msgid "Store new password"
+msgstr "Nieuw wachtwoord bewaren"
+
+msgid "Street"
+msgstr "Straat"
+
+msgid "Style"
+msgstr "Stijl"
+
+msgid "Styles"
+msgstr "Stijlen"
+
+msgid "The actor functionality has been saved successfully."
+msgstr "De actorfunctie is bewaard."
+
+msgid "The actor has been saved successfully."
+msgstr "De actor is bewaard."
+
+msgid "The actor role has been saved successfully."
+msgstr "De actorrol is bewaard."
+
+msgid "The application method has been saved successfully."
+msgstr "De aanbrengmethode is bewaard."
+
+msgid "The building has been saved successfully."
+msgstr "Het gebouw is bewaard."
+
+msgid "The building type has been created successfully."
+msgstr "Het gebouwtype is aangemaakt."
+
+msgid "The building type has been saved successfully."
+msgstr "Het gebouwtype is bewaard."
+
+msgid "The condition has been saved successfully."
+msgstr "De staat is bewaard."
+
+msgid "The passwords do not match."
+msgstr "De wachtwoorden komen niet overeen."
+
+msgid "The placement has been saved successfully."
+msgstr "De plaatsing is bewaard."
+
+msgid "The province has been saved successfully."
+msgstr "De provincie is bewaard."
+
+msgid "The record has been deleted."
+msgstr "Het record is verwijderd."
+
+msgid "The session has been expired. Please try again."
+msgstr "De sessie is verlopen. Probeer opnieuw."
+
+msgid "The sgraffito has been saved successfully."
+msgstr "De sgraffito is bewaard."
+
+msgid "The style has been saved successfully."
+msgstr "De stijl is bewaard."
+
+msgid "The theme has been saved successfully."
+msgstr "Het thema is bewaard."
+
+msgid "The user has been saved successfully."
+msgstr "De gebruiker is bewaard."
+
+msgid "Theme"
+msgstr "Thema"
+
+msgid "Themes"
+msgstr "Thema's"
+
+msgid "This account does not have access to the admin interface."
+msgstr "Dit account heeft geen toegang tot de beheerinterface."
+
+msgid "This reset link is not valid anymore. Request a new one below."
+msgstr "Deze herstellink is niet meer geldig. Vraag hieronder een nieuwe aan."
+
+msgid "This user has access to the admin interface"
+msgstr "Deze gebruiker heeft toegang tot de beheerinterface"
+
+msgid "Till"
+msgstr "Tot"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Unpaid"
+msgstr "Onbetaald"
+
+msgid "Use the filters to narrow the list, then select one or more sgraffiti."
+msgstr "Gebruik de filters om de lijst te verfijnen en selecteer daarna een of meer sgraffiti."
+
+msgid "User"
+msgstr "Gebruiker"
+
+msgid "Users"
+msgstr "Gebruikers"
+
+msgid "View all"
+msgstr "Alles bekijken"
+
+msgid "Visibility"
+msgstr "Zichtbaarheid"
+
+msgid "Yes"
+msgstr "Ja"
+
+msgid "You are able to sign in now!"
+msgstr "Je kan je nu aanmelden!"
+
+msgid "Your new password was successfully stored."
+msgstr "Je nieuwe wachtwoord is bewaard."
+
+msgid "Your password"
+msgstr "Je wachtwoord"
+
+msgid "ZIP"
+msgstr "Postcode"

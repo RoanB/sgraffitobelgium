@@ -10,7 +10,7 @@
 {% block content %}
 
 	{% if env.sticky_session.message == 'archived' %}
-		{{ tabler.alert('info', 'The record has been archived.'|trans, '', true) }}
+		{{ tabler.alert('info', 'The record has been deleted.'|trans, '', true) }}
 	{% endif %}
 
     {% if env.sticky_session.message == 'created' %}
@@ -19,12 +19,12 @@
         {{ tabler.alert('danger', 'The session has been expired. Please try again.'|trans, '', true) }}
     {% endif %}
 		<div class="row row-cards">
-			<div id="filter-card" class="{% if env.session.advanced_search is empty or env.session.advanced_search == 'false' %} d-none {% endif %} col-lg-3  pull-right ">
+			<div id="filter-card" class="{% if pager_filters is empty or env.session.advanced_search is empty or env.session.advanced_search == 'false' %} d-none {% endif %} col-lg-3  pull-right ">
 				<div class="card">
 					<div class="card-header border-bottom" style="height: 60px">
 						<div class="d-flex">
 							<div class="text-secondary col-12">
-								<btn class="btn  btn-primary btn-sm" onclick="toggle_advanced(this)">{{ tabler.icon('adjustments-horizontal') }}</btn>
+								{% if pager_filters is not empty %}<btn class="btn btn-primary btn-sm btn-centered-icon" onclick="toggle_advanced(this)">{{ tabler.icon('adjustments-horizontal') }}</btn>{% endif %}
 								{% trans "Search" %}: <span class="text-muted fs-5">{{ pager.item_count }} {% trans 'results' %}</span>
 							</div>
 						</div>
@@ -33,7 +33,7 @@
 						<div class="card-body">
 							<label class="col-form-label py-0">{% trans "Search" %}</label>
 							<div class="mb-0">
-								<div class="mb-0">
+								<div class="mb-3">
 									<input type="text" name="search" class="form-control" placeholder="{% trans 'Search' %}" aria-label="{% trans "Search building type" %}" value="{{ pager.get_search() }}"/>
 								</div>
 							</div>
@@ -88,12 +88,12 @@
 			</div>
 
 		{% set conditions = pager.get_conditions() %}
-			<div class="{% if env.session.advanced_search == 'true' %} col-lg-9 {% else %} col-12 {% endif %}" id="result-card">
+			<div class="{% if pager_filters is not empty and env.session.advanced_search == 'true' %} col-lg-9 {% else %} col-12 {% endif %}" id="result-card">
 				<div class="card">
 					<div class="card-header border-bottom" style="height: 60px">
 						<div class="d-flex">
-							<div class="text-secondary col-12 {% if env.session.advanced_search == 'true' %} d-none {% endif %}" id="small-search" >
-							<btn class="btn btn-primary btn-sm" onclick="toggle_advanced(this)">{{ tabler.icon('adjustments-horizontal') }}</btn>
+							<div class="text-secondary col-12 {% if pager_filters is not empty and env.session.advanced_search == 'true' %} d-none {% endif %}" id="small-search" >
+							{% if pager_filters is not empty %}<btn class="btn btn-primary btn-sm btn-centered-icon" onclick="toggle_advanced(this)">{{ tabler.icon('adjustments-horizontal') }}</btn>{% endif %}
 								{% trans "Search" %}:
 								<div class="ms-2 d-inline-block">
 									<form method="post" action="/building/type">

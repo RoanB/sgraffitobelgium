@@ -37,6 +37,9 @@ class User extends Module {
 	 */
 	public function display(): void {
 		$pager = new Pager('user');
+
+		// Archived records are deleted from the admin's point of view
+		$pager->add_condition('archived', 'IS', null);
 		$pager->add_sort_permission('email');
 		$pager->add_sort_permission('firstname');
 		$pager->add_sort_permission('lastname');
@@ -49,7 +52,6 @@ class User extends Module {
 		// Typed filters
 		$pager_filters = \List_Filter::apply($pager, [
 			['field' => 'admin', 'type' => 'select', 'label' => 'Administrator', 'choices' => [1 => 'Yes', 0 => 'No']],
-			['field' => 'created', 'type' => 'daterange', 'label' => 'Created'],
 		]);
 
 		$pager->page();

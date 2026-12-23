@@ -1,0 +1,721 @@
+# .po file for project "admin" in French
+
+msgid ""
+msgstr ""
+"Project-Id-Version: admin-fr.1798031614\n"
+"PO-Revision-Date: 2026-12-23 14:13+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+
+msgid "A catalogue of Belgian sgraffiti, their makers, buildings and condition."
+msgstr "Un catalogue des sgraffites belges, de leurs auteurs, bâtiments et état."
+
+msgid "Actor functionalities"
+msgstr "Fonctionnalités d'acteur"
+
+msgid "Actor functionality"
+msgstr "Fonctionnalité d'acteur"
+
+msgid "Actor role"
+msgstr "Rôle d'acteur"
+
+msgid "Actor roles"
+msgstr "Rôles d'acteur"
+
+msgid "Actors"
+msgstr "Acteurs"
+
+msgid "Add"
+msgstr "Ajouter"
+
+msgid "Add actor"
+msgstr "Ajouter un acteur"
+
+msgid "Add actor functionality"
+msgstr "Ajouter une fonctionnalité d'acteur"
+
+msgid "Add actor role"
+msgstr "Ajouter un rôle d'acteur"
+
+msgid "Add application method"
+msgstr "Ajouter une méthode d'application"
+
+msgid "Add building"
+msgstr "Ajouter un bâtiment"
+
+msgid "Add building type"
+msgstr "Ajouter un type de bâtiment"
+
+msgid "Add condition"
+msgstr "Ajouter un état"
+
+msgid "Add placement"
+msgstr "Ajouter un emplacement"
+
+msgid "Add province"
+msgstr "Ajouter une province"
+
+msgid "Add sgraffito"
+msgstr "Ajouter un sgraffite"
+
+msgid "Add style"
+msgstr "Ajouter un style"
+
+msgid "Add theme"
+msgstr "Ajouter un thème"
+
+msgid "Add user"
+msgstr "Ajouter un utilisateur"
+
+msgid "Address visibility"
+msgstr "Visibilité de l'adresse"
+
+msgid "Admin"
+msgstr "Administrateur"
+
+msgid "Administrator"
+msgstr "Administrateur"
+
+msgid "All sgraffiti"
+msgstr "Tous les sgraffites"
+
+msgid "Application method"
+msgstr "Méthode d'application"
+
+msgid "Application methods"
+msgstr "Méthodes d'application"
+
+msgid "Are you sure you want to delete this record?"
+msgstr "Voulez-vous vraiment supprimer cet enregistrement ?"
+
+msgid "Awaiting attention"
+msgstr "En attente d'attention"
+
+msgid "Back to sign in"
+msgstr "Retour à la connexion"
+
+msgid "Birth date"
+msgstr "Date de naissance"
+
+msgid "Browse collection"
+msgstr "Parcourir la collection"
+
+msgid "Build year"
+msgstr "Année de construction"
+
+msgid "Building type"
+msgstr "Type de bâtiment"
+
+msgid "Building types"
+msgstr "Types de bâtiment"
+
+msgid "Buildings"
+msgstr "Bâtiments"
+
+msgid "By condition"
+msgstr "Par état"
+
+msgid "By province"
+msgstr "Par province"
+
+msgid "By style"
+msgstr "Par style"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Choose a new password"
+msgstr "Choisissez un nouveau mot de passe"
+
+msgid "City"
+msgstr "Ville"
+
+msgid "Condition"
+msgstr "État"
+
+msgid "Coordinates"
+msgstr "Coordonnées"
+
+msgid "Country"
+msgstr "Pays"
+
+msgid "Create"
+msgstr "Créer"
+
+msgid "Create actor"
+msgstr "Créer un acteur"
+
+msgid "Create actor functionality"
+msgstr "Créer une fonctionnalité d'acteur"
+
+msgid "Create actor role"
+msgstr "Créer un rôle d'acteur"
+
+msgid "Create application method"
+msgstr "Créer une méthode d'application"
+
+msgid "Create building"
+msgstr "Créer un bâtiment"
+
+msgid "Create building type"
+msgstr "Créer un type de bâtiment"
+
+msgid "Create condition"
+msgstr "Créer un état"
+
+msgid "Create placement"
+msgstr "Créer un emplacement"
+
+msgid "Create province"
+msgstr "Créer une province"
+
+msgid "Create sgraffito"
+msgstr "Créer un sgraffite"
+
+msgid "Create style"
+msgstr "Créer un style"
+
+msgid "Create theme"
+msgstr "Créer un thème"
+
+msgid "Create user"
+msgstr "Créer un utilisateur"
+
+msgid "Created"
+msgstr "Créé le"
+
+msgid "Customer"
+msgstr "Client"
+
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Death date"
+msgstr "Date de décès"
+
+msgid "Decorative"
+msgstr "Décoratif"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Description (EN)"
+msgstr "Description (EN)"
+
+msgid "Description (FR)"
+msgstr "Description (FR)"
+
+msgid "Description (NL)"
+msgstr "Description (NL)"
+
+msgid "Drop image here or click to upload"
+msgstr "Déposez une image ici ou cliquez pour téléverser"
+
+msgid "Drop images here or click to upload"
+msgstr "Déposez des images ici ou cliquez pour téléverser"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "E-mail address"
+msgstr "Adresse e-mail"
+
+msgid "Edit actor"
+msgstr "Modifier l'acteur"
+
+msgid "Edit actor functionality"
+msgstr "Modifier la fonctionnalité d'acteur"
+
+msgid "Edit actor role"
+msgstr "Modifier le rôle d'acteur"
+
+msgid "Edit application method"
+msgstr "Modifier la méthode d'application"
+
+msgid "Edit building"
+msgstr "Modifier le bâtiment"
+
+msgid "Edit building type"
+msgstr "Modifier le type de bâtiment"
+
+msgid "Edit condition"
+msgstr "Modifier l'état"
+
+msgid "Edit placement"
+msgstr "Modifier l'emplacement"
+
+msgid "Edit province"
+msgstr "Modifier la province"
+
+msgid "Edit sgraffito"
+msgstr "Modifier le sgraffite"
+
+msgid "Edit style"
+msgstr "Modifier le style"
+
+msgid "Edit theme"
+msgstr "Modifier le thème"
+
+msgid "Edit user"
+msgstr "Modifier l'utilisateur"
+
+msgid "Enter your e-mail address and you will receive a link to choose a new password."
+msgstr "Saisissez votre adresse e-mail et vous recevrez un lien pour choisir un nouveau mot de passe."
+
+msgid "European"
+msgstr "Européen"
+
+msgid "European countries"
+msgstr "Pays européens"
+
+msgid "Expiration date"
+msgstr "Date d'expiration"
+
+msgid "Figurative"
+msgstr "Figuratif"
+
+msgid "Figurative / Decorative"
+msgstr "Figuratif / Décoratif"
+
+msgid "First name"
+msgstr "Prénom"
+
+msgid "Firstname"
+msgstr "Prénom"
+
+msgid "Forgot password"
+msgstr "Mot de passe oublié"
+
+msgid "Forgot password?"
+msgstr "Mot de passe oublié ?"
+
+msgid "From"
+msgstr "Du"
+
+msgid "Functionality"
+msgstr "Fonctionnalité"
+
+msgid "Gallery"
+msgstr "Galerie"
+
+msgid "General objects"
+msgstr "Objets généraux"
+
+msgid "Heritage Catalogue"
+msgstr "Catalogue du patrimoine"
+
+msgid "Home"
+msgstr "Accueil"
+
+msgid "House number"
+msgstr "Numéro"
+
+msgid "Identifier"
+msgstr "Identifiant"
+
+msgid "If that e-mail address belongs to an account, a reset link has been sent."
+msgstr "Si cette adresse e-mail correspond à un compte, un lien de réinitialisation a été envoyé."
+
+msgid "Invalid e-mail or password."
+msgstr "Adresse e-mail ou mot de passe invalide."
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Last name"
+msgstr "Nom"
+
+msgid "Lastname"
+msgstr "Nom"
+
+msgid "Latitude"
+msgstr "Latitude"
+
+msgid "Leave empty to keep the current password."
+msgstr "Laissez vide pour conserver le mot de passe actuel."
+
+msgid "Link selected sgraffiti"
+msgstr "Lier les sgraffites sélectionnés"
+
+msgid "Link sgraffiti"
+msgstr "Lier des sgraffites"
+
+msgid "Location"
+msgstr "Localisation"
+
+msgid "Locations"
+msgstr "Lieux"
+
+msgid "Log out"
+msgstr "Se déconnecter"
+
+msgid "Longitude"
+msgstr "Longitude"
+
+msgid "Manage"
+msgstr "Gérer"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Name (EN)"
+msgstr "Nom (EN)"
+
+msgid "Name (FR)"
+msgstr "Nom (FR)"
+
+msgid "Name (NL)"
+msgstr "Nom (NL)"
+
+msgid "New actor"
+msgstr "Nouvel acteur"
+
+msgid "New actor functionality"
+msgstr "Nouvelle fonctionnalité d'acteur"
+
+msgid "New actor role"
+msgstr "Nouveau rôle d'acteur"
+
+msgid "New application method"
+msgstr "Nouvelle méthode d'application"
+
+msgid "New building"
+msgstr "Nouveau bâtiment"
+
+msgid "New building type"
+msgstr "Nouveau type de bâtiment"
+
+msgid "New condition"
+msgstr "Nouvel état"
+
+msgid "New password"
+msgstr "Nouveau mot de passe"
+
+msgid "New placement"
+msgstr "Nouvel emplacement"
+
+msgid "New province"
+msgstr "Nouvelle province"
+
+msgid "New sgraffito"
+msgstr "Nouveau sgraffite"
+
+msgid "New style"
+msgstr "Nouveau style"
+
+msgid "New theme"
+msgstr "Nouveau thème"
+
+msgid "New user"
+msgstr "Nouvel utilisateur"
+
+msgid "No"
+msgstr "Non"
+
+msgid "No actors linked to this sgraffito yet."
+msgstr "Aucun acteur lié à ce sgraffite pour le moment."
+
+msgid "No buildings linked to this sgraffito yet."
+msgstr "Aucun bâtiment lié à ce sgraffite pour le moment."
+
+msgid "No conditions defined yet."
+msgstr "Aucun état défini pour le moment."
+
+msgid "No gallery pictures yet."
+msgstr "Aucune image dans la galerie pour le moment."
+
+msgid "No provinces defined yet."
+msgstr "Aucune province définie pour le moment."
+
+msgid "No sgraffiti linked to this actor yet."
+msgstr "Aucun sgraffite lié à cet acteur pour le moment."
+
+msgid "No sgraffiti linked to this building yet."
+msgstr "Aucun sgraffite lié à ce bâtiment pour le moment."
+
+msgid "No sgraffiti recorded yet."
+msgstr "Aucun sgraffite enregistré pour le moment."
+
+msgid "No styles defined yet."
+msgstr "Aucun style défini pour le moment."
+
+msgid "None selected"
+msgstr "Aucune sélection"
+
+msgid "Notes (EN)"
+msgstr "Notes (EN)"
+
+msgid "Notes (FR)"
+msgstr "Notes (FR)"
+
+msgid "Notes (NL)"
+msgstr "Notes (NL)"
+
+msgid "Nothing needs attention right now."
+msgstr "Rien ne nécessite d'attention pour le moment."
+
+msgid "One language is shown at a time. All languages are saved together."
+msgstr "Une seule langue est affichée à la fois. Toutes les langues sont enregistrées ensemble."
+
+msgid "Optional, filled in automatically from the address"
+msgstr "Facultatif, rempli automatiquement à partir de l'adresse"
+
+msgid "Other countries"
+msgstr "Autres pays"
+
+msgid "Paid"
+msgstr "Payé"
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "Picture"
+msgstr "Image"
+
+msgid "Placement"
+msgstr "Emplacement"
+
+msgid "Please correct the fields marked in red."
+msgstr "Corrigez les champs marqués en rouge."
+
+msgid "Please enter a password."
+msgstr "Saisissez un mot de passe."
+
+msgid "Please enter a valid e-mail address."
+msgstr "Saisissez une adresse e-mail valide."
+
+msgid "Profile"
+msgstr "Profil"
+
+msgid "Province"
+msgstr "Province"
+
+msgid "Provinces"
+msgstr "Provinces"
+
+msgid "Recently added sgraffiti"
+msgstr "Sgraffites récemment ajoutés"
+
+msgid "Remove"
+msgstr "Retirer"
+
+msgid "Repeat new password"
+msgstr "Répétez le nouveau mot de passe"
+
+msgid "Reset to defaults"
+msgstr "Réinitialiser"
+
+msgid "Rest of the world"
+msgstr "Reste du monde"
+
+msgid "result"
+msgstr "résultat"
+
+msgid "results"
+msgstr "résultats"
+
+msgid "Role"
+msgstr "Rôle"
+
+msgid "Save"
+msgstr "Enregistrer"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Search a customer..."
+msgstr "Rechercher un client..."
+
+msgid "Search building type"
+msgstr "Rechercher un type de bâtiment"
+
+msgid "Select actor"
+msgstr "Sélectionner un acteur"
+
+msgid "Select application method"
+msgstr "Sélectionner une méthode d'application"
+
+msgid "Select building"
+msgstr "Sélectionner un bâtiment"
+
+msgid "Select condition"
+msgstr "Sélectionner un état"
+
+msgid "Select country"
+msgstr "Sélectionner un pays"
+
+msgid "Select functionality"
+msgstr "Sélectionner une fonctionnalité"
+
+msgid "Select placement"
+msgstr "Sélectionner un emplacement"
+
+msgid "Select province"
+msgstr "Sélectionner une province"
+
+msgid "Select role"
+msgstr "Sélectionner un rôle"
+
+msgid "Select style"
+msgstr "Sélectionner un style"
+
+msgid "Select theme"
+msgstr "Sélectionner un thème"
+
+msgid "Select type"
+msgstr "Sélectionner un type"
+
+msgid "Send reset link"
+msgstr "Envoyer le lien de réinitialisation"
+
+msgid "Sgraffiti"
+msgstr "Sgraffites"
+
+msgid "sgraffiti not in good condition"
+msgstr "sgraffites en mauvais état"
+
+msgid "Sgraffito"
+msgstr "Sgraffite"
+
+msgid "Sgraffito conditions"
+msgstr "États des sgraffites"
+
+msgid "Sgraffito placements"
+msgstr "Emplacements des sgraffites"
+
+msgid "Show description in the public front"
+msgstr "Afficher la description sur le site public"
+
+msgid "Show notes in the public front"
+msgstr "Afficher les notes sur le site public"
+
+msgid "Show the address in the public front"
+msgstr "Afficher l'adresse sur le site public"
+
+msgid "Sign in"
+msgstr "Se connecter"
+
+msgid "Sign in to the admin interface"
+msgstr "Connectez-vous à l'interface d'administration"
+
+msgid "Store new password"
+msgstr "Enregistrer le nouveau mot de passe"
+
+msgid "Street"
+msgstr "Rue"
+
+msgid "Style"
+msgstr "Style"
+
+msgid "Styles"
+msgstr "Styles"
+
+msgid "The actor functionality has been saved successfully."
+msgstr "La fonctionnalité d'acteur a été enregistrée."
+
+msgid "The actor has been saved successfully."
+msgstr "L'acteur a été enregistré."
+
+msgid "The actor role has been saved successfully."
+msgstr "Le rôle d'acteur a été enregistré."
+
+msgid "The application method has been saved successfully."
+msgstr "La méthode d'application a été enregistrée."
+
+msgid "The building has been saved successfully."
+msgstr "Le bâtiment a été enregistré."
+
+msgid "The building type has been created successfully."
+msgstr "Le type de bâtiment a été créé."
+
+msgid "The building type has been saved successfully."
+msgstr "Le type de bâtiment a été enregistré."
+
+msgid "The condition has been saved successfully."
+msgstr "L'état a été enregistré."
+
+msgid "The passwords do not match."
+msgstr "Les mots de passe ne correspondent pas."
+
+msgid "The placement has been saved successfully."
+msgstr "L'emplacement a été enregistré."
+
+msgid "The province has been saved successfully."
+msgstr "La province a été enregistrée."
+
+msgid "The record has been deleted."
+msgstr "L'enregistrement a été supprimé."
+
+msgid "The session has been expired. Please try again."
+msgstr "La session a expiré. Réessayez."
+
+msgid "The sgraffito has been saved successfully."
+msgstr "Le sgraffite a été enregistré."
+
+msgid "The style has been saved successfully."
+msgstr "Le style a été enregistré."
+
+msgid "The theme has been saved successfully."
+msgstr "Le thème a été enregistré."
+
+msgid "The user has been saved successfully."
+msgstr "L'utilisateur a été enregistré."
+
+msgid "Theme"
+msgstr "Thème"
+
+msgid "Themes"
+msgstr "Thèmes"
+
+msgid "This account does not have access to the admin interface."
+msgstr "Ce compte n'a pas accès à l'interface d'administration."
+
+msgid "This reset link is not valid anymore. Request a new one below."
+msgstr "Ce lien de réinitialisation n'est plus valide. Demandez-en un nouveau ci-dessous."
+
+msgid "This user has access to the admin interface"
+msgstr "Cet utilisateur a accès à l'interface d'administration"
+
+msgid "Till"
+msgstr "Au"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Unpaid"
+msgstr "Non payé"
+
+msgid "Use the filters to narrow the list, then select one or more sgraffiti."
+msgstr "Utilisez les filtres pour affiner la liste, puis sélectionnez un ou plusieurs sgraffites."
+
+msgid "User"
+msgstr "Utilisateur"
+
+msgid "Users"
+msgstr "Utilisateurs"
+
+msgid "View all"
+msgstr "Voir tout"
+
+msgid "Visibility"
+msgstr "Visibilité"
+
+msgid "Yes"
+msgstr "Oui"
+
+msgid "You are able to sign in now!"
+msgstr "Vous pouvez maintenant vous connecter !"
+
+msgid "Your new password was successfully stored."
+msgstr "Votre nouveau mot de passe a été enregistré."
+
+msgid "Your password"
+msgstr "Votre mot de passe"
+
+msgid "ZIP"
+msgstr "Code postal"

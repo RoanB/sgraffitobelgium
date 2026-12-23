@@ -16,7 +16,7 @@ class Create extends Module {
 	protected ?string $template = 'building/type/create.twig';
 
 	public function display(): void {
-		$building_type = new \Type();
+		$building_type = new \Building_Type();
 
 		if (isset($_POST['building_type'])) {
 			$data = $_POST['building_type'];

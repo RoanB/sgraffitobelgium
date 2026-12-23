@@ -21,13 +21,13 @@
 				{% for object_picture in object_pictures %}
 					<div class="col-auto">
 						<div class="position-relative">
-							<img src="/picture/show?id={{ object_picture.picture_id }}" class="img-thumbnail" style="max-height: 150px;" />
+							<img src="/picture/show?id={{ object_picture.picture_id }}&amp;size=160x160" class="img-thumbnail" style="max-height: 150px;" />
 							<form method="post" action="/picture/remove" class="position-absolute top-0 end-0 p-1">
 								<input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
 								<input type="hidden" name="object_picture_id" value="{{ object_picture.id }}" />
 								<input type="hidden" name="classname" value="{{ gallery_classname }}" />
 								<input type="hidden" name="object_id" value="{{ gallery_object.id }}" />
-								<button type="submit" class="btn btn-sm btn-danger">{{ tabler.icon('trash') }}</button>
+								<button type="submit" class="btn btn-sm btn-danger btn-centered-icon">{{ tabler.icon('trash') }}</button>
 							</form>
 						</div>
 					</div>
@@ -41,16 +41,37 @@
 
 <script>
 Dropzone.autoDiscover = false;
+var gallery_csrf_token = document.querySelector('meta[name="csrf-token"]').content;
 new Dropzone('#gallery-dropzone', {
-	url: '/picture/attach',
+	url: '/picture/upload',
 	paramName: 'file',
 	acceptedFiles: 'image/*',
 	dictDefaultMessage: '',
-	headers: {'X-Csrf-Token': document.querySelector('meta[name="csrf-token"]').content},
-	params: { classname: '{{ gallery_classname }}', object_id: {{ gallery_object.id }} },
+	headers: {'X-Csrf-Token': gallery_csrf_token},
 	init: function () {
-		this.on('success', function () {
-			location.reload();
+		this.on('success', function (file, response) {
+			// The file is uploaded first; attach it to the object afterwards
+			var body = new URLSearchParams();
+			body.append('csrf_token', gallery_csrf_token);
+			body.append('classname', '{{ gallery_classname }}');
+			body.append('object_id', '{{ gallery_object.id }}');
+			body.append('picture_id', response.picture_id);
+
+			fetch('/picture/attach', {
+				method: 'POST',
+				headers: {'X-Csrf-Token': gallery_csrf_token},
+				body: body
+			}).then(function (attach_response) {
+				return attach_response.json();
+			}).then(function (data) {
+				if (data.status === 'ok') {
+					location.reload();
+					return;
+				}
+				alert('Upload failed: ' + (data.error || 'unknown error'));
+			}).catch(function () {
+				alert('Upload failed');
+			});
 		});
 		this.on('error', function (file, message) {
 			alert('Upload failed: ' + (message.error || message));

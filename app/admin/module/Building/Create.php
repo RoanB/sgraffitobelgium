@@ -35,6 +35,12 @@ class Create extends Module {
 			$building->text_en_notes = $data['text_en_notes'];
 			$building->text_nl_notes = $data['text_nl_notes'];
 			$building->text_fr_notes = $data['text_fr_notes'];
+			$building->text_en_description = $data['text_en_description'] ?? '';
+			$building->text_nl_description = $data['text_nl_description'] ?? '';
+			$building->text_fr_description = $data['text_fr_description'] ?? '';
+			$building->notes_visible = isset($data['notes_visible']) ? 1 : 0;
+			$building->description_visible = isset($data['description_visible']) ? 1 : 0;
+			$building->address_visible = isset($data['address_visible']) ? 1 : 0;
 
 			$errors = \Validation::required($data, ['country_id']);
 
@@ -49,6 +55,11 @@ class Create extends Module {
 			if (empty($errors)) {
 				$building->save();
 				\Util::cancel_picture_expiration($data['picture_id']);
+
+				// Fill in coordinates from the address when they were left empty
+				if (trim((string) $building->latitude) === '' || trim((string) $building->longitude) === '') {
+					\Geocoder::apply_to_building($building);
+				}
 
 				Session::set_sticky('message', 'created');
 				Session::redirect('/building/detail?id=' . $building->id);

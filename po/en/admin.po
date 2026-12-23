@@ -1,0 +1,721 @@
+# .po file for project "admin" in English
+
+msgid ""
+msgstr ""
+"Project-Id-Version: admin-en.1798031613\n"
+"PO-Revision-Date: 2026-12-23 14:13+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgid "A catalogue of Belgian sgraffiti, their makers, buildings and condition."
+msgstr ""
+
+msgid "Actor functionalities"
+msgstr ""
+
+msgid "Actor functionality"
+msgstr ""
+
+msgid "Actor role"
+msgstr ""
+
+msgid "Actor roles"
+msgstr ""
+
+msgid "Actors"
+msgstr ""
+
+msgid "Add"
+msgstr ""
+
+msgid "Add actor"
+msgstr ""
+
+msgid "Add actor functionality"
+msgstr ""
+
+msgid "Add actor role"
+msgstr ""
+
+msgid "Add application method"
+msgstr ""
+
+msgid "Add building"
+msgstr ""
+
+msgid "Add building type"
+msgstr ""
+
+msgid "Add condition"
+msgstr ""
+
+msgid "Add placement"
+msgstr ""
+
+msgid "Add province"
+msgstr ""
+
+msgid "Add sgraffito"
+msgstr ""
+
+msgid "Add style"
+msgstr ""
+
+msgid "Add theme"
+msgstr ""
+
+msgid "Add user"
+msgstr ""
+
+msgid "Address visibility"
+msgstr ""
+
+msgid "Admin"
+msgstr ""
+
+msgid "Administrator"
+msgstr ""
+
+msgid "All sgraffiti"
+msgstr ""
+
+msgid "Application method"
+msgstr ""
+
+msgid "Application methods"
+msgstr ""
+
+msgid "Are you sure you want to delete this record?"
+msgstr ""
+
+msgid "Awaiting attention"
+msgstr ""
+
+msgid "Back to sign in"
+msgstr ""
+
+msgid "Birth date"
+msgstr ""
+
+msgid "Browse collection"
+msgstr ""
+
+msgid "Build year"
+msgstr ""
+
+msgid "Building type"
+msgstr ""
+
+msgid "Building types"
+msgstr ""
+
+msgid "Buildings"
+msgstr ""
+
+msgid "By condition"
+msgstr ""
+
+msgid "By province"
+msgstr ""
+
+msgid "By style"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Choose a new password"
+msgstr ""
+
+msgid "City"
+msgstr ""
+
+msgid "Condition"
+msgstr ""
+
+msgid "Coordinates"
+msgstr ""
+
+msgid "Country"
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "Create actor"
+msgstr ""
+
+msgid "Create actor functionality"
+msgstr ""
+
+msgid "Create actor role"
+msgstr ""
+
+msgid "Create application method"
+msgstr ""
+
+msgid "Create building"
+msgstr ""
+
+msgid "Create building type"
+msgstr ""
+
+msgid "Create condition"
+msgstr ""
+
+msgid "Create placement"
+msgstr ""
+
+msgid "Create province"
+msgstr ""
+
+msgid "Create sgraffito"
+msgstr ""
+
+msgid "Create style"
+msgstr ""
+
+msgid "Create theme"
+msgstr ""
+
+msgid "Create user"
+msgstr ""
+
+msgid "Created"
+msgstr ""
+
+msgid "Customer"
+msgstr ""
+
+msgid "Dashboard"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Death date"
+msgstr ""
+
+msgid "Decorative"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Description (EN)"
+msgstr ""
+
+msgid "Description (FR)"
+msgstr ""
+
+msgid "Description (NL)"
+msgstr ""
+
+msgid "Drop image here or click to upload"
+msgstr ""
+
+msgid "Drop images here or click to upload"
+msgstr ""
+
+msgid "E-mail"
+msgstr ""
+
+msgid "E-mail address"
+msgstr ""
+
+msgid "Edit actor"
+msgstr ""
+
+msgid "Edit actor functionality"
+msgstr ""
+
+msgid "Edit actor role"
+msgstr ""
+
+msgid "Edit application method"
+msgstr ""
+
+msgid "Edit building"
+msgstr ""
+
+msgid "Edit building type"
+msgstr ""
+
+msgid "Edit condition"
+msgstr ""
+
+msgid "Edit placement"
+msgstr ""
+
+msgid "Edit province"
+msgstr ""
+
+msgid "Edit sgraffito"
+msgstr ""
+
+msgid "Edit style"
+msgstr ""
+
+msgid "Edit theme"
+msgstr ""
+
+msgid "Edit user"
+msgstr ""
+
+msgid "Enter your e-mail address and you will receive a link to choose a new password."
+msgstr ""
+
+msgid "European"
+msgstr ""
+
+msgid "European countries"
+msgstr ""
+
+msgid "Expiration date"
+msgstr ""
+
+msgid "Figurative"
+msgstr ""
+
+msgid "Figurative / Decorative"
+msgstr ""
+
+msgid "First name"
+msgstr ""
+
+msgid "Firstname"
+msgstr ""
+
+msgid "Forgot password"
+msgstr ""
+
+msgid "Forgot password?"
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "Functionality"
+msgstr ""
+
+msgid "Gallery"
+msgstr ""
+
+msgid "General objects"
+msgstr ""
+
+msgid "Heritage Catalogue"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "House number"
+msgstr ""
+
+msgid "Identifier"
+msgstr ""
+
+msgid "If that e-mail address belongs to an account, a reset link has been sent."
+msgstr ""
+
+msgid "Invalid e-mail or password."
+msgstr ""
+
+msgid "Language"
+msgstr ""
+
+msgid "Last name"
+msgstr ""
+
+msgid "Lastname"
+msgstr ""
+
+msgid "Latitude"
+msgstr ""
+
+msgid "Leave empty to keep the current password."
+msgstr ""
+
+msgid "Link selected sgraffiti"
+msgstr ""
+
+msgid "Link sgraffiti"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "Locations"
+msgstr ""
+
+msgid "Log out"
+msgstr ""
+
+msgid "Longitude"
+msgstr ""
+
+msgid "Manage"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Name (EN)"
+msgstr ""
+
+msgid "Name (FR)"
+msgstr ""
+
+msgid "Name (NL)"
+msgstr ""
+
+msgid "New actor"
+msgstr ""
+
+msgid "New actor functionality"
+msgstr ""
+
+msgid "New actor role"
+msgstr ""
+
+msgid "New application method"
+msgstr ""
+
+msgid "New building"
+msgstr ""
+
+msgid "New building type"
+msgstr ""
+
+msgid "New condition"
+msgstr ""
+
+msgid "New password"
+msgstr ""
+
+msgid "New placement"
+msgstr ""
+
+msgid "New province"
+msgstr ""
+
+msgid "New sgraffito"
+msgstr ""
+
+msgid "New style"
+msgstr ""
+
+msgid "New theme"
+msgstr ""
+
+msgid "New user"
+msgstr ""
+
+msgid "No"
+msgstr ""
+
+msgid "No actors linked to this sgraffito yet."
+msgstr ""
+
+msgid "No buildings linked to this sgraffito yet."
+msgstr ""
+
+msgid "No conditions defined yet."
+msgstr ""
+
+msgid "No gallery pictures yet."
+msgstr ""
+
+msgid "No provinces defined yet."
+msgstr ""
+
+msgid "No sgraffiti linked to this actor yet."
+msgstr ""
+
+msgid "No sgraffiti linked to this building yet."
+msgstr ""
+
+msgid "No sgraffiti recorded yet."
+msgstr ""
+
+msgid "No styles defined yet."
+msgstr ""
+
+msgid "None selected"
+msgstr ""
+
+msgid "Notes (EN)"
+msgstr ""
+
+msgid "Notes (FR)"
+msgstr ""
+
+msgid "Notes (NL)"
+msgstr ""
+
+msgid "Nothing needs attention right now."
+msgstr ""
+
+msgid "One language is shown at a time. All languages are saved together."
+msgstr ""
+
+msgid "Optional, filled in automatically from the address"
+msgstr ""
+
+msgid "Other countries"
+msgstr ""
+
+msgid "Paid"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Picture"
+msgstr ""
+
+msgid "Placement"
+msgstr ""
+
+msgid "Please correct the fields marked in red."
+msgstr ""
+
+msgid "Please enter a password."
+msgstr ""
+
+msgid "Please enter a valid e-mail address."
+msgstr ""
+
+msgid "Profile"
+msgstr ""
+
+msgid "Province"
+msgstr ""
+
+msgid "Provinces"
+msgstr ""
+
+msgid "Recently added sgraffiti"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Repeat new password"
+msgstr ""
+
+msgid "Reset to defaults"
+msgstr ""
+
+msgid "Rest of the world"
+msgstr ""
+
+msgid "result"
+msgstr ""
+
+msgid "results"
+msgstr ""
+
+msgid "Role"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search a customer..."
+msgstr ""
+
+msgid "Search building type"
+msgstr ""
+
+msgid "Select actor"
+msgstr ""
+
+msgid "Select application method"
+msgstr ""
+
+msgid "Select building"
+msgstr ""
+
+msgid "Select condition"
+msgstr ""
+
+msgid "Select country"
+msgstr ""
+
+msgid "Select functionality"
+msgstr ""
+
+msgid "Select placement"
+msgstr ""
+
+msgid "Select province"
+msgstr ""
+
+msgid "Select role"
+msgstr ""
+
+msgid "Select style"
+msgstr ""
+
+msgid "Select theme"
+msgstr ""
+
+msgid "Select type"
+msgstr ""
+
+msgid "Send reset link"
+msgstr ""
+
+msgid "Sgraffiti"
+msgstr ""
+
+msgid "sgraffiti not in good condition"
+msgstr ""
+
+msgid "Sgraffito"
+msgstr ""
+
+msgid "Sgraffito conditions"
+msgstr ""
+
+msgid "Sgraffito placements"
+msgstr ""
+
+msgid "Show description in the public front"
+msgstr ""
+
+msgid "Show notes in the public front"
+msgstr ""
+
+msgid "Show the address in the public front"
+msgstr ""
+
+msgid "Sign in"
+msgstr ""
+
+msgid "Sign in to the admin interface"
+msgstr ""
+
+msgid "Store new password"
+msgstr ""
+
+msgid "Street"
+msgstr ""
+
+msgid "Style"
+msgstr ""
+
+msgid "Styles"
+msgstr ""
+
+msgid "The actor functionality has been saved successfully."
+msgstr ""
+
+msgid "The actor has been saved successfully."
+msgstr ""
+
+msgid "The actor role has been saved successfully."
+msgstr ""
+
+msgid "The application method has been saved successfully."
+msgstr ""
+
+msgid "The building has been saved successfully."
+msgstr ""
+
+msgid "The building type has been created successfully."
+msgstr ""
+
+msgid "The building type has been saved successfully."
+msgstr ""
+
+msgid "The condition has been saved successfully."
+msgstr ""
+
+msgid "The passwords do not match."
+msgstr ""
+
+msgid "The placement has been saved successfully."
+msgstr ""
+
+msgid "The province has been saved successfully."
+msgstr ""
+
+msgid "The record has been deleted."
+msgstr ""
+
+msgid "The session has been expired. Please try again."
+msgstr ""
+
+msgid "The sgraffito has been saved successfully."
+msgstr ""
+
+msgid "The style has been saved successfully."
+msgstr ""
+
+msgid "The theme has been saved successfully."
+msgstr ""
+
+msgid "The user has been saved successfully."
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "Themes"
+msgstr ""
+
+msgid "This account does not have access to the admin interface."
+msgstr ""
+
+msgid "This reset link is not valid anymore. Request a new one below."
+msgstr ""
+
+msgid "This user has access to the admin interface"
+msgstr ""
+
+msgid "Till"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Unpaid"
+msgstr ""
+
+msgid "Use the filters to narrow the list, then select one or more sgraffiti."
+msgstr ""
+
+msgid "User"
+msgstr ""
+
+msgid "Users"
+msgstr ""
+
+msgid "View all"
+msgstr ""
+
+msgid "Visibility"
+msgstr ""
+
+msgid "Yes"
+msgstr ""
+
+msgid "You are able to sign in now!"
+msgstr ""
+
+msgid "Your new password was successfully stored."
+msgstr ""
+
+msgid "Your password"
+msgstr ""
+
+msgid "ZIP"
+msgstr ""

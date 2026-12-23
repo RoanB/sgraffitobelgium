@@ -1,0 +1,23 @@
+{#
+	Language switcher for grouped multilingual text fields.
+
+	The textarea rows carry data-language-group="<group>" and
+	data-language="<short>". Only the active language is visible; every
+	textarea stays in the form so all languages are submitted and saved.
+
+	Expected variables:
+	- group: identifier shared with the textarea rows
+#}
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Language" %}</label>
+	<div class="col">
+		<div class="btn-group" role="group" data-language-switch="{{ group }}">
+			{% for language in languages %}
+				<button type="button"
+					class="btn btn-sm {% if language.name_short == current_language %}btn-primary{% else %}btn-outline-secondary{% endif %}"
+					data-language="{{ language.name_short }}">{{ language.name_short|upper }}</button>
+			{% endfor %}
+		</div>
+		<div class="form-hint">{% trans "One language is shown at a time. All languages are saved together." %}</div>
+	</div>
+</div>

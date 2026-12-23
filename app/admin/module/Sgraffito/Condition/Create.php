@@ -16,7 +16,7 @@ class Create extends Module {
 	protected ?string $template = 'sgraffito/condition/create.twig';
 
 	public function display(): void {
-		$sgraffito_condition = new \Condition();
+		$sgraffito_condition = new \Sgraffito_Condition();
 
 		if (isset($_POST['sgraffito_condition'])) {
 			$data = $_POST['sgraffito_condition'];

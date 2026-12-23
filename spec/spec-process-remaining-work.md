@@ -35,6 +35,13 @@ up independently without additional context.
 > never silently swallowed. (3) REQ-052 (new): every list page now has typed filters
 > (date inputs for dates, select2 dropdowns for relation fields) driven by a shared
 > `List_Filter` helper; see REQ-052 in section 3.
+>
+> **Gallery, visibility and search round (2026-12-23)**: picture galleries for
+> sgraffito, building and actor (`object_picture`), visibility flags for the public
+> front (address, notes hidden by default, description visible by default), notes and
+> description fields for the three main objects, an extensive sgraffito search, inline
+> field validation, and archived records hidden from the admin lists (the interface
+> calls this delete). See `spec/spec-design-admin-galleries-visibility-search.md`.
 
 ## 1. Purpose & Scope
 

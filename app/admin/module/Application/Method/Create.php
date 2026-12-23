@@ -16,7 +16,7 @@ class Create extends Module {
 	protected ?string $template = 'application/method/create.twig';
 
 	public function display(): void {
-		$application_method = new \Method();
+		$application_method = new \Application_Method();
 
 		if (isset($_POST['application_method'])) {
 			$data = $_POST['application_method'];

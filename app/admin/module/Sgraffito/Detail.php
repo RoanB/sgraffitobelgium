@@ -21,7 +21,7 @@ class Detail extends Module {
 		/**
 		 * Building link actions
 		 */
-		if (isset($_POST['add_building_id'])) {
+		if (!empty($_POST['add_building_id'])) {
 			$building = \Building::get_by_id((int) $_POST['add_building_id']);
 			$sgraffito->add_building($building);
 			Session::redirect('/sgraffito/detail?id=' . $sgraffito->id);
@@ -36,7 +36,7 @@ class Detail extends Module {
 		/**
 		 * Actor link actions
 		 */
-		if (isset($_POST['add_actor_id'])) {
+		if (!empty($_POST['add_actor_id'])) {
 			$actor = \Actor::get_by_id((int) $_POST['add_actor_id']);
 			$sgraffito->add_actor($actor);
 			Session::redirect('/sgraffito/detail?id=' . $sgraffito->id);
@@ -50,6 +50,7 @@ class Detail extends Module {
 
 		if (isset($_POST['sgraffito'])) {
 			$data = $_POST['sgraffito'];
+			$sgraffito->name = $data['name'] ?? '';
 			$sgraffito->figurative_decorative = $data['figurative_decorative'];
 			$sgraffito->style_id = $data['style_id'];
 			$sgraffito->theme_id = $data['theme_id'];
@@ -59,6 +60,11 @@ class Detail extends Module {
 			$sgraffito->text_en_notes = $data['text_en_notes'];
 			$sgraffito->text_nl_notes = $data['text_nl_notes'];
 			$sgraffito->text_fr_notes = $data['text_fr_notes'];
+			$sgraffito->text_en_description = $data['text_en_description'] ?? '';
+			$sgraffito->text_nl_description = $data['text_nl_description'] ?? '';
+			$sgraffito->text_fr_description = $data['text_fr_description'] ?? '';
+			$sgraffito->notes_visible = isset($data['notes_visible']) ? 1 : 0;
+			$sgraffito->description_visible = isset($data['description_visible']) ? 1 : 0;
 			$sgraffito->picture_id = !empty($data['picture_id']) ? (int) $data['picture_id'] : null;
 
 			$errors = \Validation::required($data, ['figurative_decorative', 'style_id', 'theme_id', 'application_method_id', 'sgraffito_placement_id', 'sgraffito_condition_id', 'picture_id']);

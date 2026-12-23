@@ -26,6 +26,15 @@
 					<input type="date" name="filter[{{ pager_filter.field }}_till]" class="form-control" value="{{ pager_filter.value_till }}" placeholder="till" />
 				</div>
 			</div>
+		{% elseif pager_filter.type == 'multiselect' %}
+			<div class="mb-3">
+				<label class="col-form-label py-0">{{ pager_filter.label|trans }}</label>
+				<select name="filter[{{ pager_filter.field }}][]" class="form-select filter-select" multiple>
+					{% for option in pager_filter.options %}
+						<option value="{{ option.id }}" {% if (option.id ~ '') in pager_filter.value %}selected{% endif %}>{{ option.label }}</option>
+					{% endfor %}
+				</select>
+			</div>
 		{% endif %}
 	{% endfor %}
 {% else %}
@@ -39,6 +48,10 @@
 			{% if pager_filter.value_till is not empty %}
 				<input type="hidden" name="filter[{{ pager_filter.field }}_till]" value="{{ pager_filter.value_till }}" />
 			{% endif %}
+		{% elseif pager_filter.type == 'multiselect' %}
+			{% for value in pager_filter.value %}
+				<input type="hidden" name="filter[{{ pager_filter.field }}][]" value="{{ value }}" />
+			{% endfor %}
 		{% endif %}
 	{% endfor %}
 {% endif %}

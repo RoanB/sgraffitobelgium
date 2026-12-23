@@ -34,6 +34,16 @@ class Index extends Module {
 	 * @access public
 	 */
 	public function display(): void {
+		// Remember whether the advanced filter panel is open for this session
+		if (isset($_GET['action']) && $_GET['action'] === 'set_advanced') {
+			$advanced = (isset($_POST['advanced']) && $_POST['advanced'] === 'true') ? 'true' : 'false';
+			$_SESSION['advanced_search'] = $advanced;
+
+			header('Content-Type: application/json');
+			echo json_encode(['advanced_search' => $advanced]);
+			exit();
+		}
+
 		$template = Template::get();
 		$db = Database::get();
 		$language_id = (int) \Language::get()->id;
@@ -46,7 +56,7 @@ class Index extends Module {
 		$template->assign('counts', $counts);
 
 		$template->assign('recent_sgraffiti', $db->get_all(
-			'SELECT s.id, s.picture_id, s.figurative_decorative, s.created,
+			'SELECT s.id, s.name, s.picture_id, s.figurative_decorative, s.created,
 			        (SELECT t.content FROM object_text t
 			         WHERE t.classname = ? AND t.label = ? AND t.object_id = s.style_id AND t.language_id = ?
 			         LIMIT 1) AS style_name
@@ -59,6 +69,15 @@ class Index extends Module {
 
 		// Sgraffiti that are not in a good state, newest first: the conservation
 		// to-do list
+		$template->assign('attention_total', (int) $db->get_one(
+			'SELECT COUNT(*)
+			 FROM sgraffito s
+			 JOIN sgraffito_condition c ON c.id = s.sgraffito_condition_id
+			 WHERE s.archived IS NULL
+			   AND c.identifier != ?',
+			[ 'good' ]
+		));
+
 		$template->assign('awaiting_attention', $db->get_all(
 			'SELECT s.id, s.created, c.identifier AS condition_identifier,
 			        COALESCE(ct.content, c.identifier) AS condition_name,

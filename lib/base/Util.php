@@ -27,13 +27,63 @@ class Util {
 		}
 
 		$db = \Skeleton\Database\Database::get();
-		$file_id = $db->get_one('SELECT file_id FROM picture WHERE id = ?', [(int) $picture_id]);
 
-		if ($file_id === null) {
+		// A picture id is the id of its file (see migration
+		// 20261223_170000_picture_foreign_keys_to_file)
+		$exists = $db->get_one('SELECT id FROM file WHERE id = ?', [(int) $picture_id]);
+		if ($exists === null) {
 			return;
 		}
 
-		\Skeleton\File\File::get_by_id((int) $file_id)->cancel_expiration();
+		\Skeleton\File\File::get_by_id((int) $picture_id)->cancel_expiration();
+	}
+
+	/**
+	 * Get a translated object text value, with fallbacks
+	 *
+	 * Returns the text in the current language, then English, then the
+	 * object's identifier. Empty when the object has none of those.
+	 *
+	 * @access public
+	 * @param string $classname Model classname
+	 * @param mixed $id Object id, may be empty
+	 * @param string $label Text label
+	 * @return string $value
+	 */
+	public static function get_object_text_name(string $classname, $id, string $label = 'name'): string {
+		if (empty($id)) {
+			return '';
+		}
+
+		try {
+			$object = $classname::get_by_id($id);
+		} catch (\Exception $e) {
+			return '';
+		}
+
+		try {
+			$language_short = \Language::get()->name_short;
+		} catch (\Exception $e) {
+			$language_short = 'en';
+		}
+
+		$value = '';
+		foreach ([$language_short, 'en'] as $language) {
+			$key = 'text_' . $language . '_' . $label;
+			if (isset($object->$key)) {
+				$value = (string) $object->$key;
+			}
+
+			if ($value !== '') {
+				return $value;
+			}
+		}
+
+		if (isset($object->identifier)) {
+			return (string) $object->identifier;
+		}
+
+		return '';
 	}
 
 	/**

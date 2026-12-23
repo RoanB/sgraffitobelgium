@@ -35,6 +35,9 @@ class Building extends Module {
 	 */
 	public function display(): void {
 		$pager = new Pager('building');
+
+		// Archived records are deleted from the admin's point of view
+		$pager->add_condition('archived', 'IS', null);
 		$pager->add_sort_permission('name');
 		$pager->add_sort_permission('city');
 		$pager->add_sort_permission('street');
@@ -47,9 +50,11 @@ class Building extends Module {
 		// Typed filters
 		$pager_filters = \List_Filter::apply($pager, [
 			['field' => 'building_type_id', 'type' => 'select', 'label' => 'Building type', 'class' => 'Building_Type'],
-			['field' => 'country_id', 'type' => 'select', 'label' => 'Country', 'class' => 'Country'],
+			['field' => 'country_id', 'type' => 'select', 'label' => 'Country', 'class' => 'Country', 'only_used' => true],
 			['field' => 'province_id', 'type' => 'select', 'label' => 'Province', 'class' => 'Province'],
-			['field' => 'created', 'type' => 'daterange', 'label' => 'Created'],
+			['field' => 'sgraffito_id', 'type' => 'multiselect', 'label' => 'Sgraffiti', 'class' => 'Sgraffito',
+				'join_table' => 'sgraffito_building', 'join_remote_id' => 'building_id', 'join_local_field' => 'building.id',
+				'condition_field' => 'sgraffito_building.sgraffito_id'],
 		]);
 
 		$pager->page();

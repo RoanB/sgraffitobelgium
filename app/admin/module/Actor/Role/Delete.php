@@ -15,7 +15,13 @@ class Delete extends Module {
 	protected ?string $template = null;
 
 	public function display(): void {
-		$actor_role = \Role::get_by_id((int) $_GET['id']);
+		// Deleting is a state change: only accept the confirmed POST form
+		if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
+			http_response_code(405);
+			exit('Method not allowed');
+		}
+
+		$actor_role = \Actor_Role::get_by_id((int) $_GET['id']);
 		$actor_role->archive();
 
 		Session::set_sticky('message', 'archived');

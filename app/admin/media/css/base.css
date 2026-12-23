@@ -19,6 +19,7 @@
 	--heritage-border-strong: #d3c7ad;
 	--heritage-display-serif: 'Cormorant Garamond', 'EB Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
 	--heritage-label-serif: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
+	--heritage-body-serif: 'EB Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
 
 	--tblr-primary: var(--heritage-primary);
 	--tblr-primary-rgb: 151, 114, 44;
@@ -30,6 +31,9 @@
 	--tblr-body-bg-rgb: 246, 243, 236;
 	--tblr-body-color: var(--heritage-ink);
 	--tblr-body-color-rgb: 44, 39, 33;
+	--tblr-body-font-family: var(--heritage-body-serif);
+	--tblr-body-font-size: 1rem;
+	--tblr-body-line-height: 1.5;
 	--tblr-border-color: var(--heritage-border);
 	--tblr-border-color-translucent: rgba(211, 199, 173, 0.5);
 	--tblr-border-radius: 4px;
@@ -173,6 +177,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .btn {
+	font-size: 0.9375rem;
 	font-weight: 500;
 }
 
@@ -317,9 +322,17 @@ h1, h2, h3, h4, h5, h6,
 }
 
 /* Dashboard: lists and meters */
+.heritage-thumb-cell {
+	width: 56px;
+	min-width: 56px;
+}
+
 .heritage-thumb {
+	display: block;
 	width: 40px;
 	height: 40px;
+	max-width: none;
+	margin: 0;
 	object-fit: cover;
 	border-radius: 3px;
 	border: 1px solid var(--heritage-border);
@@ -377,41 +390,51 @@ h1, h2, h3, h4, h5, h6,
 	border-radius: 2px;
 }
 
-/* Select2-enhanced list filters */
-.select2-container--default .select2-selection--single {
-	background-color: var(--heritage-surface);
-	border: 1px solid var(--heritage-border-strong);
-	border-radius: 4px;
-	height: 38px;
+/* select2 replaces the select inside an input-group: keep the button visible */
+.input-group .select2-container {
+	flex: 1 1 auto;
+	width: 1% !important;
+	min-width: 0;
 }
 
-.select2-container--default .select2-selection--single .select2-selection__rendered {
-	line-height: 36px;
-	color: var(--heritage-ink);
+/* Lighter action icons in the list tables */
+.table td.text-end a .ti {
+	font-size: 1rem;
+	opacity: 0.6;
+	transition: opacity 0.15s ease;
 }
 
-.select2-container--default .select2-selection--single .select2-selection__arrow {
-	height: 36px;
+.table td.text-end a:hover .ti {
+	opacity: 1;
 }
 
-.select2-container--default.select2-container--focus .select2-selection--single,
-.select2-container--default.select2-container--open .select2-selection--single {
-	border-color: var(--heritage-accent);
-	box-shadow: 0 0 0 0.2rem rgba(193, 154, 82, 0.18);
+/* Align menu labels with their icons */
+.navbar .nav-link-title {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	line-height: 1.2;
 }
 
-.select2-dropdown {
-	background-color: var(--heritage-surface);
-	border: 1px solid var(--heritage-border-strong);
-	border-radius: 4px;
+.dropdown-item {
+	display: flex;
+	align-items: center;
+	gap: 0.35rem;
+	line-height: 1.2;
 }
 
-.select2-container--default .select2-results__option--highlighted[aria-selected] {
-	background-color: var(--heritage-primary);
-	color: #ffffff;
+.navbar .nav-link .icon,
+.dropdown-item .icon {
+	line-height: 1;
 }
 
-.select2-container--default .select2-results__option[aria-selected="true"] {
-	background-color: rgba(193, 154, 82, 0.16);
-	color: var(--heritage-ink);
+/* Icon-only buttons: center the icon, Tabler offsets it for icon + text */
+.btn-centered-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.btn-centered-icon .icon {
+	margin: 0;
 }

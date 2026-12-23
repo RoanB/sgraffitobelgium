@@ -16,7 +16,7 @@ class Create extends Module {
 	protected ?string $template = 'actor/functionality/create.twig';
 
 	public function display(): void {
-		$actor_functionality = new \Functionality();
+		$actor_functionality = new \Actor_Functionality();
 
 		if (isset($_POST['actor_functionality'])) {
 			$data = $_POST['actor_functionality'];

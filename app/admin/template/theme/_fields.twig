@@ -1,3 +1,4 @@
+{% import '_default/macro.tabler.twig' as tabler %}
 {% if edit_mode %}
 	<div class="mb-3 row">
 		<label class="col-3 col-form-label">{% trans "Identifier" %}</label>
@@ -9,25 +10,29 @@
 	<div class="mb-3 row">
 		<label class="col-3 col-form-label">{% trans "Identifier" %}</label>
 		<div class="col">
-			<input type="text" name="theme[identifier]" class="form-control" value="{{ theme.identifier }}" />
+			<input type="text" name="theme[identifier]" class="form-control{{ tabler.field_class(errors, 'identifier') }}" value="{{ theme.identifier }}" />
+			{{ tabler.field_error(errors, 'identifier') }}
 		</div>
 	</div>
 {% endif %}
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Name (EN)" %}</label>
 	<div class="col">
-		<input type="text" name="theme[text_en_name]" class="form-control" value="{{ attribute(theme, 'text_' ~ current_language ~ '_name') }}" />
+		<input type="text" name="theme[text_en_name]" class="form-control{{ tabler.field_class(errors, 'text_en_name') }}" value="{{ attribute(theme, 'text_' ~ current_language ~ '_name') }}" />
+		{{ tabler.field_error(errors, 'text_en_name') }}
 	</div>
 </div>
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Name (NL)" %}</label>
 	<div class="col">
-		<input type="text" name="theme[text_nl_name]" class="form-control" value="{{ theme.text_nl_name }}" />
+		<input type="text" name="theme[text_nl_name]" class="form-control{{ tabler.field_class(errors, 'text_nl_name') }}" value="{{ theme.text_nl_name }}" />
+		{{ tabler.field_error(errors, 'text_nl_name') }}
 	</div>
 </div>
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Name (FR)" %}</label>
 	<div class="col">
-		<input type="text" name="theme[text_fr_name]" class="form-control" value="{{ theme.text_fr_name }}" />
+		<input type="text" name="theme[text_fr_name]" class="form-control{{ tabler.field_class(errors, 'text_fr_name') }}" value="{{ theme.text_fr_name }}" />
+		{{ tabler.field_error(errors, 'text_fr_name') }}
 	</div>
 </div>

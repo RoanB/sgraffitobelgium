@@ -35,6 +35,9 @@ class Method extends Module {
 	 */
 	public function display(): void {
 		$pager = new Pager('application_method');
+
+		// Archived records are deleted from the admin's point of view
+		$pager->add_condition('archived', 'IS', null);
 		$pager->add_sort_permission('identifier');
 		$pager->add_sort_permission('created');
 
@@ -44,7 +47,6 @@ class Method extends Module {
 
 		// Typed filters
 		$pager_filters = \List_Filter::apply($pager, [
-			['field' => 'created', 'type' => 'daterange', 'label' => 'Created'],
 		]);
 
 		$pager->page();

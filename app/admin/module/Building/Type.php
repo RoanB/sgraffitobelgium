@@ -5,7 +5,7 @@
  * @author Roan Buysse <roan@buysse.be>
  */
 
-namespace App\Admin\Module\Building\Type;
+namespace App\Admin\Module\Building;
 
 use \Skeleton\Application\Web\Template;
 use \Skeleton\Application\Web\Module;
@@ -35,6 +35,9 @@ class Type extends Module {
 	 */
 	public function display(): void {
 		$pager = new Pager('building_type');
+
+		// Archived records are deleted from the admin's point of view
+		$pager->add_condition('archived', 'IS', null);
 		$pager->add_sort_permission('identifier');
 		$pager->add_sort_permission('created');
 
@@ -44,7 +47,6 @@ class Type extends Module {
 
 		// Typed filters
 		$pager_filters = \List_Filter::apply($pager, [
-			['field' => 'created', 'type' => 'daterange', 'label' => 'Created'],
 		]);
 
 		$pager->page();

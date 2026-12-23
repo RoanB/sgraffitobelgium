@@ -50,7 +50,7 @@
 									{% if language.id == env.session.language.id %}
 										<strong>{{ language.name_short|upper }}</strong>
 									{% else %}
-										<a class="link-secondary" href="?language={{ language.name_short }}">{{ language.name_short|upper }}</a>
+										<a class="link-secondary" href="?{{ env.get|default({})|merge({'language': language.name_short})|url_encode }}">{{ language.name_short|upper }}</a>
 									{% endif %}
 									{% if loop.last == false %} - {% endif %}
 								{% endfor %}

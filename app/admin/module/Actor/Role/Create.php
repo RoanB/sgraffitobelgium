@@ -16,7 +16,7 @@ class Create extends Module {
 	protected ?string $template = 'actor/role/create.twig';
 
 	public function display(): void {
-		$actor_role = new \Role();
+		$actor_role = new \Actor_Role();
 
 		if (isset($_POST['actor_role'])) {
 			$data = $_POST['actor_role'];

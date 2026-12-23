@@ -28,6 +28,14 @@ class Create extends Module {
 			$actor->actor_functionality_id = $data['actor_functionality_id'] ?: null;
 			$actor->actor_role_id = $data['actor_role_id'] ?: null;
 			$actor->picture_id = !empty($data['picture_id']) ? (int) $data['picture_id'] : null;
+			$actor->text_en_notes = $data['text_en_notes'] ?? '';
+			$actor->text_nl_notes = $data['text_nl_notes'] ?? '';
+			$actor->text_fr_notes = $data['text_fr_notes'] ?? '';
+			$actor->text_en_description = $data['text_en_description'] ?? '';
+			$actor->text_nl_description = $data['text_nl_description'] ?? '';
+			$actor->text_fr_description = $data['text_fr_description'] ?? '';
+			$actor->notes_visible = isset($data['notes_visible']) ? 1 : 0;
+			$actor->description_visible = isset($data['description_visible']) ? 1 : 0;
 
 			$errors = \Validation::required($data, ['firstname', 'lastname']);
 

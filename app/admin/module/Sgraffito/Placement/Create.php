@@ -16,7 +16,7 @@ class Create extends Module {
 	protected ?string $template = 'sgraffito/placement/create.twig';
 
 	public function display(): void {
-		$sgraffito_placement = new \Placement();
+		$sgraffito_placement = new \Sgraffito_Placement();
 
 		if (isset($_POST['sgraffito_placement'])) {
 			$data = $_POST['sgraffito_placement'];

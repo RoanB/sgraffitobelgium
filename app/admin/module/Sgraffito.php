@@ -35,11 +35,27 @@ class Sgraffito extends Module {
 	 */
 	public function display(): void {
 		$pager = new Pager('sgraffito');
+		$pager->add_sort_permission('name');
 		$pager->add_sort_permission('figurative_decorative');
 		$pager->add_sort_permission('created');
+		$pager->add_sort_permission('get_style_name');
+		$pager->add_sort_permission('get_condition_name');
 
+		// Archived records are deleted from the admin's point of view
+		$pager->add_condition('archived', 'IS', null);
+
+		// Extensive free-text search: the term is matched against every
+		// related object by Sgraffito::search_ids()
+		$search = '';
 		if (isset($_POST['search'])) {
-			$pager->set_search($_POST['search']);
+			$search = trim((string) $_POST['search']);
+			$_SESSION['sgraffito_search'] = $search;
+		} elseif (isset($_SESSION['sgraffito_search'])) {
+			$search = (string) $_SESSION['sgraffito_search'];
+		}
+
+		if ($search !== '') {
+			$pager->add_condition('id', 'IN', \Sgraffito::search_ids($search));
 		}
 
 		// Typed filters
@@ -50,7 +66,12 @@ class Sgraffito extends Module {
 			['field' => 'application_method_id', 'type' => 'select', 'label' => 'Application method', 'class' => 'Application_Method'],
 			['field' => 'sgraffito_placement_id', 'type' => 'select', 'label' => 'Placement', 'class' => 'Sgraffito_Placement'],
 			['field' => 'sgraffito_condition_id', 'type' => 'select', 'label' => 'Condition', 'class' => 'Sgraffito_Condition'],
-			['field' => 'created', 'type' => 'daterange', 'label' => 'Created'],
+			['field' => 'actor_id', 'type' => 'multiselect', 'label' => 'Actors', 'class' => 'Actor',
+				'join_table' => 'sgraffito_actor', 'join_remote_id' => 'sgraffito_id', 'join_local_field' => 'sgraffito.id',
+				'condition_field' => 'sgraffito_actor.actor_id'],
+			['field' => 'building_id', 'type' => 'multiselect', 'label' => 'Buildings', 'class' => 'Building',
+				'join_table' => 'sgraffito_building', 'join_remote_id' => 'sgraffito_id', 'join_local_field' => 'sgraffito.id',
+				'condition_field' => 'sgraffito_building.building_id'],
 		]);
 
 		$pager->page();
@@ -58,5 +79,6 @@ class Sgraffito extends Module {
 		$template = Template::get();
 		$template->assign('pager', $pager);
 		$template->assign('pager_filters', $pager_filters);
+		$template->assign('search', $search);
 	}
 }

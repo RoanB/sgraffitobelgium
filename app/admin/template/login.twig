@@ -31,19 +31,25 @@
 			<form action="" method="post">
 				<div class="mb-3">
 					<label for="email" class="form-label">{% trans 'E-mail address' %}</label>
-					<input type="email" class="form-control" id="email" aria-describedby="email" placeholder="your@email.com" name="login" value="{{ env.post.login|default(env.cookie.sgraffito_login) }}"{% if env.post.login|default(env.cookie.sgraffito_login) is empty %} autofocus{% endif %}>
+					<input type="email" class="form-control{% if errors.login is defined %} is-invalid{% endif %}" id="email" aria-describedby="email" placeholder="your@email.com" name="login" value="{{ env.post.login|default(env.cookie.sgraffito_login) }}"{% if env.post.login|default(env.cookie.sgraffito_login) is empty %} autofocus{% endif %}>
+					{% if errors.login is defined %}
+						<div class="invalid-feedback">{{ 'Invalid e-mail or password.'|trans }}</div>
+					{% endif %}
 				</div>
 				<div class="mb-2">
 					<label class="form-label">
 					{% trans 'Password' %}
 					</label>
-					<div class="input-group input-group-flat">
-						<input name="password" id="password-input" type="password" class="form-control" placeholder="{% trans 'Your password' %}" id="password" autocomplete="off" {% if env.post.login|default(env.cookie.sgraffito_login) is not empty %} autofocus{% endif %}>
+					<div class="input-group input-group-flat has-validation">
+						<input name="password" id="password-input" type="password" class="form-control{% if errors.password is defined %} is-invalid{% endif %}" placeholder="{% trans 'Your password' %}" id="password" autocomplete="off" {% if env.post.login|default(env.cookie.sgraffito_login) is not empty %} autofocus{% endif %}>
 						<span class="input-group-text">
 							<a href="#" class="link-secondary" id="show-password">
 								{{ tabler.icon('eye') }}
 							</a>
 						</span>
+						{% if errors.password is defined %}
+							<div class="invalid-feedback">{{ 'Invalid e-mail or password.'|trans }}</div>
+						{% endif %}
 					</div>
 				</div>
 				{# <div class="mb-2">

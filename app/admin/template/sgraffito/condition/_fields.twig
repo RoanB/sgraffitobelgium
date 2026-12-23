@@ -1,3 +1,4 @@
+{% import '_default/macro.tabler.twig' as tabler %}
 {% if edit_mode %}
 	<div class="mb-3 row">
 		<label class="col-3 col-form-label">{% trans "Identifier" %}</label>
@@ -9,43 +10,50 @@
 	<div class="mb-3 row">
 		<label class="col-3 col-form-label">{% trans "Identifier" %}</label>
 		<div class="col">
-			<input type="text" name="sgraffito_condition[identifier]" class="form-control" value="{{ sgraffito_condition.identifier }}" />
+			<input type="text" name="sgraffito_condition[identifier]" class="form-control{{ tabler.field_class(errors, 'identifier') }}" value="{{ sgraffito_condition.identifier }}" />
+			{{ tabler.field_error(errors, 'identifier') }}
 		</div>
 	</div>
 {% endif %}
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Name (EN)" %}</label>
 	<div class="col">
-		<input type="text" name="sgraffito_condition[text_en_name]" class="form-control" value="{{ attribute(sgraffito_condition, 'text_' ~ current_language ~ '_name') }}" />
+		<input type="text" name="sgraffito_condition[text_en_name]" class="form-control{{ tabler.field_class(errors, 'text_en_name') }}" value="{{ attribute(sgraffito_condition, 'text_' ~ current_language ~ '_name') }}" />
+		{{ tabler.field_error(errors, 'text_en_name') }}
 	</div>
 </div>
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Name (NL)" %}</label>
 	<div class="col">
-		<input type="text" name="sgraffito_condition[text_nl_name]" class="form-control" value="{{ sgraffito_condition.text_nl_name }}" />
+		<input type="text" name="sgraffito_condition[text_nl_name]" class="form-control{{ tabler.field_class(errors, 'text_nl_name') }}" value="{{ sgraffito_condition.text_nl_name }}" />
+		{{ tabler.field_error(errors, 'text_nl_name') }}
 	</div>
 </div>
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Name (FR)" %}</label>
 	<div class="col">
-		<input type="text" name="sgraffito_condition[text_fr_name]" class="form-control" value="{{ sgraffito_condition.text_fr_name }}" />
+		<input type="text" name="sgraffito_condition[text_fr_name]" class="form-control{{ tabler.field_class(errors, 'text_fr_name') }}" value="{{ sgraffito_condition.text_fr_name }}" />
+		{{ tabler.field_error(errors, 'text_fr_name') }}
 	</div>
 </div>
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Notes (EN)" %}</label>
 	<div class="col">
-		<textarea name="sgraffito_condition[text_en_notes]" class="form-control" rows="3">{{ sgraffito_condition.text_en_notes }}</textarea>
+		<textarea name="sgraffito_condition[text_en_notes]" class="form-control{{ tabler.field_class(errors, 'text_en_notes') }}" rows="3">{{ sgraffito_condition.text_en_notes }}</textarea>
+		{{ tabler.field_error(errors, 'text_en_notes') }}
 	</div>
 </div>
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Notes (NL)" %}</label>
 	<div class="col">
-		<textarea name="sgraffito_condition[text_nl_notes]" class="form-control" rows="3">{{ sgraffito_condition.text_nl_notes }}</textarea>
+		<textarea name="sgraffito_condition[text_nl_notes]" class="form-control{{ tabler.field_class(errors, 'text_nl_notes') }}" rows="3">{{ sgraffito_condition.text_nl_notes }}</textarea>
+		{{ tabler.field_error(errors, 'text_nl_notes') }}
 	</div>
 </div>
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Notes (FR)" %}</label>
 	<div class="col">
-		<textarea name="sgraffito_condition[text_fr_notes]" class="form-control" rows="3">{{ sgraffito_condition.text_fr_notes }}</textarea>
+		<textarea name="sgraffito_condition[text_fr_notes]" class="form-control{{ tabler.field_class(errors, 'text_fr_notes') }}" rows="3">{{ sgraffito_condition.text_fr_notes }}</textarea>
+		{{ tabler.field_error(errors, 'text_fr_notes') }}
 	</div>
 </div>

@@ -1,3 +1,4 @@
+{% import '_default/macro.tabler.twig' as tabler %}
 {% if edit_mode %}
 	<div class="mb-3 row">
 		<label class="col-3 col-form-label">{% trans "Identifier" %}</label>
@@ -9,14 +10,15 @@
 	<div class="mb-3 row">
 		<label class="col-3 col-form-label">{% trans "Identifier" %}</label>
 		<div class="col">
-			<input type="text" name="province[identifier]" class="form-control" value="{{ province.identifier }}" />
+			<input type="text" name="province[identifier]" class="form-control{{ tabler.field_class(errors, 'identifier') }}" value="{{ province.identifier }}" />
+			{{ tabler.field_error(errors, 'identifier') }}
 		</div>
 	</div>
 {% endif %}
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Country" %}</label>
 	<div class="col">
-		<select name="province[country_id]" class="form-select">
+		<select name="province[country_id]" class="form-select{{ tabler.field_class(errors, 'country_id') }}">
 			<option value="">-- {% trans "Select country" %} --</option>
 			{% if countries.european|length > 0 %}
 				<optgroup label="{% trans 'European countries' %}">
@@ -33,23 +35,27 @@
 				</optgroup>
 			{% endif %}
 		</select>
+		{{ tabler.field_error(errors, 'country_id') }}
 	</div>
 </div>
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Name (EN)" %}</label>
 	<div class="col">
-		<input type="text" name="province[text_en_name]" class="form-control" value="{{ attribute(province, 'text_' ~ current_language ~ '_name') }}" />
+		<input type="text" name="province[text_en_name]" class="form-control{{ tabler.field_class(errors, 'text_en_name') }}" value="{{ attribute(province, 'text_' ~ current_language ~ '_name') }}" />
+		{{ tabler.field_error(errors, 'text_en_name') }}
 	</div>
 </div>
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Name (NL)" %}</label>
 	<div class="col">
-		<input type="text" name="province[text_nl_name]" class="form-control" value="{{ province.text_nl_name }}" />
+		<input type="text" name="province[text_nl_name]" class="form-control{{ tabler.field_class(errors, 'text_nl_name') }}" value="{{ province.text_nl_name }}" />
+		{{ tabler.field_error(errors, 'text_nl_name') }}
 	</div>
 </div>
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Name (FR)" %}</label>
 	<div class="col">
-		<input type="text" name="province[text_fr_name]" class="form-control" value="{{ province.text_fr_name }}" />
+		<input type="text" name="province[text_fr_name]" class="form-control{{ tabler.field_class(errors, 'text_fr_name') }}" value="{{ province.text_fr_name }}" />
+		{{ tabler.field_error(errors, 'text_fr_name') }}
 	</div>
 </div>

@@ -1,0 +1,140 @@
+{#
+	Link sgraffiti modal: multiselect narrowed by several dropdown filters.
+
+	Expected variables:
+	- link_modal: {
+		id: unique modal id,
+		action: URL the form posts to,
+		linkable_sgraffiti: array of {id, label, style_id, theme_id, condition_id, province_ids}
+	  }
+	- styles, themes, provinces, sgraffito_conditions: objects for the filters
+#}
+<div class="modal fade" id="{{ link_modal.id }}" tabindex="-1">
+	<div class="modal-dialog modal-lg" role="document">
+		<div class="modal-content">
+			<form method="post" action="{{ link_modal.action }}">
+				<input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+				<div class="modal-header">
+					<h4 class="modal-title">{% trans "Link sgraffiti" %}</h4>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<div class="row g-2 mb-3">
+						<div class="col-12 col-md-3">
+							<label class="form-label">{% trans "Province" %}</label>
+							<select class="form-select" data-link-filter="province">
+								<option value="">--</option>
+								{% for province in provinces %}
+									<option value="{{ province.id }}">{{ attribute(province, 'text_' ~ current_language ~ '_name') }}</option>
+								{% endfor %}
+							</select>
+						</div>
+						<div class="col-12 col-md-3">
+							<label class="form-label">{% trans "Style" %}</label>
+							<select class="form-select" data-link-filter="style">
+								<option value="">--</option>
+								{% for style in styles %}
+									<option value="{{ style.id }}">{{ attribute(style, 'text_' ~ current_language ~ '_name') }}</option>
+								{% endfor %}
+							</select>
+						</div>
+						<div class="col-12 col-md-3">
+							<label class="form-label">{% trans "Theme" %}</label>
+							<select class="form-select" data-link-filter="theme">
+								<option value="">--</option>
+								{% for theme in themes %}
+									<option value="{{ theme.id }}">{{ attribute(theme, 'text_' ~ current_language ~ '_name') }}</option>
+								{% endfor %}
+							</select>
+						</div>
+						<div class="col-12 col-md-3">
+							<label class="form-label">{% trans "Condition" %}</label>
+							<select class="form-select" data-link-filter="condition">
+								<option value="">--</option>
+								{% for sgraffito_condition in sgraffito_conditions %}
+									<option value="{{ sgraffito_condition.id }}">{{ attribute(sgraffito_condition, 'text_' ~ current_language ~ '_name') }}</option>
+								{% endfor %}
+							</select>
+						</div>
+					</div>
+
+					<label class="form-label">{% trans "Sgraffiti" %}</label>
+					<select name="link_sgraffiti[]" class="form-select link-sgraffiti-select" multiple size="10">
+						{% for sgraffito in link_modal.linkable_sgraffiti %}
+							<option value="{{ sgraffito.id }}"
+								data-province="{{ sgraffito.province_ids|join(',') }}"
+								data-style="{{ sgraffito.style_id }}"
+								data-theme="{{ sgraffito.theme_id }}"
+								data-condition="{{ sgraffito.condition_id }}">{{ sgraffito.label }}</option>
+						{% endfor %}
+					</select>
+					<div class="form-hint">{% trans "Use the filters to narrow the list, then select one or more sgraffiti." %}</div>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-link" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+					<button type="submit" class="btn btn-primary">{% trans "Link selected sgraffiti" %}</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+<script>
+$(function () {
+	var $modal = $('#{{ link_modal.id }}');
+	var $select = $modal.find('.link-sgraffiti-select');
+
+	if ($select.length === 0) {
+		return;
+	}
+
+	// Remember every option once, so filters can rebuild the list
+	var all_options = [];
+	$select.find('option').each(function () {
+		all_options.push({
+			value: this.value,
+			text: this.text,
+			provinces: String($(this).data('province') || '').split(',').filter(Boolean),
+			style: String($(this).data('style') || ''),
+			theme: String($(this).data('theme') || ''),
+			condition: String($(this).data('condition') || '')
+		});
+	});
+
+	$modal.find('[data-link-filter]').on('change', function () {
+		var province = String($modal.find('[data-link-filter="province"]').val() || '');
+		var style = String($modal.find('[data-link-filter="style"]').val() || '');
+		var theme = String($modal.find('[data-link-filter="theme"]').val() || '');
+		var condition = String($modal.find('[data-link-filter="condition"]').val() || '');
+		var selected = $select.val() || [];
+
+		if ($select.hasClass('select2-hidden-accessible')) {
+			$select.select2('destroy');
+		}
+
+		$select.empty();
+		all_options.forEach(function (option) {
+			if (province !== '' && option.provinces.indexOf(province) === -1) {
+				return;
+			}
+			if (style !== '' && option.style !== style) {
+				return;
+			}
+			if (theme !== '' && option.theme !== theme) {
+				return;
+			}
+			if (condition !== '' && option.condition !== condition) {
+				return;
+			}
+
+			var $option = $('<option>').attr('value', option.value).text(option.text);
+			if (selected.indexOf(option.value) > -1) {
+				$option.prop('selected', true);
+			}
+			$select.append($option);
+		});
+
+		init_select2($select);
+	});
+});
+</script>

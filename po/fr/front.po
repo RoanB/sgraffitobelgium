@@ -1,0 +1,142 @@
+# .po file for project "front" in French
+
+msgid ""
+msgstr ""
+"Project-Id-Version: front-fr.1798031614\n"
+"PO-Revision-Date: 2026-12-23 14:13+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: fr\n"
+
+msgid "All data and actions performed here are for testing purposes only and will not affect the live system."
+msgstr ""
+
+msgid "Community"
+msgstr ""
+
+msgid "Don't have account yet?"
+msgstr ""
+
+msgid "E-mail address"
+msgstr ""
+
+msgid "Endpoints"
+msgstr ""
+
+msgid "European"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Global queue"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "I forgot my password"
+msgstr ""
+
+msgid "Inbox"
+msgstr ""
+
+msgid "Invalid e-mail or password."
+msgstr ""
+
+msgid "It seems that the invite you are trying to access is not active anymore."
+msgstr ""
+
+msgid "Log out"
+msgstr ""
+
+msgid "Messages"
+msgstr ""
+
+msgid "New message"
+msgstr ""
+
+msgid "None selected"
+msgstr ""
+
+msgid "Notice"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "Organizations"
+msgstr ""
+
+msgid "Outbox"
+msgstr ""
+
+msgid "Password"
+msgstr ""
+
+msgid "Please sign in below!"
+msgstr ""
+
+msgid "Profile"
+msgstr ""
+
+msgid "Remember me"
+msgstr ""
+
+msgid "Rest of the world"
+msgstr ""
+
+msgid "result"
+msgstr ""
+
+msgid "results"
+msgstr ""
+
+msgid "Sent"
+msgstr ""
+
+msgid "Sign in"
+msgstr ""
+
+msgid "Sign in to access the organization!"
+msgstr ""
+
+msgid "Sign in to your account"
+msgstr ""
+
+msgid "Sign up"
+msgstr ""
+
+msgid "Subscriptions"
+msgstr ""
+
+msgid "Users"
+msgstr ""
+
+msgid "You are able to sign in now!"
+msgstr ""
+
+msgid "You are currently working in a test environment."
+msgstr ""
+
+msgid "You successfully accepted the invitation."
+msgstr ""
+
+msgid "You successfully declined the invitation."
+msgstr ""
+
+msgid "You will receive an e-mail to verify your account."
+msgstr ""
+
+msgid "Your account was successfully verified."
+msgstr ""
+
+msgid "Your new password was successfully stored."
+msgstr ""
+
+msgid "Your password"
+msgstr ""
+
+msgid "Your user was successfully created."
+msgstr ""

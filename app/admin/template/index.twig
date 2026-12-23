@@ -56,16 +56,16 @@
 							<tbody>
 							{% for sgraffito in recent_sgraffiti %}
 								<tr>
-									<td class="w-1">
+									<td class="heritage-thumb-cell">
 										{% if sgraffito.picture_id is not empty %}
-											<img src="/picture/show?id={{ sgraffito.picture_id }}" class="heritage-thumb" alt="">
+											<img src="/picture/show?id={{ sgraffito.picture_id }}&amp;size=88x88" class="heritage-thumb" alt="">
 										{% else %}
 											<span class="heritage-thumb heritage-thumb-empty">{{ tabler.icon('photo-off') }}</span>
 										{% endif %}
 									</td>
 									<td class="heritage-entry-title">
 										<a href="/sgraffito/detail?id={{ sgraffito.id }}">
-											{% if sgraffito.style_name is not empty %}{{ sgraffito.style_name }}{% else %}{% trans "Sgraffito" %} #{{ sgraffito.id }}{% endif %}
+											{% if sgraffito.name is not empty %}{{ sgraffito.name }}{% elseif sgraffito.style_name is not empty %}{{ sgraffito.style_name }}{% else %}{% trans "Sgraffito" %} #{{ sgraffito.id }}{% endif %}
 										</a>
 									</td>
 									<td class="text-end">
@@ -117,6 +117,11 @@
 						<p class="text-muted mb-0">{% trans "Nothing needs attention right now." %}</p>
 					{% endif %}
 				</div>
+				{% if attention_total > awaiting_attention|length %}
+					<div class="card-footer text-center">
+						<a href="/sgraffito" class="link-secondary">{{ attention_total }} {% trans "sgraffiti not in good condition" %}</a>
+					</div>
+				{% endif %}
 			</div>
 		</div>
 	</div>

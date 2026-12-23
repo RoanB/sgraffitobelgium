@@ -38,12 +38,24 @@
 {% endmacro %}
 
 
-{% macro show_errors(errors) %}
-	<ul class="mb-0">
-		{% for key, message in errors %}
-			<li>{{ key }}: {{ message|trans }}</li>
-		{% endfor %}
-	</ul>
+{# Mark a form field red when the backend reported an error for it #}
+{% macro field_class(errors, field) %}{% if errors is defined and errors[field] is defined %} is-invalid{% endif %}{% endmacro %}
+
+{# Show the error message belonging to a field, below the field itself #}
+{% macro field_error(errors, field) %}{% if errors is defined and errors[field] is defined %}<div class="invalid-feedback">{{ errors[field]|trans }}</div>{% endif %}{% endmacro %}
+
+{# Actor name with its role as a subtle badge, used wherever an actor is shown #}
+{% macro actor_name(actor, href = null) %}
+	{%- set role = actor.get_role_name() -%}
+	{%- if href is not null %}<a href="{{ href }}">{{ actor.get_display_name() }}</a>{% else %}{{ actor.get_display_name() }}{% endif -%}
+	{%- if role is not empty %} <span class="badge bg-secondary-lt ms-1">{{ role }}</span>{% endif -%}
+{% endmacro %}
+
+{# Building name with its type as a subtle badge, used wherever a building is shown #}
+{% macro building_name(building, href = null) %}
+	{%- set type = building.get_type_name() -%}
+	{%- if href is not null %}<a href="{{ href }}">{{ building.get_display_name() }}</a>{% else %}{{ building.get_display_name() }}{% endif -%}
+	{%- if type is not empty %} <span class="badge bg-secondary-lt ms-1">{{ type }}</span>{% endif -%}
 {% endmacro %}
 
 {% macro star_rating(score) %}

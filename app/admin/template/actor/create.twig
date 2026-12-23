@@ -10,7 +10,7 @@
 
 {% block content %}
 	{% if errors is defined and errors|length > 0 %}
-		{{ tabler.alert('danger', 'Please correct the following errors.'|trans, tabler.show_errors(errors), true) }}
+		{{ tabler.alert('danger', 'Please correct the fields marked in red.'|trans, '', true) }}
 	{% endif %}
 
 	<div class="row">

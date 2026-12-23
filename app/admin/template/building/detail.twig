@@ -5,7 +5,7 @@
 
 {% block header_breadcrumb %}
 	<li class="breadcrumb-item"><a href="/building">{% trans "Buildings" %}</a></li>
-	<li class="breadcrumb-item active" aria-current="page"><a href="#">{{ building.name }}</a></li>
+	<li class="breadcrumb-item active" aria-current="page"><a href="#">{{ tabler.building_name(building) }}</a></li>
 {% endblock header_breadcrumb %}
 
 {% block content %}
@@ -14,15 +14,15 @@
 	{% endif %}
 
 	{% if errors is defined and errors|length > 0 %}
-		{{ tabler.alert('danger', 'Please correct the following errors.'|trans, tabler.show_errors(errors), true) }}
+		{{ tabler.alert('danger', 'Please correct the fields marked in red.'|trans, '', true) }}
 	{% endif %}
 
 	<div class="row">
 		<div class="col-12 col-lg-6">
 			<form method="post" action="/building/detail?id={{ building.id }}">
-				<div class="card">
+				<div class="card mb-3">
 					<div class="card-header">
-						<h3 class="card-title">{% trans "Building" %} #{{ building.id }}</h3>
+						<h3 class="card-title">{{ tabler.building_name(building) }}</h3>
 					</div>
 					<div class="card-body">
 						{% include 'building/_fields.twig' %}
@@ -37,25 +37,38 @@
 			{% include '_default/gallery.twig' with { gallery_classname: 'Building', gallery_object: building, object_pictures: object_pictures } %}
 		</div>
 		<div class="col-12 col-lg-6">
-			<div class="card">
+			<div class="card mb-3">
 				<div class="card-header">
 					<h3 class="card-title">{% trans "Sgraffiti" %}</h3>
+					<div class="card-actions">
+						<button type="button" class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#link-sgraffiti-modal">
+							{{ tabler.icon('link', 'me-1') }}{% trans "Link sgraffiti" %}
+						</button>
+					</div>
 				</div>
 				<div class="card-body">
 					{% if sgraffiti is not empty %}
-						<table class="table table-sm table-vcenter">
-							<tbody>
-								{% for sgraffito in sgraffiti %}
-									<tr>
-										<td>
-											<a href="/sgraffito/detail?id={{ sgraffito.id }}">
-												{{ sgraffito.figurative_decorative|capitalize }} #{{ sgraffito.id }}
-											</a>
-										</td>
-									</tr>
-								{% endfor %}
-							</tbody>
-						</table>
+						<form method="post" action="/building/detail?id={{ building.id }}">
+							<input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+							<table class="table table-sm table-vcenter">
+								<tbody>
+									{% for sgraffito in sgraffiti %}
+										<tr>
+											<td>
+												<a href="/sgraffito/detail?id={{ sgraffito.id }}">
+													{{ sgraffito.get_display_name() }}
+												</a>
+											</td>
+											<td class="w-1 text-end">
+												<button type="submit" name="remove_sgraffito_id" value="{{ sgraffito.id }}" class="btn btn-sm btn-ghost-danger" title="{% trans "Remove" %}">
+													{{ tabler.icon('trash') }}
+												</button>
+											</td>
+										</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						</form>
 					{% else %}
 						<p class="text-muted mb-0">{% trans "No sgraffiti linked to this building yet." %}</p>
 					{% endif %}
@@ -63,4 +76,16 @@
 			</div>
 		</div>
 	</div>
+
+	{% include '_default/link_sgraffiti_modal.twig' with {
+		link_modal: {
+			id: 'link-sgraffiti-modal',
+			action: '/building/detail?id=' ~ building.id,
+			linkable_sgraffiti: linkable_sgraffiti
+		},
+		styles: styles,
+		themes: themes,
+		provinces: provinces,
+		sgraffito_conditions: sgraffito_conditions
+	} %}
 {% endblock %}

@@ -1,0 +1,56 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Fill in missing building coordinates from their address
+ *
+ * Usage:
+ *   php util/bin/geocode [--overwrite]
+ *
+ * Without --overwrite only buildings without coordinates are geocoded.
+ * Uses Nominatim (OpenStreetMap) and pauses one second between requests, as
+ * its usage policy requires.
+ */
+
+ini_set('memory_limit', '512M');
+ini_set('display_errors', 1);
+
+include __DIR__ . '/../../lib/base/Bootstrap.php';
+Bootstrap::boot();
+
+$overwrite = in_array('--overwrite', $argv, true);
+
+$buildings = Building::get_all();
+$updated = 0;
+$skipped = 0;
+$failed = 0;
+
+foreach ($buildings as $building) {
+	$has_coordinates = trim((string) $building->latitude) !== '' && trim((string) $building->longitude) !== '';
+	if ($has_coordinates && !$overwrite) {
+		$skipped++;
+		continue;
+	}
+
+	$coordinates = Geocoder::geocode(
+		(string) $building->street,
+		(string) $building->house_number,
+		(string) $building->zip,
+		(string) $building->city
+	);
+
+	if ($coordinates === null) {
+		echo 'No coordinates found for building ' . $building->id . ' (' . $building->city . ')' . "\n";
+		$failed++;
+	} else {
+		$building->latitude = $coordinates['latitude'];
+		$building->longitude = $coordinates['longitude'];
+		$building->save();
+		echo 'Building ' . $building->id . ': ' . $coordinates['latitude'] . ', ' . $coordinates['longitude'] . "\n";
+		$updated++;
+	}
+
+	// Nominatim allows at most one request per second
+	sleep(1);
+}
+
+echo 'Updated: ' . $updated . ', skipped: ' . $skipped . ', not found: ' . $failed . "\n";
