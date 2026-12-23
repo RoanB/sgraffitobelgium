@@ -18,7 +18,7 @@ $project_classes = [
 	'Validation' => '/../lib/base/Validation.php',
 	'Csrf' => '/../lib/base/Csrf.php',
 	'Util' => '/../lib/base/Util.php',
-	'List_Filter' => '/../lib/base/List_Filter.php',
+	'List_Filter' => '/../lib/base/List/Filter.php',
 ];
 
 spl_autoload_register(function (string $classname) use ($project_classes) {

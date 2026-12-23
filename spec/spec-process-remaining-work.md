@@ -174,7 +174,7 @@ up independently without additional context.
 - **REQ-052**: Every list page needs typed search filters instead of one free-text box:
   date fields use `<input type="date">` ranges, relation fields (style, theme, province,
   condition, ...) use dropdowns enhanced with select2. Implemented through a shared
-  `lib/base/List_Filter.php` helper and the `_default/filters.twig` partial.
+  `lib/base/List/Filter.php` helper and the `_default/filters.twig` partial.
 
 ## 4. Interfaces & Data Contracts
 
