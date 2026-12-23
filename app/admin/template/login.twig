@@ -29,7 +29,6 @@
 				{{ tabler.alert('danger', 'Invalid e-mail or password.'|trans) }}
 			{% endif %}
 			<form action="" method="post">
-				<input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
 				<div class="mb-3">
 					<label for="email" class="form-label">{% trans 'E-mail address' %}</label>
 					<input type="email" class="form-control" id="email" aria-describedby="email" placeholder="your@email.com" name="login" value="{{ env.post.login|default(env.cookie.sgraffito_login) }}"{% if env.post.login|default(env.cookie.sgraffito_login) is empty %} autofocus{% endif %}>

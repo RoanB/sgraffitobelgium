@@ -23,7 +23,8 @@ $(function () {
 		headers: {'X-Csrf-Token': csrf_token}
 	});
 
-	// Add the CSRF token to every form on submit
+	// Add the CSRF token to every form on submit as a fallback; the token is
+	// also injected server-side in every rendered form
 	$(document).on('submit', 'form', function () {
 		if (csrf_token === '') {
 			return;
@@ -33,6 +34,26 @@ $(function () {
 		if ($form.find('input[name="csrf_token"]').length === 0) {
 			$('<input>').attr({type: 'hidden', name: 'csrf_token', value: csrf_token}).appendTo($form);
 		}
+	});
+
+	// Enhanced dropdowns for the list filters
+	if ($.fn.select2) {
+		$('.filter-select').select2({
+			width: '100%',
+			allowClear: true,
+			placeholder: '--'
+		});
+	}
+
+	// Reset the filter form to its defaults and search again
+	$(document).on('click', '#reset-button', function (e) {
+		e.preventDefault();
+		var $form = $(this).closest('form');
+		$form.find('input[type="text"], input[type="date"], select').val('');
+		if ($.fn.select2) {
+			$form.find('.filter-select').val(null).trigger('change');
+		}
+		$form.trigger('submit');
 	});
 
 	// Confirm dialog for archive actions
@@ -45,5 +66,6 @@ $(function () {
 		});
 	}
 });
+
 
 

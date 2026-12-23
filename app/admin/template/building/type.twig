@@ -75,7 +75,8 @@
 									<input type="text" class="col form-control datepicker" name="filter[till_expiration]" placeholder="{% trans "Till" %}" value="{% if filter['till_expiration'] is not empty %}{{ filter['till_expiration']|date }}{% endif %}"/>
 								</div>
 							</div>
-							<div class="mt-3">
+							{% include '_default/filters.twig' %}
+						<div class="mt-3">
 								<button type="submit" class="btn btn-primary btn-4 w-100">{% trans "Search" %}</button>
 								<button id="reset-button" class="btn btn-link btn-3 w-100">
 									{% trans 'Reset to defaults' %}
@@ -96,7 +97,8 @@
 								{% trans "Search" %}:
 								<div class="ms-2 d-inline-block">
 									<form method="post" action="/building/type">
-										<div class="input-group mb-0">
+										{% include '_default/filters.twig' with {mode: 'hidden'} %}
+								<div class="input-group mb-0">
 											<input type="text" name="search" class="form-control form-control-sm" aria-label="{% trans "Search building type" %}" value="{{ pager.get_search() }}" />
 										</div>
 									</form>

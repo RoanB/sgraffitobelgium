@@ -23,6 +23,18 @@ up independently without additional context.
 > remaining open items are REQ-012 (production password reset, one command),
 > REQ-040/REQ-041 follow-ups noted inline, REQ-050 (database-backed tests) and REQ-051
 > (automated deployment).
+>
+> **Follow-up round (2026-12-23)**: three bugs reported in testing were fixed. (1)
+> SEC-001 hardened further: the CSRF token is now injected server-side into every
+> rendered form via the rewrite output event (`app/admin/event/Rewrite.php`), so
+> submission no longer depends on browser JavaScript or cached base.js copies; an
+> expired session now redirects to login instead of showing the CSRF error, and the
+> session id and token rotate on login. (2) The archive action was affected by the same
+> missing token; with server-side injection it works, and the framework's replay guard
+> (disabled by default in Skeleton web apps) was verified to be off so resubmits are
+> never silently swallowed. (3) REQ-052 (new): every list page now has typed filters
+> (date inputs for dates, select2 dropdowns for relation fields) driven by a shared
+> `List_Filter` helper; see REQ-052 in section 3.
 
 ## 1. Purpose & Scope
 
@@ -159,6 +171,10 @@ up independently without additional context.
 - **REQ-051**: Deployment currently relies on manual SFTP (`.ftpquota` present). Document
   the deploy procedure: `composer install --no-dev`, running pending migrations, clearing
   `tmp/` caches, and permissions on `store/file/`.
+- **REQ-052**: Every list page needs typed search filters instead of one free-text box:
+  date fields use `<input type="date">` ranges, relation fields (style, theme, province,
+  condition, ...) use dropdowns enhanced with select2. Implemented through a shared
+  `lib/base/List_Filter.php` helper and the `_default/filters.twig` partial.
 
 ## 4. Interfaces & Data Contracts
 

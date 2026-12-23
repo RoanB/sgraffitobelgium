@@ -72,6 +72,11 @@ class Login extends Module {
 				Session::redirect('/login');
 			}
 
+			// Rotate the session id on login to prevent session fixation and
+			// rotate the CSRF token with it
+			session_regenerate_id(true);
+			unset($_SESSION['csrf_token']);
+
 			$_SESSION['user'] = $user;
 			Session::redirect('/');
 		}

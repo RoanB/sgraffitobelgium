@@ -26,7 +26,8 @@
 				"tigron/skeleton-file-picture": "^0.2",
 				"bower-asset/tigron-confirm-modal": "^0.0.11",
 				"npm-asset/jquery": "^4.0",
-				"npm-asset/dropzone": "^5.9"
+				"npm-asset/dropzone": "^5.9",
+				"npm-asset/select2": "^4.1"
 		},
 		"require-dev": {
 				"phpunit/phpunit": "^11"

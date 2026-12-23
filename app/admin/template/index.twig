@@ -1,27 +1,140 @@
 {% extends '_default/layout.base.twig' %}
-{% import "_default/macro.tabler.twig" as tabler %}
+{% import '_default/macro.tabler.twig' as tabler %}
 
-{% block sidebar %}
-{% endblock sidebar %}
+{% block header_title %}{% trans "Dashboard" %}{% endblock header_title %}
 
 {% block content %}
-	<div class="container container-tight py-4">
-		<div class="text-center mb-4">
-			<img src="/sgraffito.png" width="40" height="40" alt="Tabler" class="">
-			<span class="h2">{% trans 'We will create some kind of nice dashboard at the end' %}</span>
-		</div>
+	<section class="classical-masthead">
+		<img src="/sgraffito.png" class="classical-masthead-ornament" alt="">
+		<p class="classical-eyebrow">{% trans "Heritage Inventory" %}</p>
+		<h1 class="classical-masthead-title">Sgraffito Belgium</h1>
+		<div class="classical-rule-ornament"><span>&#10087;</span></div>
+		<p class="classical-masthead-subtitle">{% trans 'A catalogue of Belgian sgraffiti, their makers, buildings and condition.' %}</p>
+		<a href="/sgraffito/create" class="btn btn-primary">{{ tabler.icon('plus', 'me-1') }}{% trans "Add sgraffito" %}</a>
+	</section>
+
+	<div class="row g-3 mb-3">
+		{% for item in [
+			{ href: '/sgraffito', icon: 'palette', label: 'Sgraffiti'|trans, value: counts.sgraffito },
+			{ href: '/building', icon: 'building', label: 'Buildings'|trans, value: counts.building },
+			{ href: '/actor', icon: 'users', label: 'Actors'|trans, value: counts.actor },
+			{ href: '/style', icon: 'brush', label: 'Styles'|trans, value: counts.style }
+		] %}
+			<div class="col-6 col-lg-3">
+				<a href="{{ item.href }}" class="card classical-stat-card">
+					<div class="card-body">
+						<div class="d-flex justify-content-between align-items-start">
+							<div>
+								<div class="classical-stat-label">{{ item.label }}</div>
+								<div class="classical-stat-value">{{ item.value }}</div>
+							</div>
+							<span class="classical-stat-icon">{{ tabler.icon(item.icon) }}</span>
+						</div>
+					</div>
+				</a>
+			</div>
+		{% endfor %}
 	</div>
 
-	<script type="text/javascript">
-		document.getElementById('password-toggle').addEventListener('click', function() {
-			password_input = document.getElementById('password-input');
-			if (password_input.type === 'password') {
-				password_input.type = 'text';
-			} else {
-				password_input.type = 'password';
-			}
-		});
-	</script>
-{% endblock content %}
+	<div class="row g-3">
+		<div class="col-12 col-lg-7">
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{% trans "Recently added sgraffiti" %}</h3>
+					<div class="card-actions">
+						<a href="/sgraffito" class="link-secondary">{% trans "View all" %}</a>
+					</div>
+				</div>
+				{% if recent_sgraffiti is not empty %}
+					<div class="table-responsive">
+						<table class="table card-table table-vcenter">
+							<tbody>
+							{% for sgraffito in recent_sgraffiti %}
+								<tr>
+									<td class="classical-entry-title">
+										<a href="/sgraffito/detail?id={{ sgraffito.id }}">
+											{% if sgraffito.style_name is not empty %}{{ sgraffito.style_name }}{% else %}{% trans "Sgraffito" %} #{{ sgraffito.id }}{% endif %}
+										</a>
+									</td>
+									<td class="text-muted">{{ sgraffito.figurative_decorative|capitalize }}</td>
+									<td class="text-end text-muted">{{ sgraffito.created|date }}</td>
+								</tr>
+							{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				{% else %}
+					<div class="card-body text-muted">{% trans "No sgraffiti recorded yet." %}</div>
+				{% endif %}
+			</div>
 
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">{% trans "By condition" %}</h3>
+					<div class="card-actions">
+						<a href="/sgraffito/condition" class="link-secondary">{% trans "Manage" %}</a>
+					</div>
+				</div>
+				<div class="card-body">
+					{% if by_condition is not empty %}
+						{% for condition in by_condition %}
+							<div class="classical-meter mb-3">
+								<div class="d-flex justify-content-between mb-1">
+									<a href="/sgraffito" class="classical-meter-label">{{ condition.name }}</a>
+									<span class="classical-meter-value">{{ condition.total }}</span>
+								</div>
+								<div class="classical-bar">
+									<div class="classical-bar-fill" style="width: {{ counts.sgraffito > 0 ? (condition.total / counts.sgraffito * 100)|round : 0 }}%"></div>
+								</div>
+							</div>
+						{% endfor %}
+					{% else %}
+						<p class="text-muted mb-0">{% trans "No conditions defined yet." %}</p>
+					{% endif %}
+				</div>
+			</div>
+		</div>
 
+		<div class="col-12 col-lg-5">
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{% trans "Explore the collection" %}</h3>
+				</div>
+				<div class="card-body py-2">
+					<a href="/sgraffito" class="classical-quick-link"><span>{{ tabler.icon('palette', 'me-2') }}{% trans "Sgraffiti" %}</span>{{ tabler.icon('chevron-right') }}</a>
+					<a href="/building" class="classical-quick-link"><span>{{ tabler.icon('building', 'me-2') }}{% trans "Buildings" %}</span>{{ tabler.icon('chevron-right') }}</a>
+					<a href="/actor" class="classical-quick-link"><span>{{ tabler.icon('users', 'me-2') }}{% trans "Actors" %}</span>{{ tabler.icon('chevron-right') }}</a>
+					<a href="/style" class="classical-quick-link"><span>{{ tabler.icon('brush', 'me-2') }}{% trans "Styles" %}</span>{{ tabler.icon('chevron-right') }}</a>
+					<a href="/theme" class="classical-quick-link"><span>{{ tabler.icon('tag', 'me-2') }}{% trans "Themes" %}</span>{{ tabler.icon('chevron-right') }}</a>
+					<a href="/province" class="classical-quick-link"><span>{{ tabler.icon('location-pin', 'me-2') }}{% trans "Provinces" %}</span>{{ tabler.icon('chevron-right') }}</a>
+				</div>
+			</div>
+
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">{% trans "By style" %}</h3>
+					<div class="card-actions">
+						<a href="/style" class="link-secondary">{% trans "Manage" %}</a>
+					</div>
+				</div>
+				<div class="card-body">
+					{% if by_style is not empty %}
+						{% for style in by_style %}
+							<div class="classical-meter mb-3">
+								<div class="d-flex justify-content-between mb-1">
+									<a href="/sgraffito" class="classical-meter-label">{{ style.name }}</a>
+									<span class="classical-meter-value">{{ style.total }}</span>
+								</div>
+								<div class="classical-bar">
+									<div class="classical-bar-fill" style="width: {{ counts.sgraffito > 0 ? (style.total / counts.sgraffito * 100)|round : 0 }}%"></div>
+								</div>
+							</div>
+						{% endfor %}
+					{% else %}
+						<p class="text-muted mb-0">{% trans "No styles defined yet." %}</p>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}

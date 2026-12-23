@@ -74,8 +74,36 @@ On machines without composer, a standalone phar works as well:
 `php /path/to/phpunit.phar tests`.
 
 Database-backed integration tests (migrations, model CRUD) are not in place
-yet; the current suite covers the Validation and Csrf helpers, which do not
-need a database.
+yet; the current suite covers the Validation, Csrf and List_Filter helpers,
+which do not need a database.
+
+## Frontend assets
+
+`composer.json` pulls frontend packages through asset-packagist. After
+changing the package list, run `composer install` and deploy
+`lib/external/packages/` along with the code, otherwise the referenced assets
+return 404:
+
+- `npm-asset/select2` provides the enhanced filter dropdowns. The templates
+  reference `/select2/dist/css/select2.min.css` and
+  `/select2/dist/js/select2.min.js`; if the package is missing the selects
+  gracefully fall back to native dropdowns.
+- `base.js` is referenced with a version query string
+  (`/base.js?v=20261223`). When base.js changes in a way browsers must pick
+  up immediately, bump that version string in
+  `app/admin/template/_default/layout.base.twig` so cached copies are
+  refreshed.
+
+## Form security
+
+CSRF protection is enforced in `app/admin/event/Module.php` on every POST.
+The token is injected server-side into every rendered form by
+`app/admin/event/Rewrite.php` (a hidden `csrf_token` field after each
+`<form>` tag), so it does not depend on JavaScript. AJAX requests and
+Dropzone uploads send the same token as an `X-Csrf-Token` header. The
+framework's replay guard is disabled by default in Skeleton web applications
+(`Skeleton\Application\Web::load_config`), so form resubmits are never
+silently swallowed.
 
 ## Security checklist for production
 

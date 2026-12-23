@@ -22,20 +22,8 @@ class Module extends \Skeleton\Application\Web\Event\Module {
 	public function bootstrap(\Skeleton\Application\Web\Module $module): void {
 		$template = \Skeleton\Application\Web\Template::get();
 
-		// Reject any POST request that does not carry a valid CSRF token
-		if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
-			$token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null;
-
-			if (\Csrf::validate($token) === false) {
-				http_response_code(403);
-				exit('Invalid CSRF token. Reload the page and try again.');
-			}
-		}
-
-		// Make the token available to templates and JavaScript
-		$template->assign('csrf_token', \Csrf::get_token());
-
-		// Bootstrap the application
+		// Check the login first: an expired session must lead to the login
+		// page, not to a CSRF error
 		if ($module->is_login_required()) {
 			if (isset($_SESSION['user']) === false) {
 				Session::destroy();
@@ -48,6 +36,19 @@ class Module extends \Skeleton\Application\Web\Event\Module {
 				Session::redirect('/login');
 			}
 		}
+
+		// Reject any POST request that does not carry a valid CSRF token
+		if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+			$token = $_POST['csrf_token'] ?? $_SERVER['HTTP_X_CSRF_TOKEN'] ?? null;
+
+			if (\Csrf::validate($token) === false) {
+				http_response_code(403);
+				exit('Invalid CSRF token. Reload the page and try again.');
+			}
+		}
+
+		// Make the token available to templates and JavaScript
+		$template->assign('csrf_token', \Csrf::get_token());
 
 		if (isset($_SESSION['user'])) {
 			$template->assign('user', $_SESSION['user']);

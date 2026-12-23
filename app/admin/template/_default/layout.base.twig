@@ -8,8 +8,8 @@
 	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<meta http-equiv="Content-Language" content="en" />
-	<meta name="msapplication-TileColor" content="#2d89ef">
-	<meta name="theme-color" content="#4188c9">
+	<meta name="msapplication-TileColor" content="#8c6729">
+	<meta name="theme-color" content="#8c6729">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="mobile-web-app-capable" content="yes">
@@ -20,20 +20,25 @@
 	<link rel="icon" href="/favicon.ico" type="image/x-icon"/>
 	<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
 
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" />
+
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler.min.css" />
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-flags.min.css" />
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-payments.min.css" />
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-vendors.min.css" />
 	<link rel="stylesheet" href="/tabler-icons.min.css"/>
-	<link rel="stylesheet" href="/base.css" />
+	<link rel="stylesheet" href="/base.css?v=20261223" />
 
 	{% block header_css %}{% endblock header_css %}
 
-	<link rel="stylesheet" href="/base.css" />
 	<link rel="stylesheet" href="/dropzone/dist/min/dropzone.min.css" />
+	<link rel="stylesheet" href="/select2/dist/css/select2.min.css" />
 	<script src="/jquery/dist/jquery.min.js"></script>
 	<script src="/dropzone/dist/min/dropzone.min.js"></script>
-	<script src="/base.js"></script>
+	<script src="/select2/dist/js/select2.min.js"></script>
+	<script src="/base.js?v=20261223"></script>
 </head>
 <body>
 	<div class="page">
@@ -43,8 +48,12 @@
 					<span class="navbar-toggler-icon"></span>
 				</button>
 				<div class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
-					<a href="/">
-						<img src="/sgraffito.png" class="navbar-brand-image" style="height: 36px;">
+					<a href="/" class="classical-brand">
+						<img src="/sgraffito.png" class="classical-brand-image" alt="">
+						<span class="classical-brand-wordmark">
+							<span class="classical-brand-title">Sgraffito Belgium</span>
+							<span class="classical-brand-subtitle">{% trans "Heritage Catalogue" %}</span>
+						</span>
 					</a>
 				</div>
 				<ul class="navbar-nav flex-row order-md-last">

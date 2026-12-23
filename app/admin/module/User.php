@@ -46,10 +46,17 @@ class User extends Module {
 			$pager->set_search($_POST['search']);
 		}
 
+		// Typed filters
+		$pager_filters = \List_Filter::apply($pager, [
+			['field' => 'admin', 'type' => 'select', 'label' => 'Administrator', 'choices' => [1 => 'Yes', 0 => 'No']],
+			['field' => 'created', 'type' => 'daterange', 'label' => 'Created'],
+		]);
+
 		$pager->page();
 
 		$template = Template::get();
 		$template->assign('pager', $pager);
+		$template->assign('pager_filters', $pager_filters);
 	}
 
 	/**

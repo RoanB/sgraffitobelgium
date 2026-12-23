@@ -44,9 +44,18 @@ class Actor extends Module {
 			$pager->set_search($_POST['search']);
 		}
 
+		// Typed filters
+		$pager_filters = \List_Filter::apply($pager, [
+			['field' => 'actor_role_id', 'type' => 'select', 'label' => 'Role', 'class' => 'Actor_Role'],
+			['field' => 'actor_functionality_id', 'type' => 'select', 'label' => 'Functionality', 'class' => 'Actor_Functionality'],
+			['field' => 'style_id', 'type' => 'select', 'label' => 'Style', 'class' => 'Style'],
+			['field' => 'created', 'type' => 'daterange', 'label' => 'Created'],
+		]);
+
 		$pager->page();
 
 		$template = Template::get();
 		$template->assign('pager', $pager);
+		$template->assign('pager_filters', $pager_filters);
 	}
 }

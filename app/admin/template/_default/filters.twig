@@ -1,0 +1,44 @@
+{#
+	Typed filter fields for list pages.
+
+	Expected variables:
+	- pager_filters: List_Filter::apply() definitions with values and options
+	- mode: 'fields' (default, renders the inputs) or 'hidden' (renders the
+	  current values as hidden inputs, used to keep filters when searching)
+#}
+{% if mode is not defined or mode != 'hidden' %}
+	{% for pager_filter in pager_filters %}
+		{% if pager_filter.type == 'select' %}
+			<div class="mb-3">
+				<label class="col-form-label py-0">{{ pager_filter.label|trans }}</label>
+				<select name="filter[{{ pager_filter.field }}]" class="form-select filter-select">
+					<option value="">--</option>
+					{% for option in pager_filter.options %}
+						<option value="{{ option.id }}" {% if pager_filter.value == option.id %}selected{% endif %}>{{ option.label }}</option>
+					{% endfor %}
+				</select>
+			</div>
+		{% elseif pager_filter.type == 'daterange' %}
+			<div class="mb-3">
+				<label class="col-form-label py-0">{{ pager_filter.label|trans }}</label>
+				<div class="input-group">
+					<input type="date" name="filter[{{ pager_filter.field }}_from]" class="form-control" value="{{ pager_filter.value_from }}" placeholder="from" />
+					<input type="date" name="filter[{{ pager_filter.field }}_till]" class="form-control" value="{{ pager_filter.value_till }}" placeholder="till" />
+				</div>
+			</div>
+		{% endif %}
+	{% endfor %}
+{% else %}
+	{% for pager_filter in pager_filters %}
+		{% if pager_filter.type == 'select' and pager_filter.value is not empty %}
+			<input type="hidden" name="filter[{{ pager_filter.field }}]" value="{{ pager_filter.value }}" />
+		{% elseif pager_filter.type == 'daterange' %}
+			{% if pager_filter.value_from is not empty %}
+				<input type="hidden" name="filter[{{ pager_filter.field }}_from]" value="{{ pager_filter.value_from }}" />
+			{% endif %}
+			{% if pager_filter.value_till is not empty %}
+				<input type="hidden" name="filter[{{ pager_filter.field }}_till]" value="{{ pager_filter.value_till }}" />
+			{% endif %}
+		{% endif %}
+	{% endfor %}
+{% endif %}

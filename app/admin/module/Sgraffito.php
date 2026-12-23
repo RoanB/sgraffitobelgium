@@ -42,9 +42,21 @@ class Sgraffito extends Module {
 			$pager->set_search($_POST['search']);
 		}
 
+		// Typed filters
+		$pager_filters = \List_Filter::apply($pager, [
+			['field' => 'figurative_decorative', 'type' => 'select', 'label' => 'Figurative / Decorative', 'choices' => ['figurative' => 'Figurative', 'decorative' => 'Decorative']],
+			['field' => 'style_id', 'type' => 'select', 'label' => 'Style', 'class' => 'Style'],
+			['field' => 'theme_id', 'type' => 'select', 'label' => 'Theme', 'class' => 'Theme'],
+			['field' => 'application_method_id', 'type' => 'select', 'label' => 'Application method', 'class' => 'Application_Method'],
+			['field' => 'sgraffito_placement_id', 'type' => 'select', 'label' => 'Placement', 'class' => 'Sgraffito_Placement'],
+			['field' => 'sgraffito_condition_id', 'type' => 'select', 'label' => 'Condition', 'class' => 'Sgraffito_Condition'],
+			['field' => 'created', 'type' => 'daterange', 'label' => 'Created'],
+		]);
+
 		$pager->page();
 
 		$template = Template::get();
 		$template->assign('pager', $pager);
+		$template->assign('pager_filters', $pager_filters);
 	}
 }
