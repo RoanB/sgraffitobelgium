@@ -1,0 +1,18 @@
+<?php
+
+/**
+ * Local environment configuration template
+ *
+ * Copy this file to config/environment.php and fill in the real values.
+ * config/environment.php is git-ignored because it contains credentials.
+ */
+
+return [
+	'environment' => 'development',
+
+	'sentry_dsn' => '',
+
+	'debug' => true,
+
+	'database' => 'mysqli://user:password@host/databasename',
+];

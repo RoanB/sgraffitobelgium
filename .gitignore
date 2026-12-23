@@ -1,0 +1,16 @@
+# Generated and environment-specific paths
+/tmp/
+/store/
+/.ftpquota
+
+# Composer output, reproducible from composer.json + composer.lock
+/lib/external/packages/
+
+# Local environment config, see config/environment.php.dist
+/config/environment.php
+
+# Editors and OS files
+/.idea/
+/.vscode/
+.DS_Store
+*.swp

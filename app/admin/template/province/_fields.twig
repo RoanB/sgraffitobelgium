@@ -1,0 +1,55 @@
+{% if edit_mode %}
+	<div class="mb-3 row">
+		<label class="col-3 col-form-label">{% trans "Identifier" %}</label>
+		<div class="col">
+			<input type="text" class="form-control" value="{{ province.identifier }}" disabled />
+		</div>
+	</div>
+{% else %}
+	<div class="mb-3 row">
+		<label class="col-3 col-form-label">{% trans "Identifier" %}</label>
+		<div class="col">
+			<input type="text" name="province[identifier]" class="form-control" value="{{ province.identifier }}" />
+		</div>
+	</div>
+{% endif %}
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Country" %}</label>
+	<div class="col">
+		<select name="province[country_id]" class="form-select">
+			<option value="">-- {% trans "Select country" %} --</option>
+			{% if countries.european|length > 0 %}
+				<optgroup label="{% trans 'European countries' %}">
+					{% for country in countries.european %}
+						<option value="{{ country.id }}" {% if province.country_id == country.id %}selected{% endif %}>{{ country.name }}</option>
+					{% endfor %}
+				</optgroup>
+			{% endif %}
+			{% if countries.rest|length > 0 %}
+				<optgroup label="{% trans 'Other countries' %}">
+					{% for country in countries.rest %}
+						<option value="{{ country.id }}" {% if province.country_id == country.id %}selected{% endif %}>{{ country.name }}</option>
+					{% endfor %}
+				</optgroup>
+			{% endif %}
+		</select>
+	</div>
+</div>
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Name (EN)" %}</label>
+	<div class="col">
+		<input type="text" name="province[text_en_name]" class="form-control" value="{{ province.text_en_name }}" />
+	</div>
+</div>
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Name (NL)" %}</label>
+	<div class="col">
+		<input type="text" name="province[text_nl_name]" class="form-control" value="{{ province.text_nl_name }}" />
+	</div>
+</div>
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Name (FR)" %}</label>
+	<div class="col">
+		<input type="text" name="province[text_fr_name]" class="form-control" value="{{ province.text_fr_name }}" />
+	</div>
+</div>

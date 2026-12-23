@@ -1,0 +1,51 @@
+{% if edit_mode %}
+	<div class="mb-3 row">
+		<label class="col-3 col-form-label">{% trans "Identifier" %}</label>
+		<div class="col">
+			<input type="text" class="form-control" value="{{ sgraffito_placement.identifier }}" disabled />
+		</div>
+	</div>
+{% else %}
+	<div class="mb-3 row">
+		<label class="col-3 col-form-label">{% trans "Identifier" %}</label>
+		<div class="col">
+			<input type="text" name="sgraffito_placement[identifier]" class="form-control" value="{{ sgraffito_placement.identifier }}" />
+		</div>
+	</div>
+{% endif %}
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Name (EN)" %}</label>
+	<div class="col">
+		<input type="text" name="sgraffito_placement[text_en_name]" class="form-control" value="{{ sgraffito_placement.text_en_name }}" />
+	</div>
+</div>
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Name (NL)" %}</label>
+	<div class="col">
+		<input type="text" name="sgraffito_placement[text_nl_name]" class="form-control" value="{{ sgraffito_placement.text_nl_name }}" />
+	</div>
+</div>
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Name (FR)" %}</label>
+	<div class="col">
+		<input type="text" name="sgraffito_placement[text_fr_name]" class="form-control" value="{{ sgraffito_placement.text_fr_name }}" />
+	</div>
+</div>
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Notes (EN)" %}</label>
+	<div class="col">
+		<textarea name="sgraffito_placement[text_en_notes]" class="form-control" rows="3">{{ sgraffito_placement.text_en_notes }}</textarea>
+	</div>
+</div>
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Notes (NL)" %}</label>
+	<div class="col">
+		<textarea name="sgraffito_placement[text_nl_notes]" class="form-control" rows="3">{{ sgraffito_placement.text_nl_notes }}</textarea>
+	</div>
+</div>
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Notes (FR)" %}</label>
+	<div class="col">
+		<textarea name="sgraffito_placement[text_fr_notes]" class="form-control" rows="3">{{ sgraffito_placement.text_fr_notes }}</textarea>
+	</div>
+</div>
