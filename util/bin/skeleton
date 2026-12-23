@@ -5,6 +5,17 @@ ini_set('display_errors', 1);
 
 include __DIR__ . '/../../lib/base/Bootstrap.php';
 Bootstrap::boot();
+
+/**
+ * Keep deprecations out of the console
+ *
+ * The Skeleton error handler converts every error matching error_reporting()
+ * into an exception. On PHP 8.4+/8.5 the framework packages themselves emit
+ * deprecations when their classes are compiled, which would abort console
+ * commands before they do anything. Web requests are not affected.
+ */
+error_reporting(E_ALL & ~E_DEPRECATED);
+
 /**
  * This is the Skeleton Console Application
  *
