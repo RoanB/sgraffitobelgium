@@ -8,6 +8,11 @@
 {% endblock header_breadcrumb %}
 
 {% block content %}
+
+	{% if env.sticky_session.message == 'archived' %}
+		{{ tabler.alert('info', 'The record has been archived.'|trans, '', true) }}
+	{% endif %}
+
 	<div class="row row-cards">
 		<div id="filter-card" class="{% if env.session.advanced_search is empty or env.session.advanced_search == 'false' %} d-none {% endif %} col-lg-3 pull-right">
 			<div class="card">
@@ -81,6 +86,9 @@
 								<td class="text-end">
 									<a href="/actor/functionality/detail?id={{ actor_functionality.id }}">
 										{{ tabler.icon('edit') }}
+									</a>
+									<a href="#" data-archive="/actor/functionality/delete?id={{ actor_functionality.id }}">
+										{{ tabler.icon('trash') }}
 									</a>
 								</td>
 							</tr>

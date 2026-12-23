@@ -1,0 +1,61 @@
+{% import '_default/macro.tabler.twig' as tabler %}
+{#
+	Gallery include for sgraffito, building and actor detail pages.
+
+	Expected variables:
+	- gallery_classname: Classname of the object (Sgraffito, Building or Actor)
+	- gallery_object: The object itself, must have an id
+	- object_pictures: Object_Picture[] for this object
+#}
+<div class="card mb-3">
+	<div class="card-header">
+		<h3 class="card-title">{% trans "Gallery" %}</h3>
+	</div>
+	<div class="card-body">
+		<div id="gallery-dropzone" class="dropzone border rounded p-3" style="min-height: 120px; cursor: pointer;">
+			<div class="dz-message text-muted text-center">{% trans "Drop images here or click to upload" %}</div>
+		</div>
+
+		{% if object_pictures is not empty %}
+			<div class="mt-3 row g-2">
+				{% for object_picture in object_pictures %}
+					<div class="col-auto">
+						<div class="position-relative">
+							<img src="/picture/show?id={{ object_picture.picture_id }}" class="img-thumbnail" style="max-height: 150px;" />
+							<form method="post" action="/picture/remove" class="position-absolute top-0 end-0 p-1">
+								<input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+								<input type="hidden" name="object_picture_id" value="{{ object_picture.id }}" />
+								<input type="hidden" name="classname" value="{{ gallery_classname }}" />
+								<input type="hidden" name="object_id" value="{{ gallery_object.id }}" />
+								<button type="submit" class="btn btn-sm btn-danger">{{ tabler.icon('trash') }}</button>
+							</form>
+						</div>
+					</div>
+				{% endfor %}
+			</div>
+		{% else %}
+			<p class="text-muted mt-3 mb-0">{% trans "No gallery pictures yet." %}</p>
+		{% endif %}
+	</div>
+</div>
+
+<script>
+Dropzone.autoDiscover = false;
+new Dropzone('#gallery-dropzone', {
+	url: '/picture/attach',
+	paramName: 'file',
+	acceptedFiles: 'image/*',
+	dictDefaultMessage: '',
+	headers: {'X-Csrf-Token': document.querySelector('meta[name="csrf-token"]').content},
+	params: { classname: '{{ gallery_classname }}', object_id: {{ gallery_object.id }} },
+	init: function () {
+		this.on('success', function () {
+			location.reload();
+		});
+		this.on('error', function (file, message) {
+			alert('Upload failed: ' + (message.error || message));
+			this.removeFile(file);
+		});
+	}
+});
+</script>

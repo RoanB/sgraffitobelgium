@@ -2,7 +2,7 @@
 /**
  * Web Module Administrative Sgraffito Detail
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.be>
  */
 
 namespace App\Admin\Module\Sgraffito;
@@ -10,7 +10,6 @@ namespace App\Admin\Module\Sgraffito;
 use \Skeleton\Application\Web\Template;
 use \Skeleton\Application\Web\Module;
 use \Skeleton\Core\Http\Session;
-use \Skeleton\Database\Database;
 
 class Detail extends Module {
 	protected bool $login_required = true;
@@ -18,6 +17,36 @@ class Detail extends Module {
 
 	public function display(): void {
 		$sgraffito = \Sgraffito::get_by_id($_GET['id']);
+
+		/**
+		 * Building link actions
+		 */
+		if (isset($_POST['add_building_id'])) {
+			$building = \Building::get_by_id((int) $_POST['add_building_id']);
+			$sgraffito->add_building($building);
+			Session::redirect('/sgraffito/detail?id=' . $sgraffito->id);
+		}
+
+		if (isset($_POST['remove_building_id'])) {
+			$building = \Building::get_by_id((int) $_POST['remove_building_id']);
+			$sgraffito->remove_building($building);
+			Session::redirect('/sgraffito/detail?id=' . $sgraffito->id);
+		}
+
+		/**
+		 * Actor link actions
+		 */
+		if (isset($_POST['add_actor_id'])) {
+			$actor = \Actor::get_by_id((int) $_POST['add_actor_id']);
+			$sgraffito->add_actor($actor);
+			Session::redirect('/sgraffito/detail?id=' . $sgraffito->id);
+		}
+
+		if (isset($_POST['remove_actor_id'])) {
+			$actor = \Actor::get_by_id((int) $_POST['remove_actor_id']);
+			$sgraffito->remove_actor($actor);
+			Session::redirect('/sgraffito/detail?id=' . $sgraffito->id);
+		}
 
 		if (isset($_POST['sgraffito'])) {
 			$data = $_POST['sgraffito'];
@@ -31,16 +60,16 @@ class Detail extends Module {
 			$sgraffito->text_nl_notes = $data['text_nl_notes'];
 			$sgraffito->text_fr_notes = $data['text_fr_notes'];
 			$sgraffito->picture_id = !empty($data['picture_id']) ? (int) $data['picture_id'] : null;
-			$sgraffito->save();
 
-			if (!empty($data['picture_id'])) {
-				$db = Database::get();
-				$file_id = $db->get_one('SELECT file_id FROM picture WHERE id = ?', [(int) $data['picture_id']]);
-				\Skeleton\File\File::get_by_id((int) $file_id)->cancel_expiration();
+			$errors = \Validation::required($data, ['figurative_decorative', 'style_id', 'theme_id', 'application_method_id', 'sgraffito_placement_id', 'sgraffito_condition_id', 'picture_id']);
+
+			if (empty($errors)) {
+				$sgraffito->save();
+				\Util::cancel_picture_expiration($data['picture_id']);
+
+				Session::set_sticky('message', 'saved');
+				Session::redirect('/sgraffito/detail?id=' . $sgraffito->id);
 			}
-
-			Session::set_sticky('message', 'saved');
-			Session::redirect('/sgraffito/detail?id=' . $sgraffito->id);
 		}
 
 		$styles = \Style::get_all();
@@ -48,6 +77,8 @@ class Detail extends Module {
 		$application_methods = \Application_Method::get_all();
 		$sgraffito_placements = \Sgraffito_Placement::get_all();
 		$sgraffito_conditions = \Sgraffito_Condition::get_all();
+		$buildings = \Building::get_all();
+		$actors = \Actor::get_all();
 
 		$template = Template::get();
 		$template->assign('sgraffito', $sgraffito);
@@ -56,5 +87,11 @@ class Detail extends Module {
 		$template->assign('application_methods', $application_methods);
 		$template->assign('sgraffito_placements', $sgraffito_placements);
 		$template->assign('sgraffito_conditions', $sgraffito_conditions);
+		$template->assign('buildings', $buildings);
+		$template->assign('actors', $actors);
+		$template->assign('linked_buildings', $sgraffito->get_buildings());
+		$template->assign('linked_actors', $sgraffito->get_actors());
+		$template->assign('object_pictures', \Object_Picture::get_by_object($sgraffito));
+		$template->assign('errors', $errors ?? []);
 	}
 }

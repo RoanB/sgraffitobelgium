@@ -103,7 +103,7 @@
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Latitude" %}</label>
 	<div class="col">
-		<input type="text" name="building[lattitude]" class="form-control" value="{{ building.lattitude }}" />
+		<input type="text" name="building[latitude]" class="form-control" value="{{ building.latitude }}" />
 	</div>
 </div>
 <div class="mb-3 row">
@@ -133,6 +133,7 @@ new Dropzone('#building-dropzone', {
 	maxFiles: 1,
 	acceptedFiles: 'image/*',
 	dictDefaultMessage: '',
+	headers: {'X-Csrf-Token': document.querySelector('meta[name="csrf-token"]').content},
 	init: function () {
 		this.on('success', function (file, response) {
 			document.getElementById('building_picture_id').value = response.picture_id;

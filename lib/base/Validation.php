@@ -86,6 +86,64 @@ class Validation {
 	}
 
 	/**
+	 * Check that a set of fields is present and non-empty
+	 *
+	 * @access public
+	 * @param array $data Submitted data
+	 * @param array $fields Required field names
+	 * @return array Errors keyed by field name
+	 */
+	public static function required(array $data, array $fields): array {
+		$errors = [];
+
+		foreach ($fields as $field) {
+			if (isset($data[$field]) === false || trim((string)$data[$field]) === '') {
+				$errors[$field] = 'mandatory';
+			}
+		}
+
+		return $errors;
+	}
+
+	/**
+	 * Validate a latitude value
+	 *
+	 * @access public
+	 * @param string $value Value to validate, empty string is allowed
+	 * @return bool
+	 */
+	public static function latitude(string $value): bool {
+		if (trim($value) === '') {
+			return true;
+		}
+
+		if (is_numeric($value) === false) {
+			return false;
+		}
+
+		return (float)$value >= -90 && (float)$value <= 90;
+	}
+
+	/**
+	 * Validate a longitude value
+	 *
+	 * @access public
+	 * @param string $value Value to validate, empty string is allowed
+	 * @return bool
+	 */
+	public static function longitude(string $value): bool {
+		if (trim($value) === '') {
+			return true;
+		}
+
+		if (is_numeric($value) === false) {
+			return false;
+		}
+
+		return (float)$value >= -180 && (float)$value <= 180;
+	}
+
+	/**
 	 * Validate a VAT number.
 	 */
 	public static function vat(string $vat_number, Country $country, &$resolver_used): bool {

@@ -2,7 +2,7 @@
 /**
  * Web Module Administrative Province Detail
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.be>
  */
 
 namespace App\Admin\Module\Province;
@@ -24,15 +24,20 @@ class Detail extends Module {
 			$province->text_en_name = $data['text_en_name'];
 			$province->text_nl_name = $data['text_nl_name'];
 			$province->text_fr_name = $data['text_fr_name'];
-			$province->save();
 
-			Session::set_sticky('message', 'saved');
-			Session::redirect('/province/detail?id=' . $province->id);
+			$errors = \Validation::required($data, ['country_id']);
+
+			if (empty($errors)) {
+				$province->save();
+				Session::set_sticky('message', 'saved');
+				Session::redirect('/province/detail?id=' . $province->id);
+			}
 		}
 
 		$countries = \Country::get_grouped();
 		$template = Template::get();
 		$template->assign('province', $province);
 		$template->assign('countries', $countries);
+		$template->assign('errors', $errors ?? []);
 	}
 }

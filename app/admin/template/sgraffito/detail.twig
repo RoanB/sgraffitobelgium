@@ -13,8 +13,12 @@
 		{{ tabler.alert('success', 'The sgraffito has been saved successfully.'|trans, '', true) }}
 	{% endif %}
 
+	{% if errors is defined and errors|length > 0 %}
+		{{ tabler.alert('danger', 'Please correct the following errors.'|trans, tabler.show_errors(errors), true) }}
+	{% endif %}
+
 	<div class="row">
-		<div class="col-12">
+		<div class="col-12 col-lg-6">
 			<form method="post" action="/sgraffito/detail?id={{ sgraffito.id }}">
 				<div class="card">
 					<div class="card-header">
@@ -29,6 +33,95 @@
 					</div>
 				</div>
 			</form>
+		</div>
+		<div class="col-12 col-lg-6">
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{% trans "Buildings" %}</h3>
+				</div>
+				<div class="card-body">
+					<form method="post" action="/sgraffito/detail?id={{ sgraffito.id }}">
+						<div class="input-group mb-3">
+							<select name="add_building_id" class="form-select">
+								<option value="">-- {% trans "Select building" %} --</option>
+								{% for building in buildings %}
+									<option value="{{ building.id }}">
+										{% if building.name is not empty %}{{ building.name }}{% else %}{{ building.street }} {{ building.house_number }}, {{ building.city }}{% endif %}
+									</option>
+								{% endfor %}
+							</select>
+							<button type="submit" class="btn btn-primary">{% trans "Add" %}</button>
+						</div>
+					</form>
+					{% if linked_buildings is not empty %}
+						<form method="post" action="/sgraffito/detail?id={{ sgraffito.id }}">
+							<table class="table table-sm table-vcenter">
+								<tbody>
+									{% for building in linked_buildings %}
+										<tr>
+											<td>
+												<a href="/building/detail?id={{ building.id }}">
+													{% if building.name is not empty %}{{ building.name }}{% else %}{{ building.street }} {{ building.house_number }}, {{ building.city }}{% endif %}
+												</a>
+											</td>
+											<td class="w-1 text-end">
+												<button type="submit" name="remove_building_id" value="{{ building.id }}" class="btn btn-sm btn-ghost-danger" title="{% trans "Remove" %}">
+													{{ tabler.icon('trash') }}
+												</button>
+											</td>
+										</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						</form>
+					{% else %}
+						<p class="text-muted mb-0">{% trans "No buildings linked to this sgraffito yet." %}</p>
+					{% endif %}
+				</div>
+			</div>
+
+			<div class="card mb-3">
+				<div class="card-header">
+					<h3 class="card-title">{% trans "Actors" %}</h3>
+				</div>
+				<div class="card-body">
+					<form method="post" action="/sgraffito/detail?id={{ sgraffito.id }}">
+						<div class="input-group mb-3">
+							<select name="add_actor_id" class="form-select">
+								<option value="">-- {% trans "Select actor" %} --</option>
+								{% for actor in actors %}
+									<option value="{{ actor.id }}">{{ actor.firstname }} {{ actor.lastname }}</option>
+								{% endfor %}
+							</select>
+							<button type="submit" class="btn btn-primary">{% trans "Add" %}</button>
+						</div>
+					</form>
+					{% if linked_actors is not empty %}
+						<form method="post" action="/sgraffito/detail?id={{ sgraffito.id }}">
+							<table class="table table-sm table-vcenter">
+								<tbody>
+									{% for actor in linked_actors %}
+										<tr>
+											<td>
+												<a href="/actor/detail?id={{ actor.id }}">{{ actor.firstname }} {{ actor.lastname }}</a>
+											</td>
+											<td class="w-1 text-end">
+												<button type="submit" name="remove_actor_id" value="{{ actor.id }}" class="btn btn-sm btn-ghost-danger" title="{% trans "Remove" %}">
+													{{ tabler.icon('trash') }}
+												</button>
+											</td>
+										</tr>
+									{% endfor %}
+								</tbody>
+							</table>
+						</form>
+					{% else %}
+						<p class="text-muted mb-0">{% trans "No actors linked to this sgraffito yet." %}</p>
+					{% endif %}
+				</div>
+			</div>
+
+			{% include '_default/gallery.twig' with { gallery_classname: 'Sgraffito', gallery_object: sgraffito, object_pictures: object_pictures } %}
 		</div>
 	</div>
 {% endblock %}

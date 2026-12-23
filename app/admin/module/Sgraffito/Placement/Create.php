@@ -2,7 +2,7 @@
 /**
  * Web Module Administrative Sgraffito Placement Create
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.be>
  */
 
 namespace App\Admin\Module\Sgraffito\Placement;
@@ -16,7 +16,7 @@ class Create extends Module {
 	protected ?string $template = 'sgraffito/placement/create.twig';
 
 	public function display(): void {
-		$sgraffito_placement = new \Sgraffito_Placement();
+		$sgraffito_placement = new \Placement();
 
 		if (isset($_POST['sgraffito_placement'])) {
 			$data = $_POST['sgraffito_placement'];
@@ -24,16 +24,18 @@ class Create extends Module {
 			$sgraffito_placement->text_en_name = $data['text_en_name'];
 			$sgraffito_placement->text_nl_name = $data['text_nl_name'];
 			$sgraffito_placement->text_fr_name = $data['text_fr_name'];
-			$sgraffito_placement->text_en_notes = $data['text_en_notes'];
-			$sgraffito_placement->text_nl_notes = $data['text_nl_notes'];
-			$sgraffito_placement->text_fr_notes = $data['text_fr_notes'];
-			$sgraffito_placement->save();
 
-			Session::set_sticky('message', 'created');
-			Session::redirect('/sgraffito/placement/detail?id=' . $sgraffito_placement->id);
+			$errors = \Validation::required($data, ['identifier', 'text_en_name', 'text_nl_name']);
+
+			if (empty($errors)) {
+				$sgraffito_placement->save();
+				Session::set_sticky('message', 'created');
+				Session::redirect('/sgraffito/placement/detail?id=' . $sgraffito_placement->id);
+			}
 		}
 
 		$template = Template::get();
 		$template->assign('sgraffito_placement', $sgraffito_placement);
+		$template->assign('errors', $errors ?? []);
 	}
 }

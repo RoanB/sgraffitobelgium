@@ -8,6 +8,11 @@
 {% endblock header_breadcrumb %}
 
 {% block content %}
+
+	{% if env.sticky_session.message == 'archived' %}
+		{{ tabler.alert('info', 'The record has been archived.'|trans, '', true) }}
+	{% endif %}
+
     {% if env.sticky_session.message == 'created' %}
         {{ tabler.alert('success', 'The building type has been created successfully.'|trans, '', true) }}
     {% elseif env.sticky_session.message == 'expired_session' %}
@@ -130,6 +135,9 @@
 										<a href="/building/type/detail?id={{ building_type.id }}">
 											{{ tabler.icon('edit') }}
 										</a>
+									<a href="#" data-archive="/building/type/delete?id={{ building_type.id }}">
+										{{ tabler.icon('trash') }}
+									</a>
 									</td>
 								</tr>
 							{% endfor %}

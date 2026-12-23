@@ -2,7 +2,7 @@
 /**
  * Web Module Administrative Building Type Create
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.be>
  */
 
 namespace App\Admin\Module\Building\Type;
@@ -12,29 +12,11 @@ use \Skeleton\Application\Web\Module;
 use \Skeleton\Core\Http\Session;
 
 class Create extends Module {
-	/**
-	 * Login required
-	 *
-	 * @access protected
-	 * @var bool $login_required
-	 */
 	protected bool $login_required = true;
-
-	/**
-	 * Template
-	 *
-	 * @access protected
-	 * @var string $template
-	 */
 	protected ?string $template = 'building/type/create.twig';
 
-	/**
-	 * Display method
-	 *
-	 * @access public
-	 */
 	public function display(): void {
-		$building_type = new \Building_Type();
+		$building_type = new \Type();
 
 		if (isset($_POST['building_type'])) {
 			$data = $_POST['building_type'];
@@ -42,13 +24,18 @@ class Create extends Module {
 			$building_type->text_en_name = $data['text_en_name'];
 			$building_type->text_nl_name = $data['text_nl_name'];
 			$building_type->text_fr_name = $data['text_fr_name'];
-			$building_type->save();
 
-			Session::set_sticky('message', 'created');
-			Session::redirect('/building/type/detail?id=' . $building_type->id);
+			$errors = \Validation::required($data, ['identifier', 'text_en_name', 'text_nl_name']);
+
+			if (empty($errors)) {
+				$building_type->save();
+				Session::set_sticky('message', 'created');
+				Session::redirect('/building/type/detail?id=' . $building_type->id);
+			}
 		}
 
 		$template = Template::get();
 		$template->assign('building_type', $building_type);
+		$template->assign('errors', $errors ?? []);
 	}
 }

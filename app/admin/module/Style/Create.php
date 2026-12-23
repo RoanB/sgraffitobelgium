@@ -1,4 +1,10 @@
 <?php
+/**
+ * Web Module Administrative Style Create
+ *
+ * @author Roan Buysse <roan@buysse.be>
+ */
+
 namespace App\Admin\Module\Style;
 
 use \Skeleton\Application\Web\Template;
@@ -18,13 +24,18 @@ class Create extends Module {
 			$style->text_en_name = $data['text_en_name'];
 			$style->text_nl_name = $data['text_nl_name'];
 			$style->text_fr_name = $data['text_fr_name'];
-			$style->save();
 
-			Session::set_sticky('message', 'created');
-			Session::redirect('/style/detail?id=' . $style->id);
+			$errors = \Validation::required($data, ['identifier', 'text_en_name', 'text_nl_name']);
+
+			if (empty($errors)) {
+				$style->save();
+				Session::set_sticky('message', 'created');
+				Session::redirect('/style/detail?id=' . $style->id);
+			}
 		}
 
 		$template = Template::get();
 		$template->assign('style', $style);
+		$template->assign('errors', $errors ?? []);
 	}
 }

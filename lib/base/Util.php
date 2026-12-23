@@ -12,6 +12,31 @@
 
 class Util {
 	/**
+	 * Cancel the expiration of an uploaded picture
+	 *
+	 * Newly uploaded pictures expire after two hours. When a picture is kept
+	 * by a form save or attached to an object, its expiration must be
+	 * cancelled so the file is not removed.
+	 *
+	 * @access public
+	 * @param ?int $picture_id Picture id, may be empty or invalid
+	 */
+	public static function cancel_picture_expiration($picture_id): void {
+		if (empty($picture_id)) {
+			return;
+		}
+
+		$db = \Skeleton\Database\Database::get();
+		$file_id = $db->get_one('SELECT file_id FROM picture WHERE id = ?', [(int) $picture_id]);
+
+		if ($file_id === null) {
+			return;
+		}
+
+		\Skeleton\File\File::get_by_id((int) $file_id)->cancel_expiration();
+	}
+
+	/**
 	 * Fetches the mime type for a certain file
 	 *
 	 * @param string $file The path to the file

@@ -9,6 +9,10 @@
 {% endblock header_breadcrumb %}
 
 {% block content %}
+	{% if errors is defined and errors|length > 0 %}
+		{{ tabler.alert('danger', 'Please correct the following errors.'|trans, tabler.show_errors(errors), true) }}
+	{% endif %}
+
 	<div class="row">
 		<div class="col-12">
 			<form method="post" action="/theme/create">

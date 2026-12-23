@@ -2,7 +2,7 @@
 /**
  * Web Module Administrative Building Create
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.be>
  */
 
 namespace App\Admin\Module\Building;
@@ -10,7 +10,6 @@ namespace App\Admin\Module\Building;
 use \Skeleton\Application\Web\Template;
 use \Skeleton\Application\Web\Module;
 use \Skeleton\Core\Http\Session;
-use \Skeleton\Database\Database;
 
 class Create extends Module {
 	protected bool $login_required = true;
@@ -28,7 +27,7 @@ class Create extends Module {
 			$building->zip = $data['zip'];
 			$building->city = $data['city'];
 			$building->longitude = $data['longitude'];
-			$building->lattitude = $data['lattitude'];
+			$building->latitude = $data['latitude'];
 			$building->country_id = $data['country_id'];
 			$building->province_id = $data['province_id'] ?: null;
 			$building->building_type_id = $data['building_type_id'] ?: null;
@@ -36,16 +35,24 @@ class Create extends Module {
 			$building->text_en_notes = $data['text_en_notes'];
 			$building->text_nl_notes = $data['text_nl_notes'];
 			$building->text_fr_notes = $data['text_fr_notes'];
-			$building->save();
 
-			if (!empty($data['picture_id'])) {
-				$db = Database::get();
-				$file_id = $db->get_one('SELECT file_id FROM picture WHERE id = ?', [(int) $data['picture_id']]);
-				\Skeleton\File\File::get_by_id((int) $file_id)->cancel_expiration();
+			$errors = \Validation::required($data, ['country_id']);
+
+			if (\Validation::latitude($data['latitude']) === false) {
+				$errors['latitude'] = 'invalid';
 			}
 
-			Session::set_sticky('message', 'created');
-			Session::redirect('/building/detail?id=' . $building->id);
+			if (\Validation::longitude($data['longitude']) === false) {
+				$errors['longitude'] = 'invalid';
+			}
+
+			if (empty($errors)) {
+				$building->save();
+				\Util::cancel_picture_expiration($data['picture_id']);
+
+				Session::set_sticky('message', 'created');
+				Session::redirect('/building/detail?id=' . $building->id);
+			}
 		}
 
 		$building_types = \Building_Type::get_all();
@@ -57,5 +64,6 @@ class Create extends Module {
 		$template->assign('building_types', $building_types);
 		$template->assign('countries', $countries);
 		$template->assign('provinces', $provinces);
+		$template->assign('errors', $errors ?? []);
 	}
 }

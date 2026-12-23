@@ -13,8 +13,12 @@
 		{{ tabler.alert('success', 'The actor has been saved successfully.'|trans, '', true) }}
 	{% endif %}
 
+	{% if errors is defined and errors|length > 0 %}
+		{{ tabler.alert('danger', 'Please correct the following errors.'|trans, tabler.show_errors(errors), true) }}
+	{% endif %}
+
 	<div class="row">
-		<div class="col-12">
+		<div class="col-12 col-lg-6">
 			<form method="post" action="/actor/detail?id={{ actor.id }}">
 				<div class="card">
 					<div class="card-header">
@@ -29,6 +33,34 @@
 					</div>
 				</div>
 			</form>
+
+			{% include '_default/gallery.twig' with { gallery_classname: 'Actor', gallery_object: actor, object_pictures: object_pictures } %}
+		</div>
+		<div class="col-12 col-lg-6">
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">{% trans "Sgraffiti" %}</h3>
+				</div>
+				<div class="card-body">
+					{% if sgraffiti is not empty %}
+						<table class="table table-sm table-vcenter">
+							<tbody>
+								{% for sgraffito in sgraffiti %}
+									<tr>
+										<td>
+											<a href="/sgraffito/detail?id={{ sgraffito.id }}">
+												{{ sgraffito.figurative_decorative|capitalize }} #{{ sgraffito.id }}
+											</a>
+										</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					{% else %}
+						<p class="text-muted mb-0">{% trans "No sgraffiti linked to this actor yet." %}</p>
+					{% endif %}
+				</div>
+			</div>
 		</div>
 	</div>
 {% endblock %}

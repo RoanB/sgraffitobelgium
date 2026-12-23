@@ -2,7 +2,7 @@
 /**
  * Web Module Administrative Actor Create
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.be>
  */
 
 namespace App\Admin\Module\Actor;
@@ -10,7 +10,6 @@ namespace App\Admin\Module\Actor;
 use \Skeleton\Application\Web\Template;
 use \Skeleton\Application\Web\Module;
 use \Skeleton\Core\Http\Session;
-use \Skeleton\Database\Database;
 
 class Create extends Module {
 	protected bool $login_required = true;
@@ -29,16 +28,24 @@ class Create extends Module {
 			$actor->actor_functionality_id = $data['actor_functionality_id'] ?: null;
 			$actor->actor_role_id = $data['actor_role_id'] ?: null;
 			$actor->picture_id = !empty($data['picture_id']) ? (int) $data['picture_id'] : null;
-			$actor->save();
 
-			if (!empty($data['picture_id'])) {
-				$db = Database::get();
-				$file_id = $db->get_one('SELECT file_id FROM picture WHERE id = ?', [(int) $data['picture_id']]);
-				\Skeleton\File\File::get_by_id((int) $file_id)->cancel_expiration();
+			$errors = \Validation::required($data, ['firstname', 'lastname']);
+
+			if ($data['birth_date'] !== '' && \Validation::date($data['birth_date']) === false) {
+				$errors['birth_date'] = 'invalid';
 			}
 
-			Session::set_sticky('message', 'created');
-			Session::redirect('/actor/detail?id=' . $actor->id);
+			if ($data['death_date'] !== '' && \Validation::date($data['death_date']) === false) {
+				$errors['death_date'] = 'invalid';
+			}
+
+			if (empty($errors)) {
+				$actor->save();
+				\Util::cancel_picture_expiration($data['picture_id']);
+
+				Session::set_sticky('message', 'created');
+				Session::redirect('/actor/detail?id=' . $actor->id);
+			}
 		}
 
 		$styles = \Style::get_all();
@@ -50,5 +57,6 @@ class Create extends Module {
 		$template->assign('styles', $styles);
 		$template->assign('actor_functionalities', $actor_functionalities);
 		$template->assign('actor_roles', $actor_roles);
+		$template->assign('errors', $errors ?? []);
 	}
 }

@@ -19,7 +19,7 @@
 	<div class="col">
 		<select name="sgraffito[figurative_decorative]" class="form-select">
 			<option value="figurative" {% if sgraffito.figurative_decorative == 'figurative' %}selected{% endif %}>{% trans "Figurative" %}</option>
-			<option value="decoractive" {% if sgraffito.figurative_decorative == 'decoractive' %}selected{% endif %}>{% trans "Decorative" %}</option>
+			<option value="decorative" {% if sgraffito.figurative_decorative == 'decorative' %}selected{% endif %}>{% trans "Decorative" %}</option>
 		</select>
 	</div>
 </div>
@@ -105,6 +105,7 @@ new Dropzone('#sgraffito-dropzone', {
 	maxFiles: 1,
 	acceptedFiles: 'image/*',
 	dictDefaultMessage: '',
+	headers: {'X-Csrf-Token': document.querySelector('meta[name="csrf-token"]').content},
 	init: function () {
 		this.on('success', function (file, response) {
 			document.getElementById('sgraffito_picture_id').value = response.picture_id;

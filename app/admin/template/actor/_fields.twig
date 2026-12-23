@@ -80,6 +80,7 @@ new Dropzone('#actor-dropzone', {
 	maxFiles: 1,
 	acceptedFiles: 'image/*',
 	dictDefaultMessage: '',
+	headers: {'X-Csrf-Token': document.querySelector('meta[name="csrf-token"]').content},
 	init: function () {
 		this.on('success', function (file, response) {
 			document.getElementById('actor_picture_id').value = response.picture_id;

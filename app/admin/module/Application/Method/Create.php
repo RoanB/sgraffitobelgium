@@ -1,4 +1,10 @@
 <?php
+/**
+ * Web Module Administrative Application Method Create
+ *
+ * @author Roan Buysse <roan@buysse.be>
+ */
+
 namespace App\Admin\Module\Application\Method;
 
 use \Skeleton\Application\Web\Template;
@@ -10,7 +16,7 @@ class Create extends Module {
 	protected ?string $template = 'application/method/create.twig';
 
 	public function display(): void {
-		$application_method = new \Application_Method();
+		$application_method = new \Method();
 
 		if (isset($_POST['application_method'])) {
 			$data = $_POST['application_method'];
@@ -18,13 +24,18 @@ class Create extends Module {
 			$application_method->text_en_name = $data['text_en_name'];
 			$application_method->text_nl_name = $data['text_nl_name'];
 			$application_method->text_fr_name = $data['text_fr_name'];
-			$application_method->save();
 
-			Session::set_sticky('message', 'created');
-			Session::redirect('/application/method/detail?id=' . $application_method->id);
+			$errors = \Validation::required($data, ['identifier', 'text_en_name', 'text_nl_name']);
+
+			if (empty($errors)) {
+				$application_method->save();
+				Session::set_sticky('message', 'created');
+				Session::redirect('/application/method/detail?id=' . $application_method->id);
+			}
 		}
 
 		$template = Template::get();
 		$template->assign('application_method', $application_method);
+		$template->assign('errors', $errors ?? []);
 	}
 }

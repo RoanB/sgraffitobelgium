@@ -2,7 +2,7 @@
 /**
  * Web Module Administrative Sgraffito Condition Create
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.be>
  */
 
 namespace App\Admin\Module\Sgraffito\Condition;
@@ -16,7 +16,7 @@ class Create extends Module {
 	protected ?string $template = 'sgraffito/condition/create.twig';
 
 	public function display(): void {
-		$sgraffito_condition = new \Sgraffito_Condition();
+		$sgraffito_condition = new \Condition();
 
 		if (isset($_POST['sgraffito_condition'])) {
 			$data = $_POST['sgraffito_condition'];
@@ -24,16 +24,18 @@ class Create extends Module {
 			$sgraffito_condition->text_en_name = $data['text_en_name'];
 			$sgraffito_condition->text_nl_name = $data['text_nl_name'];
 			$sgraffito_condition->text_fr_name = $data['text_fr_name'];
-			$sgraffito_condition->text_en_notes = $data['text_en_notes'];
-			$sgraffito_condition->text_nl_notes = $data['text_nl_notes'];
-			$sgraffito_condition->text_fr_notes = $data['text_fr_notes'];
-			$sgraffito_condition->save();
 
-			Session::set_sticky('message', 'created');
-			Session::redirect('/sgraffito/condition/detail?id=' . $sgraffito_condition->id);
+			$errors = \Validation::required($data, ['identifier', 'text_en_name', 'text_nl_name']);
+
+			if (empty($errors)) {
+				$sgraffito_condition->save();
+				Session::set_sticky('message', 'created');
+				Session::redirect('/sgraffito/condition/detail?id=' . $sgraffito_condition->id);
+			}
 		}
 
 		$template = Template::get();
 		$template->assign('sgraffito_condition', $sgraffito_condition);
+		$template->assign('errors', $errors ?? []);
 	}
 }

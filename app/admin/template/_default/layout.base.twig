@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>When digital invoicing meets ancient Egypt</title>
+	<title>Sgraffito Belgium</title>
 
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
@@ -15,6 +15,7 @@
 	<meta name="mobile-web-app-capable" content="yes">
 	<meta name="HandheldFriendly" content="True">
 	<meta name="MobileOptimized" content="320">
+	<meta name="csrf-token" content="{{ csrf_token }}" />
 
 	<link rel="icon" href="/favicon.ico" type="image/x-icon"/>
 	<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
@@ -160,6 +161,28 @@
 			</div>
 		</footer>
 	</div>
+
+	<div class="modal fade" id="archive-modal" tabindex="-1">
+		<div class="modal-dialog modal-sm" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title">{% trans "Archive" %}</h4>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+				</div>
+				<div class="modal-body">
+					<p>{% trans "Are you sure you want to archive this record?" %}</p>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-link" data-bs-dismiss="modal">{% trans "Cancel" %}</button>
+					<form method="post" action="#" id="archive-form">
+						<input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+						<button type="submit" class="btn btn-danger">{% trans "Archive" %}</button>
+					</form>
+				</div>
+			</div>
+		</div>
+	</div>
+
 	<script src="/tabler--core/dist/js/tabler.min.js"></script>
 </body>
 </html>
