@@ -37,6 +37,16 @@
 			</span>
 		</a>
 	</li>
+	{% if user.admin %}
+		<li class="nav-item">
+			<a class="nav-link" href="/user">
+				<span class="nav-link-title">
+					{{ tabler.icon('users-group') }}
+					{% trans "Users" %}
+				</span>
+			</a>
+		</li>
+	{% endif %}
 	<li class="nav-item dropdown">
 		<a class="nav-link dropdown-toggle" href="#navbar-base" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
 			<span class="nav-link-title">{{ tabler.icon('list') }}

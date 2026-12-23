@@ -1,0 +1,55 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Create a user or reset an existing user's password from the command line
+ *
+ * Usage:
+ *   php util/bin/user <email> <password> [admin]
+ *
+ * When the e-mail address already exists, the password is reset and, with
+ * "admin", the account is promoted to administrator. This replaces the test
+ * user that the init migration used to create (REQ-012).
+ */
+
+ini_set('memory_limit', '512M');
+ini_set('display_errors', 1);
+
+include __DIR__ . '/../../lib/base/Bootstrap.php';
+Bootstrap::boot();
+
+if (count($argv) < 3) {
+	fwrite(STDERR, "Usage: php util/bin/user <email> <password> [admin]\n");
+	exit(1);
+}
+
+$email = $argv[1];
+$password = $argv[2];
+$admin = (count($argv) > 3 && $argv[3] === 'admin');
+
+if (Validation::email($email) === false) {
+	fwrite(STDERR, "Error: not a valid e-mail address\n");
+	exit(1);
+}
+
+try {
+	$user = User::get_by_email($email);
+	$exists = true;
+} catch (\Exception $e) {
+	$user = new User();
+	$user->email = $email;
+	$exists = false;
+}
+
+$user->password = $password;
+
+if ($admin) {
+	$user->admin = true;
+}
+
+$user->save();
+
+if ($exists) {
+	echo "Existing user updated: " . $email . ($admin ? " (admin)" : "") . "\n";
+} else {
+	echo "User created: " . $email . ($admin ? " (admin)" : "") . "\n";
+}

@@ -2,7 +2,7 @@
 /**
  * User
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.be>
  */
 
 use \Skeleton\Database\Database;
@@ -19,6 +19,8 @@ class User {
 
 	/**
 	 * Set
+	 *
+	 * Setting the password property hashes it instead of storing it in clear text
 	 *
 	 * @access public
 	 */
@@ -39,17 +41,11 @@ class User {
 	 */
 	public function validate(array &$errors = []): bool {
 		$errors = [];
-		$mandatories = [ 'email', 'firstname', 'lastname', 'street', 'housenumber', 'zipcode', 'city', 'country_id' ];
-		$mandatories_admin = [ 'email', 'password' ];
 
-		if (isset($this->admin) && $this->admin) {
-			$mandatories = $mandatories_admin;
-		}
-
-		foreach ($mandatories as $mandatory) {
-			if (empty($this->$mandatory) === true) {
-				$errors[$mandatory] = 'mandatory';
-			}
+		if (empty($this->email) === true) {
+			$errors['email'] = 'mandatory';
+		} elseif (\Validation::email($this->email) === false) {
+			$errors['email'] = 'invalid';
 		}
 
 		if (isset($this->email)) {
@@ -58,68 +54,12 @@ class User {
 				if (!isset($this->id) or $this->id !== $user->id) {
 					$errors['email'] = 'duplicate';
 				}
-			} catch (\Exception $e) { }
-		}
-
-		if (
-			empty($this->phone) === false
-			&& empty($this->country_id) === false
-			&& Validation::phone($this->phone, $this->country, true) === false
-		) {
-			$errors['phone'] = 'invalid';
-		}
-
-		if (
-			empty($this->zipcode) === false
-			&& empty($this->country_id) === false
-			&& Validation::zipcode($this->zipcode, $this->country) === false
-		) {
-			$errors['zipcode'] = 'invalid';
+			} catch (\Exception $e) {
+				// No user exists with this e-mail address, which is what we want
+			}
 		}
 
 		return count($errors) === 0;
-	}
-
-	/**
-	 * get organizations
-	 *
-	 * @access public
-	 * @return array
-	 */
-	public function get_organizations(): array {
-		$results = [];
-		$organization_users = \Organization_User::get_by_user($this);
-		foreach ($organization_users as $organization_user) {
-			$results[] = $organization_user->organization;
-		}
-		return $results;
-	}
-
-	/**
-	 * has organization
-	 *
-	 * @access public
-	 * @param Organization $organization
-	 * @return bool
-	 */
-	public function has_organization(Organization $organization): bool {
-		try {
-			Organization_User::get_by_organization_user($organization, $this);
-			return true;
-		} catch (Exception $e) {
-			return false;
-		}
-	}
-
-	/**
-	 * get organization user
-	 *
-	 * @access public
-	 * @param Organization $organization
-	 * @return Organization_User
-	 */
-	public function get_organization_user(Organization $organization): Organization_User {
-		return \Organization_User::get_by_organization_user($organization, $this);
 	}
 
 	/**
@@ -129,11 +69,6 @@ class User {
 	 * @param string $password
 	 */
 	public function set_password(string $password): void {
-		// if (Validation::password($password) === false) {
-		// 	Syslog::write('User ' . $this->email . ' set password failed', Syslog::LOG_TYPE_WARNING);
-		// 	throw new Exception("Password not strong enough");
-		// }
-
 		$this->details['password'] = password_hash($password, PASSWORD_DEFAULT);
 	}
 
@@ -149,36 +84,57 @@ class User {
 	}
 
 	/**
-	 * send_verify_email
+	 * Generate and store a password reset token, valid for two hours
+	 *
+	 * The token itself is only returned once, only its hash is stored.
 	 *
 	 * @access public
+	 * @return string
 	 */
-	public function send_verify_email() {
-		$transaction = new Transaction_Email_User_Verify();
-		$transaction->data = ['user_id' => $this->id];
-		$transaction->schedule();
+	public function set_reset_token(): string {
+		$token = bin2hex(random_bytes(32));
+
+		$this->details['reset_token'] = password_hash($token, PASSWORD_DEFAULT);
+		$this->details['reset_expires'] = date('Y-m-d H:i:s', time() + 7200);
+		$this->save();
+
+		return $token;
 	}
 
 	/**
-	 * verify
+	 * Remove the password reset token
 	 *
 	 * @access public
-	 * @return void
 	 */
-	public function verify(): void {
-		$this->verified = true;
-		$this->save(false);
+	public function clear_reset_token(): void {
+		$this->details['reset_token'] = null;
+		$this->details['reset_expires'] = null;
+		$this->save();
 	}
 
 	/**
-	 * reset_password
+	 * send_password_reset_email
+	 *
+	 * Sends a password reset mail with the single-use link. Uses the PHP mail()
+	 * function; the mail server of the shared hosting environment must be
+	 * configured to deliver it (see DEPLOY.md).
 	 *
 	 * @access public
+	 * @param string $reset_url Absolute URL with the reset token
 	 */
-	public function reset_password() {
-		// $transaction = new Transaction_Email_User_Password_Reset();
-		// $transaction->data = ['user_id' => $this->id];
-		// $transaction->schedule();
+	public function send_password_reset_email(string $reset_url): void {
+		$subject = 'Sgraffito Belgium: password reset';
+
+		$body = "Hello,\n\n"
+			. "Someone requested a password reset for your Sgraffito Belgium account.\n"
+			. "If this was you, open the following link within two hours to choose a new password:\n\n"
+			. $reset_url . "\n\n"
+			. "If you did not request this, you can safely ignore this mail and your current password will keep working.\n\n"
+			. "Sgraffito Belgium\n";
+
+		$headers = 'From: no-reply@sgraffitobelgium.be' . "\r\n";
+
+		mail($this->email, $subject, $body, $headers);
 	}
 
 	/**
@@ -195,6 +151,30 @@ class User {
 			throw new \Exception('Not found');
 		}
 		return self::get_by_id($id);
+	}
+
+	/**
+	 * Get a user by password reset token
+	 *
+	 * Only users with a token that has not expired are considered. Returns null
+	 * when no user matches the token.
+	 *
+	 * @access public
+	 * @param string $token
+	 * @return ?User
+	 */
+	public static function get_by_reset_token(string $token): ?\User {
+		$db = Database::get();
+		$ids = $db->get_column('SELECT id FROM user WHERE reset_token IS NOT NULL AND reset_expires > NOW()', []);
+
+		foreach ($ids as $id) {
+			$user = self::get_by_id($id);
+			if (password_verify($token, $user->reset_token)) {
+				return $user;
+			}
+		}
+
+		return null;
 	}
 
 	/**

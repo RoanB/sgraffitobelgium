@@ -2,7 +2,7 @@
 /**
  * Module Login
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.be>
  */
 
 namespace App\Admin\Module;
@@ -66,50 +66,15 @@ class Login extends Module {
 				setcookie('sgraffito_login', $_POST['login'], time() - 3600);
 			}
 
-			$_SESSION['user'] = $user;
-			if ($user->admin) {
-				Session::redirect('/');
-			}
-
-			$last_used_organization = null;
-			if (empty($_SESSION['user']->last_used_organization_id) === false) {
-				$last_used_organization = \Organization::get_by_id($_SESSION['user']->last_used_organization_id);
-			}
-
-			if ($last_used_organization !== null && $_SESSION['user']->has_organization($last_used_organization)) {
-				$_SESSION['organization'] = $last_used_organization;
-				Session::redirect('/');
-			}
-
-			$organizations = $user->get_organizations();
-			if (count($organizations) > 0) {
-				$organization = array_shift($organizations);
-				$_SESSION['organization'] = $organization;
-				Session::redirect('/');
-			}
-
-			if (empty($_SESSION['user']->admin)) {
-				unset($_SESSION['user']);
-				Session::set_sticky('message', 'no_organization');
+			// The admin interface is only accessible for administrators
+			if (empty($user->admin)) {
+				Session::set_sticky('message', 'no_access');
 				Session::redirect('/login');
 			}
 
+			$_SESSION['user'] = $user;
+			Session::redirect('/');
 		}
-	}
-
-	/**
-	 * Switch
-	 *
-	 * @access public
-	 */
-	public function display_select(): void {
-		$organization = \Organization::get_by_id($_GET['id']);
-		if ($_SESSION['user']->has_organization($organization)) {
-			$_SESSION['user']->last_used_organization_id = $organization->id;
-			$_SESSION['user']->save();
-			$_SESSION['organization'] = $organization;
-		}
-		Session::redirect('/');
 	}
 
 	/**
@@ -118,48 +83,77 @@ class Login extends Module {
 	 * @access public
 	 */
 	public function display_logout(): void {
-		if (isset($_SESSION['admin_user'])) {
-			$_SESSION['user'] = $_SESSION['admin_user'];
-			unset($_SESSION['admin_user']);
-			if (isset($_SESSION['admin_organization'])) {
-				$_SESSION['organization'] = $_SESSION['admin_organization'];
-				unset($_SESSION['admin_organization']);
-			} else {
-				unset($_SESSION['organization']);
-			}
-			Session::redirect('/');
-		}
-		Session::Destroy();
-		Session::redirect('/');
+		Session::destroy();
+		Session::start();
+		Session::redirect('/login');
 	}
 
 	/**
-	 * Forgot password
+	 * Forgot password: request a reset link by e-mail address
 	 *
 	 * @access public
 	 */
 	public function display_forgot_password(): void {
+		$this->template = 'login/forgot_password.twig';
 		$template = Template::get();
 		$errors = [];
 
 		if (isset($_POST['email'])) {
-			// TODO: implement password recovery strategy chosen here
-			Session::redirect('/login');
+			if (\Validation::email($_POST['email']) === false) {
+				$errors['email'] = 'invalid';
+			} else {
+				try {
+					$user = \User::get_by_email($_POST['email']);
+					$token = $user->set_reset_token();
+
+					$application = \Skeleton\Core\Application::get();
+					$reset_url = 'https://' . $application->hostname . '/login?action=reset_password&token=' . $token;
+					$user->send_password_reset_email($reset_url);
+				} catch (\Exception $e) {
+					// Unknown e-mail address: do not reveal whether the account exists
+				}
+
+				Session::set_sticky('message', 'password_reset_sent');
+				Session::redirect('/login');
+			}
 		}
 
 		$template->assign('errors', $errors);
 	}
 
-	/*
-	 * display_verify
+	/**
+	 * Reset password: choose a new password with a valid reset token
 	 *
 	 * @access public
 	 */
-	public function display_verify() {
-		$user = \User::get_by_uuid($_GET['id']);
-		$user->verify();
+	public function display_reset_password(): void {
+		$this->template = 'login/reset_password.twig';
+		$template = Template::get();
+		$errors = [];
 
-		Session::set_sticky('message', 'verify_success');
-		Session::redirect('/login');
+		$user = \User::get_by_reset_token((string) ($_GET['token'] ?? ''));
+
+		if ($user === null) {
+			Session::set_sticky('message', 'password_reset_invalid');
+			Session::redirect('/login');
+		}
+
+		if (isset($_POST['password'])) {
+			if ($_POST['password'] === '') {
+				$errors['password'] = 'mandatory';
+			} elseif ($_POST['password'] !== ($_POST['confirmation'] ?? '')) {
+				$errors['confirmation'] = 'no_match';
+			}
+
+			if (empty($errors)) {
+				$user->set_password($_POST['password']);
+				$user->clear_reset_token();
+
+				Session::set_sticky('message', 'password_reset_success');
+				Session::redirect('/login');
+			}
+		}
+
+		$template->assign('errors', $errors);
 	}
 }

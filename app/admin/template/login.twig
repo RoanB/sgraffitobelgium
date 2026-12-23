@@ -1,18 +1,14 @@
 {% import "_default/macro.tabler.twig" as tabler %}
 {% extends "_default/layout.login.twig" %}
 {% block content %}
-	{% if env.sticky_session.message == 'user_created' %}
-		{{ tabler.alert('success', 'Your user was successfully created.'|trans ~ ' ' ~ 'You will receive an e-mail to verify your account.'|trans) }}
-	{% elseif env.sticky_session.message == 'verify_success' %}
-		{{ tabler.alert('success', 'Your account was successfully verified.'|trans ~ ' ' ~ 'You are able to sign in now!'|trans) }}
+	{% if env.sticky_session.message == 'password_reset_sent' %}
+		{{ tabler.alert('success', 'If that e-mail address belongs to an account, a reset link has been sent.'|trans) }}
+	{% elseif env.sticky_session.message == 'password_reset_invalid' %}
+		{{ tabler.alert('warning', 'This reset link is not valid anymore. Request a new one below.'|trans) }}
 	{% elseif env.sticky_session.message == 'password_reset_success' %}
 		{{ tabler.alert('success', 'Your new password was successfully stored.'|trans ~ ' ' ~ 'You are able to sign in now!'|trans) }}
-	{% elseif env.sticky_session.message == 'invite_not_active' %}
-		{{ tabler.alert('warning', 'It seems that the invite you are trying to access is not active anymore.'|trans ~ ' ' ~ 'Please sign in below!'|trans) }}
-	{% elseif env.sticky_session.message == 'invite_accepted' %}
-		{{ tabler.alert('success', 'You successfully accepted the invitation.'|trans ~ ' ' ~ 'Sign in to access the organization!'|trans) }}
-	{% elseif env.sticky_session.message == 'invite_rejected' %}
-		{{ tabler.alert('success', 'You successfully declined the invitation.'|trans) }}
+	{% elseif env.sticky_session.message == 'no_access' %}
+		{{ tabler.alert('danger', 'This account does not have access to the admin interface.'|trans) }}
 	{% endif %}
 
 	<div class="text-center mb-4">
@@ -59,6 +55,9 @@
 				</div> #}
 				<div class="form-footer">
 					<button type="submit" class="btn btn-primary w-100">{% trans 'Sign in' %}</button>
+					<div class="text-center text-secondary mt-3">
+						<a href="/login?action=forgot_password" class="link-secondary">{% trans 'Forgot password?' %}</a>
+					</div>
 				</div>
 			</form>
 		</div>
