@@ -17,7 +17,7 @@ declare(strict_types=1);
 
 use \Skeleton\Database\Database;
 
-class Migration_20261223_150000_FixSeedDataAndSchema extends \Skeleton\Database\Migration {
+class Migration_20261223_150000_Fix_Seed_Data_And_Schema extends \Skeleton\Database\Migration {
 
 	/**
 	 * Migrate up
@@ -77,7 +77,20 @@ class Migration_20261223_150000_FixSeedDataAndSchema extends \Skeleton\Database\
 		$db->query("UPDATE `object_text` SET `content` = 'Entrepôt' WHERE `classname` = 'Building_Type' AND `label` = 'name' AND `content` = 'Entrepot'");
 
 		/**
-		 * 5. Seed the missing townhouse building type
+		 * 5. Ensure the English language row exists
+		 *
+		 * The language migration only seeded French and Dutch, while all seeds
+		 * and templates use text_en_ fields. This must happen before any seed
+		 * that writes text_en_ values, because saving those resolves the
+		 * language row.
+		 */
+		$english_id = $db->get_one("SELECT id FROM `language` WHERE `name_short` = 'en'");
+		if ($english_id === null) {
+			$db->query("INSERT INTO `language` (`name`, `name_local`, `name_short`) VALUES ('English', 'English', 'en')");
+		}
+
+		/**
+		 * 6. Seed the missing townhouse building type
 		 */
 		$townhouse_id = $db->get_one("SELECT id FROM `building_type` WHERE `identifier` = 'townhouse'");
 		if ($townhouse_id === null) {
@@ -87,17 +100,6 @@ class Migration_20261223_150000_FixSeedDataAndSchema extends \Skeleton\Database\
 			$building_type->text_nl_name = 'Burgerhuis';
 			$building_type->text_fr_name = 'Maison de ville';
 			$building_type->save();
-		}
-
-		/**
-		 * 6. Ensure the English language row exists
-		 *
-		 * The language migration only seeded French and Dutch, while all seeds
-		 * and templates use text_en_ fields.
-		 */
-		$english_id = $db->get_one("SELECT id FROM `language` WHERE `name_short` = 'en'");
-		if ($english_id === null) {
-			$db->query("INSERT INTO `language` (`name`, `name_local`, `name_short`) VALUES ('English', 'English', 'en')");
 		}
 
 		/**
