@@ -16,7 +16,7 @@
 <div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Name (EN)" %}</label>
 	<div class="col">
-		<input type="text" name="application_method[text_en_name]" class="form-control" value="{{ application_method.text_en_name }}" />
+		<input type="text" name="application_method[text_en_name]" class="form-control" value="{{ attribute(application_method, 'text_' ~ current_language ~ '_name') }}" />
 	</div>
 </div>
 <div class="mb-3 row">

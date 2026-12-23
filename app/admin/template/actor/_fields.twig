@@ -44,7 +44,7 @@
 		<select name="actor[style_id]" class="form-select">
 			<option value="">-- {% trans "Select style" %} --</option>
 			{% for style in styles %}
-				<option value="{{ style.id }}" {% if actor.style_id == style.id %}selected{% endif %}>{{ style.text_en_name }}</option>
+				<option value="{{ style.id }}" {% if actor.style_id == style.id %}selected{% endif %}>{{ attribute(style, 'text_' ~ current_language ~ '_name') }}</option>
 			{% endfor %}
 		</select>
 	</div>
@@ -55,7 +55,7 @@
 		<select name="actor[actor_role_id]" class="form-select">
 			<option value="">-- {% trans "Select role" %} --</option>
 			{% for actor_role in actor_roles %}
-				<option value="{{ actor_role.id }}" {% if actor.actor_role_id == actor_role.id %}selected{% endif %}>{{ actor_role.text_en_name }}</option>
+				<option value="{{ actor_role.id }}" {% if actor.actor_role_id == actor_role.id %}selected{% endif %}>{{ attribute(actor_role, 'text_' ~ current_language ~ '_name') }}</option>
 			{% endfor %}
 		</select>
 	</div>
@@ -66,7 +66,7 @@
 		<select name="actor[actor_functionality_id]" class="form-select">
 			<option value="">-- {% trans "Select functionality" %} --</option>
 			{% for actor_functionality in actor_functionalities %}
-				<option value="{{ actor_functionality.id }}" {% if actor.actor_functionality_id == actor_functionality.id %}selected{% endif %}>{{ actor_functionality.text_en_name }}</option>
+				<option value="{{ actor_functionality.id }}" {% if actor.actor_functionality_id == actor_functionality.id %}selected{% endif %}>{{ attribute(actor_functionality, 'text_' ~ current_language ~ '_name') }}</option>
 			{% endfor %}
 		</select>
 	</div>

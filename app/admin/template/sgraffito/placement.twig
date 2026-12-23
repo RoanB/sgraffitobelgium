@@ -81,7 +81,7 @@
 						<tbody>
 						{% for sgraffito_placement in pager.items %}
 							<tr>
-								<td>{{ sgraffito_placement.text_en_name }}</td>
+								<td>{{ attribute(sgraffito_placement, 'text_' ~ current_language ~ '_name') }}</td>
 								<td>{{ sgraffito_placement.created|date }}</td>
 								<td class="text-end">
 									<a href="/sgraffito/placement/detail?id={{ sgraffito_placement.id }}">

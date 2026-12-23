@@ -81,7 +81,7 @@
 						<tbody>
 						{% for province in pager.items %}
 							<tr>
-								<td>{{ province.text_en_name }}</td>
+								<td>{{ attribute(province, 'text_' ~ current_language ~ '_name') }}</td>
 								<td>{{ province.created|date }}</td>
 								<td class="text-end">
 									<a href="/province/detail?id={{ province.id }}">

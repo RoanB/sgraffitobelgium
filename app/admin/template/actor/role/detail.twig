@@ -5,7 +5,7 @@
 
 {% block header_breadcrumb %}
 	<li class="breadcrumb-item"><a href="/actor/role">{% trans "Actor roles" %}</a></li>
-	<li class="breadcrumb-item active" aria-current="page"><a href="#">{{ actor_role.text_en_name }}</a></li>
+	<li class="breadcrumb-item active" aria-current="page"><a href="#">{{ attribute(actor_role, 'text_' ~ current_language ~ '_name') }}</a></li>
 {% endblock header_breadcrumb %}
 
 {% block content %}

@@ -81,7 +81,7 @@
 						<tbody>
 						{% for style in pager.items %}
 							<tr>
-								<td>{{ style.text_en_name }}</td>
+								<td>{{ attribute(style, 'text_' ~ current_language ~ '_name') }}</td>
 								<td>{{ style.created|date }}</td>
 								<td class="text-end">
 									<a href="/style/detail?id={{ style.id }}">

@@ -81,7 +81,7 @@
 						<tbody>
 						{% for sgraffito_condition in pager.items %}
 							<tr>
-								<td>{{ sgraffito_condition.text_en_name }}</td>
+								<td>{{ attribute(sgraffito_condition, 'text_' ~ current_language ~ '_name') }}</td>
 								<td>{{ sgraffito_condition.created|date }}</td>
 								<td class="text-end">
 									<a href="/sgraffito/condition/detail?id={{ sgraffito_condition.id }}">

@@ -32,7 +32,7 @@
 		<select name="building[building_type_id]" class="form-select">
 			<option value="">-- {% trans "Select type" %} --</option>
 			{% for building_type in building_types %}
-				<option value="{{ building_type.id }}" {% if building.building_type_id == building_type.id %}selected{% endif %}>{{ building_type.text_en_name }}</option>
+				<option value="{{ building_type.id }}" {% if building.building_type_id == building_type.id %}selected{% endif %}>{{ attribute(building_type, 'text_' ~ current_language ~ '_name') }}</option>
 			{% endfor %}
 		</select>
 	</div>
@@ -89,7 +89,7 @@
 		<select name="building[province_id]" class="form-select">
 			<option value="">-- {% trans "Select province" %} --</option>
 			{% for province in provinces %}
-				<option value="{{ province.id }}" {% if building.province_id == province.id %}selected{% endif %}>{{ province.text_en_name }}</option>
+				<option value="{{ province.id }}" {% if building.province_id == province.id %}selected{% endif %}>{{ attribute(province, 'text_' ~ current_language ~ '_name') }}</option>
 			{% endfor %}
 		</select>
 	</div>

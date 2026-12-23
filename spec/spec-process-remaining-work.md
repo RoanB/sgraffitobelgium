@@ -1,6 +1,6 @@
 ---
 title: Remaining Work for Sgraffito Belgium
-version: 1.0
+version: 1.1
 date_created: 2026-12-23
 last_updated: 2026-12-23
 owner: Roan Buysse
@@ -14,6 +14,15 @@ project, a Tigron Skeleton 4 PHP application used to catalogue, document and map
 artworks on buildings in Belgium. It is written for the project maintainer and for any
 Generative AI agent that will implement the remaining work, so that each item can be picked
 up independently without additional context.
+
+> **Status update (2026-12-23)**: on instruction of the owner, the front application
+> (Priority 4) is deferred. All other priorities have been implemented and are tracked in
+> git history. Section 3 now carries a Status marker per requirement. REQ-023 was written
+> in error: actor and building detail modules already cancelled picture expiration; the
+> duplicated code was centralised in `Util::cancel_picture_expiration()` instead. The
+> remaining open items are REQ-012 (production password reset, one command),
+> REQ-040/REQ-041 follow-ups noted inline, REQ-050 (database-backed tests) and REQ-051
+> (automated deployment).
 
 ## 1. Purpose & Scope
 

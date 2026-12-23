@@ -18,7 +18,7 @@ class Validation {
 	/**
 	 * Validate a phone number.
 	 */
-	public static function phone(string $phone, Country $country = null, bool $use_lib = false): bool {
+	public static function phone(string $phone, ?Country $country = null, bool $use_lib = false): bool {
 		if ($use_lib === true) {
 			try {
 				$phoneUtil = \libphonenumber\PhoneNumberUtil::getInstance();

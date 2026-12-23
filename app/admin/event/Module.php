@@ -58,6 +58,7 @@ class Module extends \Skeleton\Application\Web\Event\Module {
 		}
 
 		\Language::set($_SESSION['language']);
+		$template->assign('current_language', \Language::get()->name_short);
 		if (is_callable([ $module, 'secure' ])) {
 			$allowed = $module->secure();
 

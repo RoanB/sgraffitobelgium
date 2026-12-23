@@ -81,7 +81,7 @@
 						<tbody>
 						{% for actor_functionality in pager.items %}
 							<tr>
-								<td>{{ actor_functionality.text_en_name }}</td>
+								<td>{{ attribute(actor_functionality, 'text_' ~ current_language ~ '_name') }}</td>
 								<td>{{ actor_functionality.created|date }}</td>
 								<td class="text-end">
 									<a href="/actor/functionality/detail?id={{ actor_functionality.id }}">

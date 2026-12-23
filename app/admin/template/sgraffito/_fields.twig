@@ -29,7 +29,7 @@
 		<select name="sgraffito[style_id]" class="form-select">
 			<option value="">-- {% trans "Select style" %} --</option>
 			{% for style in styles %}
-				<option value="{{ style.id }}" {% if sgraffito.style_id == style.id %}selected{% endif %}>{{ style.text_en_name }}</option>
+				<option value="{{ style.id }}" {% if sgraffito.style_id == style.id %}selected{% endif %}>{{ attribute(style, 'text_' ~ current_language ~ '_name') }}</option>
 			{% endfor %}
 		</select>
 	</div>
@@ -40,7 +40,7 @@
 		<select name="sgraffito[theme_id]" class="form-select">
 			<option value="">-- {% trans "Select theme" %} --</option>
 			{% for theme in themes %}
-				<option value="{{ theme.id }}" {% if sgraffito.theme_id == theme.id %}selected{% endif %}>{{ theme.text_en_name }}</option>
+				<option value="{{ theme.id }}" {% if sgraffito.theme_id == theme.id %}selected{% endif %}>{{ attribute(theme, 'text_' ~ current_language ~ '_name') }}</option>
 			{% endfor %}
 		</select>
 	</div>
@@ -51,7 +51,7 @@
 		<select name="sgraffito[application_method_id]" class="form-select">
 			<option value="">-- {% trans "Select application method" %} --</option>
 			{% for application_method in application_methods %}
-				<option value="{{ application_method.id }}" {% if sgraffito.application_method_id == application_method.id %}selected{% endif %}>{{ application_method.text_en_name }}</option>
+				<option value="{{ application_method.id }}" {% if sgraffito.application_method_id == application_method.id %}selected{% endif %}>{{ attribute(application_method, 'text_' ~ current_language ~ '_name') }}</option>
 			{% endfor %}
 		</select>
 	</div>
@@ -62,7 +62,7 @@
 		<select name="sgraffito[sgraffito_placement_id]" class="form-select">
 			<option value="">-- {% trans "Select placement" %} --</option>
 			{% for sgraffito_placement in sgraffito_placements %}
-				<option value="{{ sgraffito_placement.id }}" {% if sgraffito.sgraffito_placement_id == sgraffito_placement.id %}selected{% endif %}>{{ sgraffito_placement.text_en_name }}</option>
+				<option value="{{ sgraffito_placement.id }}" {% if sgraffito.sgraffito_placement_id == sgraffito_placement.id %}selected{% endif %}>{{ attribute(sgraffito_placement, 'text_' ~ current_language ~ '_name') }}</option>
 			{% endfor %}
 		</select>
 	</div>
@@ -73,7 +73,7 @@
 		<select name="sgraffito[sgraffito_condition_id]" class="form-select">
 			<option value="">-- {% trans "Select condition" %} --</option>
 			{% for sgraffito_condition in sgraffito_conditions %}
-				<option value="{{ sgraffito_condition.id }}" {% if sgraffito.sgraffito_condition_id == sgraffito_condition.id %}selected{% endif %}>{{ sgraffito_condition.text_en_name }}</option>
+				<option value="{{ sgraffito_condition.id }}" {% if sgraffito.sgraffito_condition_id == sgraffito_condition.id %}selected{% endif %}>{{ attribute(sgraffito_condition, 'text_' ~ current_language ~ '_name') }}</option>
 			{% endfor %}
 		</select>
 	</div>

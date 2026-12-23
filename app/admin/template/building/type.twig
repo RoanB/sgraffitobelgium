@@ -129,7 +129,7 @@
 							<tbody>
 							{% for building_type in pager.items %}
 								<tr{% if building_type.is_expired() %} class="table-warning" data-bs-toggle="tooltip" data-bs-placement="top" title="Expired"{% endif %}>
-									<td>{{ building_type.text_en_name }}</td>
+									<td>{{ attribute(building_type, 'text_' ~ current_language ~ '_name') }}</td>
 									<td>{{ building_type.created|date }}</td>
 									<td class="text-end">
 										<a href="/building/type/detail?id={{ building_type.id }}">

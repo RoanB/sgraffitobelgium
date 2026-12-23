@@ -28,6 +28,9 @@
 				"npm-asset/jquery": "^4.0",
 				"npm-asset/dropzone": "^5.9"
 		},
+		"require-dev": {
+				"phpunit/phpunit": "^11"
+		},
     "license": "MIT",
     "authors": [
         {

@@ -5,7 +5,7 @@
 
 {% block header_breadcrumb %}
 	<li class="breadcrumb-item"><a href="/sgraffito/placement">{% trans "Sgraffito placements" %}</a></li>
-	<li class="breadcrumb-item active" aria-current="page"><a href="#">{{ sgraffito_placement.text_en_name }}</a></li>
+	<li class="breadcrumb-item active" aria-current="page"><a href="#">{{ attribute(sgraffito_placement, 'text_' ~ current_language ~ '_name') }}</a></li>
 {% endblock header_breadcrumb %}
 
 {% block content %}
