@@ -1,0 +1,115 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.icons.twig' as icons %}
+{% import '_default/macro.display.twig' as display %}
+
+{% block title %}{{ actor.get_display_name() }}{% if role_name %} · {{ role_name }}{% endif %} · Sgraffito Belgium{% endblock %}
+{% block description %}{{ actor.get_display_name() }}{% if role_name %}, {{ role_name }}{% endif %}{% if functionality_name %}, {{ functionality_name }}{% endif %}. {% trans "Actor record with biography and linked sgraffiti in the Sgraffito Belgium catalogue." %}{% endblock %}
+
+{% block content %}
+	<section class="detail-head">
+		<div class="container">
+			<nav class="detail-breadcrumb" aria-label="breadcrumb">
+				<a href="/search">{% trans "Catalogue" %}</a>
+				{{ icons.icon('chevron-right') }}
+				<a href="/search?type=actor">{% trans "Actors" %}</a>
+				{{ icons.icon('chevron-right') }}
+				<span>{{ actor.get_display_name() }}</span>
+			</nav>
+
+			<p class="eyebrow">{% trans "Actor" %}</p>
+			<h1 class="detail-title">{{ actor.get_display_name() }}</h1>
+			<p class="detail-sub">
+				{% if role_name %}{{ role_name }}{% endif %}
+				{% if functionality_name %}{% if role_name %} · {% endif %}{{ functionality_name }}{% endif %}
+			</p>
+		</div>
+	</section>
+
+	<div class="container detail-body">
+		<div class="row g-4 g-lg-5">
+			<div class="col-lg-7">
+				<figure class="detail-figure">
+					<div class="detail-arch detail-arch-portrait">
+						{{ display.picture(actor.picture_id, '800x800', actor.get_display_name(), 'detail-image') }}
+					</div>
+				</figure>
+
+				{% include '_default/gallery.twig' %}
+
+				{% if actor.get_public_description() %}
+					<section class="detail-section">
+						<h2 class="detail-section-title">{% trans "Description" %}</h2>
+						<div class="detail-prose">{{ actor.get_public_description() }}</div>
+					</section>
+				{% endif %}
+
+				{% if actor.get_public_notes() %}
+					<section class="detail-section">
+						<h2 class="detail-section-title">{% trans "Notes" %}</h2>
+						<div class="detail-prose detail-prose-notes">{{ actor.get_public_notes() }}</div>
+					</section>
+				{% endif %}
+
+				<section class="detail-section">
+					<h2 class="detail-section-title">{% trans "Sgraffiti by this actor" %}</h2>
+
+					{% if sgraffiti is not empty %}
+						<div class="related-list">
+							{% for sgraffito in sgraffiti %}
+								<a class="related-entry" href="{{ sgraffito.get_public_path() }}">
+									<span class="related-entry-thumb">
+										{{ display.picture(sgraffito.picture_id, '88x88', sgraffito.get_display_name()) }}
+									</span>
+									<span class="related-entry-body">
+										<span class="related-entry-title">{{ sgraffito.get_display_name() }}</span>
+										<span class="related-entry-meta">{{ display.style_badge(sgraffito.get_style_name(), sgraffito.style_id, 'heritage-badge--sm') }}{% if sgraffito.get_public_buildings_label() %} <span class="ms-1">{{ sgraffito.get_public_buildings_label() }}</span>{% endif %}</span>
+									</span>
+									{{ icons.icon('chevron-right') }}
+								</a>
+							{% endfor %}
+						</div>
+					{% else %}
+						<p class="related-empty">{% trans "No sgraffiti linked to this actor yet." %}</p>
+					{% endif %}
+				</section>
+			</div>
+
+			<div class="col-lg-5">
+				<aside class="detail-aside">
+					<section class="ledger-card">
+						<h2 class="ledger-title">{% trans "Actor details" %}</h2>
+						<dl class="ledger">
+							{% if role_name %}
+								<dt>{% trans "Role" %}</dt>
+								<dd><a href="/search?type=actor&amp;role={{ actor.actor_role_id }}">{{ role_name }}</a></dd>
+							{% endif %}
+
+							{% if functionality_name %}
+								<dt>{% trans "Function" %}</dt>
+								<dd><a href="/search?type=actor&amp;functionality={{ actor.actor_functionality_id }}">{{ functionality_name }}</a></dd>
+							{% endif %}
+
+							{% if style_name %}
+								<dt>{% trans "Style" %}</dt>
+								<dd><a href="/search?type=actor&amp;style={{ actor.style_id }}">{{ display.style_badge(style_name, actor.style_id) }}</a></dd>
+							{% endif %}
+
+							{% if actor.birth_date %}
+								<dt>{% trans "Born" %}</dt>
+								<dd>{{ actor.birth_date|date('d/m/Y') }}</dd>
+							{% endif %}
+
+							{% if actor.death_date %}
+								<dt>{% trans "Died" %}</dt>
+								<dd>{{ actor.death_date|date('d/m/Y') }}</dd>
+							{% endif %}
+
+							<dt>{% trans "Sgraffiti" %}</dt>
+							<dd>{{ sgraffiti|length }}</dd>
+						</dl>
+					</section>
+				</aside>
+			</div>
+		</div>
+	</div>
+{% endblock %}

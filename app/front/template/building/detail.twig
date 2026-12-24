@@ -1,0 +1,214 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.icons.twig' as icons %}
+{% import '_default/macro.display.twig' as display %}
+
+{% block title %}{{ building_name }}{% if type_name %} · {{ type_name }}{% endif %}{% if province_name %} · {{ province_name }}{% endif %} · Sgraffito Belgium{% endblock %}
+{% block description %}{{ building_name }}{% if type_name %} ({{ type_name }}){% endif %}{% if province_name %}, {{ province_name }}{% endif %}. {% trans "Building record with sgraffiti, location and details in the Sgraffito Belgium catalogue." %}{% endblock %}
+
+{% block header_css %}
+	{% if has_coordinates %}
+		<link rel="stylesheet" href="/leaflet.css">
+		<link rel="stylesheet" href="/maplibre-gl.css">
+		<link rel="stylesheet" href="/map.css?v=20261224e">
+	{% endif %}
+{% endblock header_css %}
+
+{% block content %}
+	<section class="detail-head">
+		<div class="container">
+			<nav class="detail-breadcrumb" aria-label="breadcrumb">
+				<a href="/search">{% trans "Catalogue" %}</a>
+				{{ icons.icon('chevron-right') }}
+				<a href="/search?type=building">{% trans "Buildings" %}</a>
+				{{ icons.icon('chevron-right') }}
+				<span>{{ building_name }}</span>
+			</nav>
+
+			<p class="eyebrow">{% trans "Building" %}</p>
+			<h1 class="detail-title">{{ building_name }}</h1>
+			<p class="detail-sub">
+				{% if type_name %}<span class="building-type-tag"><i class="ti ti-{{ building.get_type_icon() }}" aria-hidden="true"></i>{{ type_name }}</span>{% endif %}
+				{% if province_name %}{% if type_name %} · {% endif %}{{ province_name }}{% endif %}
+			</p>
+		</div>
+	</section>
+
+	<div class="container detail-body">
+		<div class="row g-4 g-lg-5">
+			<div class="col-lg-7">
+				<figure class="detail-figure">
+					<div class="detail-arch detail-arch-building">
+						{{ display.picture(building.picture_id, '800x800', building_name, 'detail-image') }}
+					</div>
+				</figure>
+
+				{% include '_default/gallery.twig' %}
+
+				{% if building.get_public_description() %}
+					<section class="detail-section">
+						<h2 class="detail-section-title">{% trans "Description" %}</h2>
+						<div class="detail-prose">{{ building.get_public_description() }}</div>
+					</section>
+				{% endif %}
+
+				{% if building.get_public_notes() %}
+					<section class="detail-section">
+						<h2 class="detail-section-title">{% trans "Notes" %}</h2>
+						<div class="detail-prose detail-prose-notes">{{ building.get_public_notes() }}</div>
+					</section>
+				{% endif %}
+
+				<section class="detail-section">
+					<h2 class="detail-section-title">{% trans "Sgraffiti in this building" %}</h2>
+
+					{% if sgraffiti is not empty %}
+						<div class="related-list">
+							{% for sgraffito in sgraffiti %}
+								<a class="related-entry" href="{{ sgraffito.get_public_path() }}">
+									<span class="related-entry-thumb">
+										{{ display.picture(sgraffito.picture_id, '88x88', sgraffito.get_display_name()) }}
+									</span>
+									<span class="related-entry-body">
+										<span class="related-entry-title">{{ sgraffito.get_display_name() }}</span>
+										<span class="related-entry-meta">{{ display.style_badge(sgraffito.get_style_name(), sgraffito.style_id, 'heritage-badge--sm') }}{% if sgraffito.get_condition_name() %} {{ display.condition_badge(sgraffito.get_condition_name(), sgraffito.get_condition_tone(), 'heritage-badge--sm') }}{% endif %}</span>
+									</span>
+									{{ icons.icon('chevron-right') }}
+								</a>
+							{% endfor %}
+						</div>
+					{% else %}
+						<p class="related-empty">{% trans "No sgraffiti recorded in this building yet." %}</p>
+					{% endif %}
+				</section>
+			</div>
+
+			<div class="col-lg-5">
+				<aside class="detail-aside">
+					<section class="ledger-card">
+						<h2 class="ledger-title">{% trans "Building details" %}</h2>
+						<dl class="ledger">
+							{% if building.get_public_address() %}
+								<dt>{% trans "Address" %}</dt>
+								<dd>
+									<span>{{ building.get_public_address() }}</span>
+									{{ display.navigate_links(building.get_navigation_links()) }}
+								</dd>
+							{% endif %}
+
+							{% if type_name %}
+								<dt>{% trans "Type" %}</dt>
+								<dd><i class="ti ti-{{ building.get_type_icon() }} ledger-icon" aria-hidden="true"></i><a href="/search?type=building&amp;building_type={{ building.building_type_id }}">{{ type_name }}</a></dd>
+							{% endif %}
+
+							{% if province_name %}
+								<dt>{% trans "Province" %}</dt>
+								<dd><a href="/search?type=building&amp;province={{ building.province_id }}">{{ province_name }}</a></dd>
+							{% endif %}
+
+							{% if country_name %}
+								<dt>{% trans "Country" %}</dt>
+								<dd>{{ country_name }}</dd>
+							{% endif %}
+
+							{% if building.build_year %}
+								<dt>{% trans "Build year" %}</dt>
+								<dd>{{ building.build_year }}</dd>
+							{% endif %}
+
+							<dt>{% trans "Sgraffiti" %}</dt>
+							<dd>{{ sgraffiti|length }}</dd>
+						</dl>
+					</section>
+
+					{% if has_coordinates %}
+						<section class="map-card">
+							<h2 class="related-title">{{ icons.icon('pin') }} {% trans "Location" %}</h2>
+							<div id="building-map" class="building-map"
+								data-lat="{{ building.latitude }}"
+								data-lng="{{ building.longitude }}"
+								data-icon="{{ building.get_type_icon() }}"
+								data-title="{{ building_name }}"></div>
+						</section>
+					{% endif %}
+				</aside>
+			</div>
+		</div>
+	</div>
+{% endblock %}
+
+{% block footer_js %}
+	{% if has_coordinates %}
+		<script src="/leaflet.js"></script>
+		<script src="/maplibre-gl.js"></script>
+		<script src="/leaflet-maplibre-gl.js"></script>
+		<script src="/map-style.js?v=20261224b"></script>
+		<script>
+			document.addEventListener('DOMContentLoaded', function () {
+				var element = document.getElementById('building-map');
+				if (!element || typeof L === 'undefined') {
+					return;
+				}
+
+				var latitude = parseFloat(element.getAttribute('data-lat'));
+				var longitude = parseFloat(element.getAttribute('data-lng'));
+				if (isNaN(latitude) || isNaN(longitude)) {
+					return;
+				}
+
+				var map = L.map(element, { scrollWheelZoom: false }).setView([latitude, longitude], 15);
+				var map_attribution = '&copy; <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+				var map_style = window.SGRAFFITO_MAP_STYLE || 'https://tiles.openfreemap.org/styles/positron';
+				var map_style_dark = window.SGRAFFITO_MAP_STYLE_DARK || map_style;
+
+				if (typeof L.maplibreGL === 'function' && typeof maplibregl !== 'undefined' && (!maplibregl.supported || maplibregl.supported())) {
+					var initial_dark = document.documentElement.getAttribute('data-theme') === 'dark';
+					var vector_layer = L.maplibreGL({
+						style: initial_dark ? map_style_dark : map_style,
+						attributionControl: { customAttribution: map_attribution }
+					}).addTo(map);
+
+					document.addEventListener('themechange', function (event) {
+						if (typeof vector_layer.getMaplibreMap !== 'function') {
+							return;
+						}
+						var gl_map = vector_layer.getMaplibreMap();
+						if (!gl_map) {
+							return;
+						}
+						var dark = event.detail && event.detail.theme === 'dark';
+						gl_map.setStyle(dark ? map_style_dark : map_style);
+					});
+				} else {
+					L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+						maxZoom: 19,
+						attribution: map_attribution
+					}).addTo(map);
+				}
+
+				var popup = document.createElement('span');
+				popup.textContent = element.getAttribute('data-title');
+
+				var icon_name = (element.getAttribute('data-icon') || '').replace(/[^a-z0-9-]/g, '') || 'building';
+				var marker_icon = L.divIcon({
+					className: 'map-pin-holder map-pin-holder-single',
+					html: '<span class="map-pin-wrap"><span class="map-pin"><span class="map-pin-icon"><i class="ti ti-' + icon_name + '"></i></span></span></span>',
+					iconSize: [44, 50],
+					iconAnchor: [22, 48],
+					popupAnchor: [0, -42]
+				});
+
+				L.marker([latitude, longitude], {
+					icon: marker_icon,
+					title: element.getAttribute('data-title')
+				}).addTo(map).bindPopup(popup);
+
+				window.addEventListener('resize', function () {
+					map.invalidateSize();
+				});
+				setTimeout(function () {
+					map.invalidateSize();
+				}, 300);
+			});
+		</script>
+	{% endif %}
+{% endblock footer_js %}

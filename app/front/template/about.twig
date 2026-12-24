@@ -1,0 +1,52 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.icons.twig' as icons %}
+
+{% block title %}{% trans "About the project" %} · Sgraffito Belgium{% endblock %}
+{% block description %}{% trans "About Sgraffito Belgium, the catalogue and the sgraffito technique." %}{% endblock %}
+
+{% block content %}
+	<section class="page-band">
+		<div class="container">
+			<p class="eyebrow">{% trans "About" %}</p>
+			<h1 class="page-band-title">{% trans "About Sgraffito Belgium" %}</h1>
+			<p class="page-band-lead">{% trans "A public catalogue of sgraffiti in Belgium, with the buildings and people connected to them." %}</p>
+		</div>
+	</section>
+
+	<div class="container section">
+		<div class="row g-4 g-lg-5">
+			<div class="col-lg-8 static-page">
+				<section class="static-section">
+					<h2>{% trans "What is sgraffito?" %}</h2>
+					<p>{% trans "Sgraffito is a wall decoration technique. Several thin layers of plaster in different colours are applied to a wall. A design is then scratched through one or more upper layers so that the colour of a lower layer shows through. The Italian word sgraffito comes from graffiare, to scratch." %}</p>
+					<p>{% trans "Sgraffito is found on exterior facades and interior walls. The catalogue records examples in Belgium and links them to the buildings and people involved." %}</p>
+				</section>
+
+				<section class="static-section">
+					<h2>{% trans "What the catalogue contains" %}</h2>
+					<p>{% trans "The catalogue records individual sgraffiti, the buildings where they are located and the actors connected to them, such as makers, architects, clients, contractors and decorators." %}</p>
+					<p>{% trans "Each record is maintained by an editor. The catalogue is a work in progress: it does not claim to be complete, and some records may describe buildings or decorations that have changed or no longer exist." %}</p>
+					<p>{% trans "Some details are only shown publicly when an editor has marked them as visible, such as notes and addresses." %}</p>
+				</section>
+
+				<section class="static-section">
+					<h2>{% trans "How it is made" %}</h2>
+					<p>{% trans "The collection is managed by" %} <a href="mailto:fe.buysse@outlook.be">fe.buysse@outlook.be</a>. {% trans "The technical side of the website is managed by" %} <a href="mailto:roan@buysse.io">roan@buysse.io</a>. {% trans "The source code is available on" %} <a href="https://github.com/RoanB/sgraffitobelgium" rel="noopener">GitHub</a>.</p>
+					<p>{% trans "The site is built with open source software, including Bootstrap, Leaflet, MapLibre, OpenFreeMap and Tabler Icons. Map data comes from OpenStreetMap contributors." %}</p>
+				</section>
+			</div>
+
+			<div class="col-lg-4">
+				<aside class="ledger-card static-aside">
+					<h2 class="ledger-title">{{ icons.icon('book') }} {% trans "Quick links" %}</h2>
+					<nav class="static-link-list" aria-label="{% trans 'Quick links' %}">
+						<a href="/search">{{ icons.icon('search') }} {% trans "The catalogue" %}</a>
+						<a href="/map/full">{{ icons.icon('map') }} {% trans "The map" %}</a>
+						<a href="/contact">{{ icons.icon('users') }} {% trans "Contact" %}</a>
+						<a href="/privacy">{{ icons.icon('book') }} {% trans "Privacy policy" %}</a>
+					</nav>
+				</aside>
+			</div>
+		</div>
+	</div>
+{% endblock %}

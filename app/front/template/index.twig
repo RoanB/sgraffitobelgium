@@ -1,1 +1,195 @@
-hey
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.icons.twig' as icons %}
+{% import '_default/macro.display.twig' as display %}
+
+{% block title %}Sgraffito Belgium · {% trans "Catalogue of Belgian sgraffiti" %}{% endblock %}
+{% block description %}{% trans "Explore the Sgraffito Belgium catalogue: browse sgraffiti, buildings and actors, and open them on a map of Belgium." %}{% endblock %}
+
+{% block content %}
+	{# Hero #}
+	<section class="hero-band">
+		<div class="container">
+			<div class="row align-items-center g-4 g-lg-5">
+				<div class="col-lg-6">
+					<p class="eyebrow eyebrow-light">{% trans "Sgraffito Belgium · Catalogue" %}</p>
+					<h1 class="hero-title">{% trans "Scratched through plaster," %} <em>{% trans "recorded for the future." %}</em></h1>
+					<p class="hero-lead">{% trans "A public catalogue of sgraffiti in Belgium, with the buildings they are on and the people who made or commissioned them." %}</p>
+					<div class="hero-actions">
+						<a href="/search" class="btn btn-gold">
+							{% trans "Explore the catalogue" %} {{ icons.icon('arrow-right') }}
+						</a>
+						<a href="/map/full" rel="noopener" class="btn btn-outline-parchment">
+							{{ icons.icon('pin') }} {% trans "Open the map" %}
+						</a>
+					</div>
+				</div>
+
+				<div class="col-lg-6">
+					{% set feature = featured|first %}
+					<figure class="hero-figure">
+						<div class="hero-arch">
+							{% if feature and feature.picture_id %}
+								<a href="{{ feature.public_path }}">
+									<img src="/picture/show?id={{ feature.picture_id }}&amp;size=800x800"
+										srcset="/picture/show?id={{ feature.picture_id }}&amp;size=800x800 800w, /picture/show?id={{ feature.picture_id }}&amp;size=1200x1200 1200w"
+										sizes="(max-width: 991.98px) 340px, 420px"
+										alt="{{ feature.name|default('Sgraffito #' ~ feature.id) }}">
+								</a>
+							{% else %}
+								<img src="/sgraffito-emblem.webp" alt="" class="hero-emblem">
+							{% endif %}
+						</div>
+						<figcaption class="hero-caption">
+							<span class="hero-caption-label">{% trans "Featured record" %}</span>
+							{% if feature %}
+								<a href="{{ feature.public_path }}">{{ feature.name|default('Sgraffito #' ~ feature.id) }}</a>
+								<span class="hero-caption-meta">
+									{% if feature.style_name %}{{ feature.style_name }}{% endif %}
+									{% if feature.city %}{% if feature.style_name %} · {% endif %}{{ feature.city }}{% endif %}
+								</span>
+							{% else %}
+								<span>Sgraffito Belgium</span>
+							{% endif %}
+						</figcaption>
+					</figure>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	{# Counters #}
+	<section class="stat-section">
+		<div class="container">
+			<div class="stat-strip">
+				<a class="stat" href="/search">
+					<span class="stat-icon">{{ icons.icon('palette') }}</span>
+					<span class="stat-value">{{ counts.sgraffito }}</span>
+					<span class="stat-label">{% trans "Sgraffiti" %}</span>
+				</a>
+				<a class="stat" href="/search?type=building">
+					<span class="stat-icon">{{ icons.icon('building') }}</span>
+					<span class="stat-value">{{ counts.building }}</span>
+					<span class="stat-label">{% trans "Buildings" %}</span>
+				</a>
+				<a class="stat" href="/search?type=actor">
+					<span class="stat-icon">{{ icons.icon('users') }}</span>
+					<span class="stat-value">{{ counts.actor }}</span>
+					<span class="stat-label">{% trans "Actors" %}</span>
+				</a>
+				<a class="stat" href="/search">
+					<span class="stat-icon">{{ icons.icon('tag') }}</span>
+					<span class="stat-value">{{ counts.style }}</span>
+					<span class="stat-label">{% trans "Styles" %}</span>
+				</a>
+			</div>
+		</div>
+	</section>
+
+	{# Recent sgraffiti #}
+	<section class="section">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<p class="eyebrow">{% trans "The collection" %}</p>
+					<h2 class="section-title">{% trans "Recently added" %}</h2>
+				</div>
+				<a class="section-link" href="/search">{% trans "Browse the catalogue" %} {{ icons.icon('arrow-right') }}</a>
+			</div>
+
+			{% if recent_sgraffiti is not empty %}
+				<div class="row g-4">
+					{% for item in recent_sgraffiti|slice(0, 3) %}
+						<div class="col-12 col-md-6 col-lg-4">
+							<a class="entry-card" href="{{ item.public_path }}">
+								<span class="entry-media">
+									{{ display.picture(item.picture_id, '320x320', item.name, 'entry-image',
+									[ '320x320', '800x800' ],
+									'(min-width: 1200px) 348px, (min-width: 992px) 288px, (min-width: 768px) 324px, calc(100vw - 45px)') }}
+								</span>
+								<span class="entry-body">
+									<span class="entry-kicker">{{ item.figurative_decorative|capitalize|trans }}</span>
+									<span class="entry-title">{{ item.name|default('Sgraffito #' ~ item.id) }}</span>
+									{% if item.style_name %}<span class="entry-meta">{{ item.style_name }}</span>{% endif %}
+								</span>
+							</a>
+						</div>
+					{% endfor %}
+				</div>
+			{% else %}
+				<p class="text-muted">{% trans "No sgraffiti recorded yet." %}</p>
+			{% endif %}
+		</div>
+	</section>
+
+	{# Distribution #}
+	<section class="section section-alt">
+		<div class="container">
+			<div class="section-head">
+				<div>
+					<p class="eyebrow">{% trans "Overview" %}</p>
+					<h2 class="section-title">{% trans "Sgraffiti by province and style" %}</h2>
+				</div>
+				<a class="section-link" href="/map/full" rel="noopener">{{ icons.icon('map') }} {% trans "See them on the map" %}</a>
+			</div>
+
+			<div class="row g-5">
+				<div class="col-lg-7">
+					<h3 class="subsection-title">{% trans "By province" %}</h3>
+					{% if by_province is not empty %}
+						<div class="heritage-list">
+							{% for province in by_province %}
+								<a class="heritage-meter" href="/search?type=sgraffito&amp;province={{ province.id }}">
+									<span class="heritage-meter-head">
+										<span class="heritage-meter-label">{{ province.name }}</span>
+										<span class="heritage-meter-value">{{ province.total }}</span>
+									</span>
+									<span class="heritage-bar"><span class="heritage-bar-fill" style="width: {{ province.percentage }}%"></span></span>
+								</a>
+							{% endfor %}
+						</div>
+					{% else %}
+						<p class="text-muted">{% trans "No provinces defined yet." %}</p>
+					{% endif %}
+				</div>
+
+				<div class="col-lg-5">
+					<h3 class="subsection-title">{% trans "By style" %}</h3>
+					{% if by_style is not empty %}
+						<div class="heritage-list">
+							{% for style in by_style %}
+								<a class="heritage-meter" href="/search?type=sgraffito&amp;style={{ style.id }}">
+									<span class="heritage-meter-head">
+										<span class="heritage-meter-label">{{ style.name }}</span>
+										<span class="heritage-meter-value">{{ style.total }}</span>
+									</span>
+									<span class="heritage-bar"><span class="heritage-bar-fill" style="width: {{ style.percentage }}%"></span></span>
+								</a>
+							{% endfor %}
+						</div>
+					{% else %}
+						<p class="text-muted">{% trans "No styles defined yet." %}</p>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	</section>
+
+	{# Closing band #}
+	<section class="closing-band">
+		<div class="container">
+			<div class="row align-items-center g-4 g-lg-5">
+				<div class="col-8 offset-2 col-lg-3 offset-lg-0">
+					<img src="/sgraffito-emblem.webp" alt="" class="closing-emblem">
+				</div>
+				<div class="col-lg-6">
+					<p class="eyebrow eyebrow-light">{% trans "About sgraffito" %}</p>
+					<h2 class="closing-title">{% trans "Coloured layers of plaster, scratched through to reveal the design." %}</h2>
+					<p class="closing-text">{% trans "Sgraffito is a wall decoration made by applying layers of plaster in different colours and scratching through the upper layer to reveal a contrasting colour beneath. This catalogue records examples in Belgium together with their buildings and the people involved." %}</p>
+				</div>
+				<div class="col-lg-3 text-lg-end">
+					<a href="/search" class="btn btn-gold">{{ icons.icon('book') }} {% trans "Open the catalogue" %}</a>
+				</div>
+			</div>
+		</div>
+	</section>
+{% endblock %}

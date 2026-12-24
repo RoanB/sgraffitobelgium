@@ -58,6 +58,8 @@ class Module extends \Skeleton\Application\Web\Event\Module {
 		}
 
 		$template->assign('languages', \Language::get_all());
+		$template->assign('site_url', \Public_View::site_url('/'));
+		$template->assign('current_url', \Public_View::site_url($_SERVER['REQUEST_URI'] ?? '/'));
 
 		// Assign the sticky session object to our template
 		$sticky_session = new \Skeleton\Core\Http\Session\Sticky();

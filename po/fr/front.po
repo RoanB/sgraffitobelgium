@@ -34,7 +34,7 @@ msgid "Global queue"
 msgstr ""
 
 msgid "Home"
-msgstr ""
+msgstr "Accueil"
 
 msgid "I forgot my password"
 msgstr ""
@@ -91,7 +91,7 @@ msgid "result"
 msgstr ""
 
 msgid "results"
-msgstr ""
+msgstr "résultats"
 
 msgid "Sent"
 msgstr ""
@@ -140,3 +140,666 @@ msgstr ""
 
 msgid "Your user was successfully created."
 msgstr ""
+
+msgid "About"
+msgstr "À propos"
+
+msgid "A catalogue of sgraffiti, the people who made them and the buildings that carry them."
+msgstr "Un catalogue de sgraffites, des personnes qui les ont réalisés et des bâtiments qui les portent."
+
+msgid "A craft of layers"
+msgstr "Un métier de couches"
+
+msgid "Across Belgium"
+msgstr "Partout en Belgique"
+
+msgid "Actor"
+msgstr "Acteur"
+
+msgid "Actor details"
+msgstr "Détails de l'acteur"
+
+msgid "Actors"
+msgstr "Acteurs"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "A living catalogue of Belgian sgraffiti: the art on the walls, the hands that made it and the houses that carry it."
+msgstr "Un catalogue vivant des sgraffites belges : l'art sur les murs, les mains qui l'ont créé et les maisons qui le portent."
+
+msgid "All actors"
+msgstr "Tous les acteurs"
+
+msgid "All conditions"
+msgstr "Tous les états"
+
+msgid "All functions"
+msgstr "Toutes les fonctions"
+
+msgid "All placements"
+msgstr "Tous les emplacements"
+
+msgid "All provinces"
+msgstr "Toutes les provinces"
+
+msgid "All roles"
+msgstr "Tous les rôles"
+
+msgid "All styles"
+msgstr "Tous les styles"
+
+msgid "All themes"
+msgstr "Tous les thèmes"
+
+msgid "All types"
+msgstr "Tous les types"
+
+msgid "Application method"
+msgstr "Technique d'application"
+
+msgid "Apply filters"
+msgstr "Appliquer les filtres"
+
+msgid "Back to the catalogue"
+msgstr "Retour au catalogue"
+
+msgid "Born"
+msgstr "Né(e)"
+
+msgid "Browse everything"
+msgstr "Tout parcourir"
+
+msgid "Building"
+msgstr "Bâtiment"
+
+msgid "Building details"
+msgstr "Détails du bâtiment"
+
+msgid "buildings"
+msgstr "bâtiments"
+
+msgid "Buildings"
+msgstr "Bâtiments"
+
+msgid "Building, street, sgraffito..."
+msgstr "Bâtiment, rue, sgraffite..."
+
+msgid "Building type"
+msgstr "Type de bâtiment"
+
+msgid "Build year"
+msgstr "Année de construction"
+
+msgid "By province"
+msgstr "Par province"
+
+msgid "By style"
+msgstr "Par style"
+
+msgid "Catalogue"
+msgstr "Catalogue"
+
+msgid "Catalogue of Belgian sgraffiti"
+msgstr "Catalogue des sgraffites belges"
+
+msgid "Catalogue of wall decoration"
+msgstr "Catalogue de décoration murale"
+
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
+msgid "Click a pin to open the building"
+msgstr "Cliquez sur une épingle pour ouvrir le bâtiment"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Collected with care for Belgian heritage."
+msgstr "Rassemblé avec soin pour le patrimoine belge."
+
+msgid "Condition"
+msgstr "État"
+
+msgid "Country"
+msgstr "Pays"
+
+msgid "Credits"
+msgstr "Crédits"
+
+msgid "Decorative"
+msgstr "Décoratif"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Died"
+msgstr "Décédé(e)"
+
+msgid "Enter the catalogue"
+msgstr "Entrer dans le catalogue"
+
+msgid "Every wall, put in place"
+msgstr "Chaque mur à sa place"
+
+msgid "Explore"
+msgstr "Explorer"
+
+msgid "Explore the catalogue"
+msgstr "Explorer le catalogue"
+
+msgid "Figurative"
+msgstr "Figuratif"
+
+msgid "Figurative and decorative"
+msgstr "Figuratif et décoratif"
+
+msgid "Filters"
+msgstr "Filtres"
+
+msgid "for"
+msgstr "pour"
+
+msgid "From the collection"
+msgstr "De la collection"
+
+msgid "Function"
+msgstr "Fonction"
+
+msgid "Gallery"
+msgstr "Galerie"
+
+msgid "In view"
+msgstr "À l'écran"
+
+msgid "kept for the future."
+msgstr "conservé pour l'avenir."
+
+msgid "Language"
+msgstr "Langue"
+
+msgid "Location"
+msgstr "Localisation"
+
+msgid "Main navigation"
+msgstr "Navigation principale"
+
+msgid "Map"
+msgstr "Carte"
+
+msgid "Map tiles by OpenStreetMap contributors, map library by Leaflet, interface built with Bootstrap."
+msgstr "Tuiles cartographiques par les contributeurs OpenStreetMap, bibliothèque de cartes Leaflet, interface réalisée avec Bootstrap."
+
+msgid "more"
+msgstr "de plus"
+
+msgid "Most recent"
+msgstr "Plus récents"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "No actors linked to this sgraffito."
+msgstr "Aucun acteur lié à ce sgraffite."
+
+msgid "No buildings linked to this sgraffito."
+msgstr "Aucun bâtiment lié à ce sgraffite."
+
+msgid "No buildings match these filters."
+msgstr "Aucun bâtiment ne correspond à ces filtres."
+
+msgid "No provinces defined yet."
+msgstr "Aucune province définie pour l'instant."
+
+msgid "No sgraffiti linked to this actor yet."
+msgstr "Aucun sgraffite lié à cet acteur pour l'instant."
+
+msgid "No sgraffiti recorded"
+msgstr "Aucun sgraffite enregistré"
+
+msgid "No sgraffiti recorded in this building yet."
+msgstr "Aucun sgraffite enregistré dans ce bâtiment pour l'instant."
+
+msgid "No sgraffiti recorded yet."
+msgstr "Aucun sgraffite enregistré pour l'instant."
+
+msgid "No styles defined yet."
+msgstr "Aucun style défini pour l'instant."
+
+msgid "Notes"
+msgstr "Notes"
+
+msgid "Nothing found in this part of the catalogue."
+msgstr "Rien trouvé dans cette partie du catalogue."
+
+msgid "Object details"
+msgstr "Détails de l'objet"
+
+msgid "Object type"
+msgstr "Type d'objet"
+
+msgid "Open picture"
+msgstr "Ouvrir l'image"
+
+msgid "Open the map"
+msgstr "Ouvrir la carte"
+
+msgid "Open the navigation"
+msgstr "Ouvrir la navigation"
+
+msgid "Picture"
+msgstr "Image"
+
+msgid "Placement"
+msgstr "Emplacement"
+
+msgid "Plaster upon plaster, a design scratched free, a wall that tells it for a century."
+msgstr "Enduit sur enduit, un dessin libéré, un mur qui le raconte pendant un siècle."
+
+msgid "Province"
+msgstr "Province"
+
+msgid "Recently added"
+msgstr "Ajouts récents"
+
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgid "Role"
+msgstr "Rôle"
+
+msgid "Scratched into plaster,"
+msgstr "Graté dans l'enduit,"
+
+msgid "Search"
+msgstr "Rechercher"
+
+msgid "Search by name, street, city or style"
+msgstr "Rechercher par nom, rue, ville ou style"
+
+msgid "Search the collection by name, place or style, and narrow it down with the filters."
+msgstr "Recherchez dans la collection par nom, lieu ou style, et affinez avec les filtres."
+
+msgid "See them on the map"
+msgstr "Les voir sur la carte"
+
+msgid "sgraffiti"
+msgstr "sgraffites"
+
+msgid "Sgraffiti"
+msgstr "Sgraffites"
+
+msgid "Sgraffiti, buildings and actors"
+msgstr "Sgraffites, bâtiments et acteurs"
+
+msgid "Sgraffiti by this actor"
+msgstr "Sgraffites de cet acteur"
+
+msgid "Sgraffiti in this building"
+msgstr "Sgraffites dans ce bâtiment"
+
+msgid "sgraffito"
+msgstr "sgraffite"
+
+msgid "Sgraffito"
+msgstr "Sgraffite"
+
+msgid "Sgraffito Belgium · Heritage Catalogue"
+msgstr "Sgraffito Belgium · Catalogue du patrimoine"
+
+msgid "Sgraffito is made by scratching through coloured layers of plaster. Every entry in this catalogue is a small record of that craft, and of the people and places around it."
+msgstr "Le sgraffite se réalise en grattant des couches d'enduit colorées. Chaque entrée de ce catalogue est une petite trace de ce métier, et des personnes et lieux qui l'entourent."
+
+msgid "Skip to content"
+msgstr "Aller au contenu"
+
+msgid "Sort"
+msgstr "Trier"
+
+msgid "Start again"
+msgstr "Recommencer"
+
+msgid "Style"
+msgstr "Style"
+
+msgid "Styles"
+msgstr "Styles"
+
+msgid "The catalogue"
+msgstr "Le catalogue"
+
+msgid "The collection"
+msgstr "La collection"
+
+msgid "The map"
+msgstr "La carte"
+
+msgid "Theme"
+msgstr "Thème"
+
+msgid "The project"
+msgstr "Le projet"
+
+msgid "Tiles"
+msgstr "Tuiles"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "View"
+msgstr "Voir"
+
+msgid "Wander over Belgium and open a pin to see the building and the sgraffiti it holds."
+msgstr "Parcourez la Belgique et ouvrez une épingle pour voir le bâtiment et ses sgraffites."
+
+msgid "Where the walls are"
+msgstr "Où sont les murs"
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Show sgraffito"
+msgstr "Afficher le sgraffite"
+
+msgid "Loading..."
+msgstr "Chargement..."
+
+msgid "Sgraffito Belgium · Catalogue"
+msgstr "Sgraffito Belgium · Catalogue"
+
+msgid "Scratched through plaster,"
+msgstr "Graté dans l'enduit,"
+
+msgid "recorded for the future."
+msgstr "consigné pour l'avenir."
+
+msgid "A public catalogue of sgraffiti in Belgium, with the buildings they are on and the people who made or commissioned them."
+msgstr "Un catalogue public des sgraffites en Belgique, avec les bâtiments où ils se trouvent et les personnes qui les ont réalisés ou commandés."
+
+msgid "Featured record"
+msgstr "Fiche mise en avant"
+
+msgid "Browse the catalogue"
+msgstr "Parcourir le catalogue"
+
+msgid "Overview"
+msgstr "Aperçu"
+
+msgid "Sgraffiti by province and style"
+msgstr "Sgraffites par province et style"
+
+msgid "About sgraffito"
+msgstr "À propos du sgraffite"
+
+msgid "Coloured layers of plaster, scratched through to reveal the design."
+msgstr "Des couches d'enduit colorées, grattées pour révéler le dessin."
+
+msgid "Sgraffito is a wall decoration made by applying layers of plaster in different colours and scratching through the upper layer to reveal a contrasting colour beneath. This catalogue records examples in Belgium together with their buildings and the people involved."
+msgstr "Le sgraffite est un décor mural réalisé en appliquant des couches d'enduit de différentes couleurs, puis en grattant la couche supérieure pour faire apparaître une couleur contrastante en dessous. Ce catalogue recense des exemples en Belgique, avec leurs bâtiments et les personnes concernées."
+
+msgid "Open the catalogue"
+msgstr "Ouvrir le catalogue"
+
+msgid "Sgraffiti on the map"
+msgstr "Les sgraffites sur la carte"
+
+msgid "Explore the recorded buildings in Belgium and open a pin to see the building and its sgraffiti."
+msgstr "Explorez les bâtiments enregistrés en Belgique et ouvrez une épingle pour voir le bâtiment et ses sgraffites."
+
+msgid "Search sgraffiti, buildings and actors, and narrow the results with the filters."
+msgstr "Recherchez des sgraffites, des bâtiments et des acteurs, et affinez les résultats avec les filtres."
+
+msgid "A public catalogue of sgraffiti in Belgium, with the buildings and people connected to them."
+msgstr "Un catalogue public des sgraffites en Belgique, avec les bâtiments et les personnes qui y sont liés."
+
+msgid "Fullscreen map"
+msgstr "Carte en plein écran"
+
+msgid "About the project"
+msgstr "À propos du projet"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Privacy policy"
+msgstr "Politique de confidentialité"
+
+msgid "Project website"
+msgstr "Site du projet"
+
+msgid "Map tiles by OpenStreetMap contributors, map library by Leaflet, icons by Tabler Icons, interface built with Bootstrap."
+msgstr "Tuiles de carte par les contributeurs OpenStreetMap, bibliothèque de cartes Leaflet, icônes Tabler Icons, interface réalisée avec Bootstrap."
+
+msgid "Catalogue of sgraffiti, buildings and actors in Belgium."
+msgstr "Catalogue de sgraffites, bâtiments et acteurs en Belgique."
+
+msgid "About Sgraffito Belgium"
+msgstr "À propos de Sgraffito Belgium"
+
+msgid "About Sgraffito Belgium, the catalogue and the sgraffito technique."
+msgstr "À propos de Sgraffito Belgium, du catalogue et de la technique du sgraffite."
+
+msgid "What is sgraffito?"
+msgstr "Qu'est-ce que le sgraffite ?"
+
+msgid "Sgraffito is a wall decoration technique. Several thin layers of plaster in different colours are applied to a wall. A design is then scratched through one or more upper layers so that the colour of a lower layer shows through. The Italian word sgraffito comes from graffiare, to scratch."
+msgstr "Le sgraffite est une technique de décor mural. Plusieurs fines couches d'enduit de couleurs différentes sont appliquées sur un mur. Un dessin est ensuite gratté à travers une ou plusieurs couches supérieures pour faire apparaître la couleur d'une couche inférieure. Le mot italien sgraffito vient de graffiare, gratter."
+
+msgid "Sgraffito is found on exterior facades and interior walls. The catalogue records examples in Belgium and links them to the buildings and people involved."
+msgstr "Le sgraffite se trouve sur des façades extérieures et des murs intérieurs. Le catalogue recense des exemples en Belgique et les relie aux bâtiments et aux personnes concernés."
+
+msgid "What the catalogue contains"
+msgstr "Ce que contient le catalogue"
+
+msgid "The catalogue records individual sgraffiti, the buildings where they are located and the actors connected to them, such as makers, architects, clients, contractors and decorators."
+msgstr "Le catalogue décrit des sgraffites individuels, les bâtiments où ils se trouvent et les acteurs qui y sont liés, comme les auteurs, architectes, clients, entrepreneurs et décorateurs."
+
+msgid "Each record is maintained by an editor. The catalogue is a work in progress: it does not claim to be complete, and some records may describe buildings or decorations that have changed or no longer exist."
+msgstr "Chaque fiche est gérée par un rédacteur. Le catalogue est en cours de construction : il ne prétend pas être complet, et certaines fiches peuvent décrire des bâtiments ou des décors qui ont changé ou qui n'existent plus."
+
+msgid "Some details are only shown publicly when an editor has marked them as visible, such as notes and addresses."
+msgstr "Certaines informations ne sont affichées publiquement que lorsqu'un rédacteur les a marquées comme visibles, comme les notes et les adresses."
+
+msgid "How it is made"
+msgstr "Comment le site est réalisé"
+
+msgid "The catalogue is maintained by Roan Buysse. It is built with open source software, including Bootstrap, Leaflet and Tabler Icons. Map tiles are provided by OpenStreetMap contributors."
+msgstr "Le catalogue est géré par Roan Buysse. Il est construit avec des logiciels open source, dont Bootstrap, Leaflet et Tabler Icons. Les tuiles de carte sont fournies par les contributeurs OpenStreetMap."
+
+msgid "Quick links"
+msgstr "Liens rapides"
+
+msgid "Legal"
+msgstr "Mentions légales"
+
+msgid "Privacy policy for the Sgraffito Belgium catalogue."
+msgstr "Politique de confidentialité pour le catalogue Sgraffito Belgium."
+
+msgid "How this website handles personal data."
+msgstr "Comment ce site traite les données personnelles."
+
+msgid "Controller"
+msgstr "Responsable"
+
+msgid "Sgraffito Belgium is a catalogue project maintained by Roan Buysse, Belgium. Questions or requests about this policy can be sent to"
+msgstr "Sgraffito Belgium est un projet de catalogue géré par Roan Buysse, en Belgique. Les questions ou demandes concernant cette politique peuvent être envoyées à"
+
+msgid "The public catalogue"
+msgstr "Le catalogue public"
+
+msgid "The public catalogue can be used without an account. It has no contact forms, comments or newsletter subscriptions, and it does not use analytics, advertising or tracking cookies."
+msgstr "Le catalogue public peut être utilisé sans compte. Il ne contient pas de formulaires de contact, de commentaires ni d'abonnements à une newsletter, et il n'utilise ni analytics, ni publicité, ni cookies de suivi."
+
+msgid "The site uses a functional PHP session cookie to remember the language you choose and to keep the session working. This cookie is set by this website and is not used for tracking."
+msgstr "Le site utilise un cookie de session PHP fonctionnel pour mémoriser la langue choisie et faire fonctionner la session. Ce cookie est placé par ce site et n'est pas utilisé pour le suivi."
+
+msgid "The web server records technical request data, including your IP address, browser user agent, requested URL and time of the request. These logs are used for security, error diagnosis and abuse prevention. They are not used for marketing or profiling."
+msgstr "Le serveur web enregistre des données techniques de requête, dont votre adresse IP, l'agent utilisateur de votre navigateur, l'URL demandée et l'heure de la requête. Ces journaux servent à la sécurité, au diagnostic des erreurs et à la prévention des abus. Ils ne sont pas utilisés à des fins de marketing ou de profilage."
+
+msgid "External services"
+msgstr "Services externes"
+
+msgid "The site loads interface fonts from Google Fonts. The map loads map tiles from OpenStreetMap. When your browser requests these resources, the provider can see your IP address and browser data. The other interface files, including Bootstrap, Leaflet, Tabler Icons and select2, are served from this website."
+msgstr "Le site charge les polices de l'interface depuis Google Fonts. La carte charge des tuiles depuis OpenStreetMap. Lorsque votre navigateur demande ces ressources, le fournisseur peut voir votre adresse IP et les données de votre navigateur. Les autres fichiers de l'interface, dont Bootstrap, Leaflet, Tabler Icons et select2, sont servis par ce site."
+
+msgid "Google privacy policy"
+msgstr "Politique de confidentialité de Google"
+
+msgid "OpenStreetMap privacy policy"
+msgstr "Politique de confidentialité d'OpenStreetMap"
+
+msgid "Editorial admin"
+msgstr "Administration éditoriale"
+
+msgid "Authorised editors use a separate admin area at /admin. The admin uses login and session cookies to authenticate editors. Editor accounts store an email address and a hashed password. This data is not public."
+msgstr "Les rédacteurs autorisés utilisent une zone d'administration séparée sur /admin. L'administration utilise des cookies de connexion et de session pour authentifier les rédacteurs. Les comptes rédacteurs contiennent une adresse e-mail et un mot de passe haché. Ces données ne sont pas publiques."
+
+msgid "Your rights"
+msgstr "Vos droits"
+
+msgid "Under the General Data Protection Regulation you can ask which personal data is processed, request correction or deletion, or object to processing. Send a request to"
+msgstr "En vertu du Règlement général sur la protection des données, vous pouvez demander quelles données personnelles sont traitées, demander leur correction ou leur suppression, ou vous opposer au traitement. Envoyez une demande à"
+
+msgid "You can also contact the"
+msgstr "Vous pouvez également contacter l'"
+
+msgid "Belgian Data Protection Authority"
+msgstr "Autorité de protection des données belge"
+
+msgid "Changes"
+msgstr "Modifications"
+
+msgid "This policy may be updated when the website or its data processing changes. The latest version is always on this page."
+msgstr "Cette politique peut être mise à jour lorsque le site ou le traitement des données change. La version la plus récente se trouve toujours sur cette page."
+
+msgid "Contact the Sgraffito Belgium catalogue."
+msgstr "Contactez le catalogue Sgraffito Belgium."
+
+msgid "Questions, corrections or additions to the catalogue are welcome."
+msgstr "Les questions, corrections ou ajouts au catalogue sont bienvenus."
+
+msgid "Send an email to"
+msgstr "Envoyez un e-mail à"
+
+msgid "If you are reporting an error in a record, please include the link to the page."
+msgstr "Si vous signalez une erreur dans une fiche, merci d'indiquer le lien vers la page."
+
+msgid "For questions about privacy, read the"
+msgstr "Pour les questions de confidentialité, consultez la"
+
+msgid "privacy policy"
+msgstr "politique de confidentialité"
+
+msgid "GitHub repository"
+msgstr "Dépôt GitHub"
+
+msgid "Map data by OpenStreetMap contributors and OpenMapTiles, rendered with OpenFreeMap, map library by Leaflet, icons by Tabler Icons, interface built with Bootstrap."
+msgstr "Données cartographiques par les contributeurs OpenStreetMap et OpenMapTiles, rendues avec OpenFreeMap, bibliothèque de cartes Leaflet, icônes Tabler Icons, interface réalisée avec Bootstrap."
+
+msgid "The catalogue is maintained by Roan Buysse. It is built with open source software, including Bootstrap, Leaflet, MapLibre, OpenFreeMap and Tabler Icons. Map data comes from OpenStreetMap contributors."
+msgstr "Le catalogue est géré par Roan Buysse. Il est construit avec des logiciels open source, dont Bootstrap, Leaflet, MapLibre, OpenFreeMap et Tabler Icons. Les données cartographiques proviennent des contributeurs OpenStreetMap."
+
+msgid "The site loads interface fonts from Google Fonts. The map loads vector tiles, styles and fonts from OpenFreeMap, which uses map data from OpenStreetMap contributors. When your browser requests these resources, the provider can see your IP address and browser data. The other interface files, including Bootstrap, Leaflet, MapLibre, Tabler Icons and select2, are served from this website."
+msgstr "Le site charge les polices de l'interface depuis Google Fonts. La carte charge des tuiles vectorielles, des styles et des polices depuis OpenFreeMap, qui utilise les données cartographiques des contributeurs OpenStreetMap. Lorsque votre navigateur demande ces ressources, le fournisseur peut voir votre adresse IP et les données de votre navigateur. Les autres fichiers de l'interface, dont Bootstrap, Leaflet, MapLibre, Tabler Icons et select2, sont servis par ce site."
+
+msgid "The site loads interface fonts from Google Fonts. The map loads vector tiles, sprites and fonts from OpenFreeMap, which uses map data from OpenStreetMap contributors. When your browser requests these resources, the provider can see your IP address and browser data. The other interface files, including Bootstrap, Leaflet, MapLibre, Tabler Icons and select2, are served from this website."
+msgstr "Le site charge les polices de l'interface depuis Google Fonts. La carte charge des tuiles vectorielles, des sprites et des polices depuis OpenFreeMap, qui utilise les données cartographiques des contributeurs OpenStreetMap. Lorsque votre navigateur demande ces ressources, le fournisseur peut voir votre adresse IP et les données de votre navigateur. Les autres fichiers de l'interface, dont Bootstrap, Leaflet, MapLibre, Tabler Icons et select2, sont servis par ce site."
+
+msgid "Buildings catalogue"
+msgstr "Catalogue des bâtiments"
+
+msgid "Actors catalogue"
+msgstr "Catalogue des acteurs"
+
+msgid "Sgraffiti catalogue"
+msgstr "Catalogue des sgraffites"
+
+msgid "Browse buildings with sgraffiti in Belgium by province, building type and style."
+msgstr "Parcourez les bâtiments avec sgraffites en Belgique par province, type de bâtiment et style."
+
+msgid "Browse actors linked to sgraffiti in Belgium by role, function, style and province."
+msgstr "Parcourez les acteurs liés aux sgraffites en Belgique par rôle, fonction, style et province."
+
+msgid "Browse sgraffiti in Belgium by style, theme, condition, placement, province and actor."
+msgstr "Parcourez les sgraffites en Belgique par style, thème, état, emplacement, province et acteur."
+
+msgid "Sgraffito Belgium is a catalogue project. The collection and editorial records are managed by"
+msgstr "Sgraffito Belgium est un projet de catalogue. La collection et les fiches éditoriales sont gérées par"
+
+msgid "The technical operation of this website is managed by"
+msgstr "L'exploitation technique de ce site est assurée par"
+
+msgid "Questions or requests about this policy can be sent to either address."
+msgstr "Les questions ou demandes concernant cette politique peuvent être envoyées à l'une de ces adresses."
+
+msgid "The collection is managed by"
+msgstr "La collection est gérée par"
+
+msgid "The technical side of the website is managed by"
+msgstr "Le côté technique du site est géré par"
+
+msgid "The source code is available on"
+msgstr "Le code source est disponible sur"
+
+msgid "The site is built with open source software, including Bootstrap, Leaflet, MapLibre, OpenFreeMap and Tabler Icons. Map data comes from OpenStreetMap contributors."
+msgstr "Le site est construit avec des logiciels open source, dont Bootstrap, Leaflet, MapLibre, OpenFreeMap et Tabler Icons. Les données cartographiques proviennent des contributeurs OpenStreetMap."
+
+msgid "Explore the Sgraffito Belgium catalogue: browse sgraffiti, buildings and actors, and open them on a map of Belgium."
+msgstr "Explorez le catalogue Sgraffito Belgium : parcourez les sgraffites, les bâtiments et les acteurs, et ouvrez-les sur une carte de Belgique."
+
+msgid "For questions, corrections or additions to the catalogue, send an email to"
+msgstr "Pour toute question, correction ou ajout au catalogue, envoyez un e-mail à"
+
+msgid "Technical questions about the website are handled by"
+msgstr "Les questions techniques concernant le site sont traitées par"
+
+msgid "Open the map of Belgium to explore buildings with sgraffiti, filter by province, building type and style and open each location."
+msgstr "Ouvrez la carte de Belgique pour explorer les bâtiments avec sgraffites, filtrer par province, type de bâtiment et style, et ouvrir chaque emplacement."
+
+msgid "Open the fullscreen map"
+msgstr "Ouvrir la carte en plein écran"
+
+msgid "Created"
+msgstr "Créé"
+
+msgid "Actor record with biography and linked sgraffiti in the Sgraffito Belgium catalogue."
+msgstr "Fiche d'acteur avec biographie et sgraffites liés dans le catalogue Sgraffito Belgium."
+
+msgid "Building record with sgraffiti, location and details in the Sgraffito Belgium catalogue."
+msgstr "Fiche de bâtiment avec sgraffites, emplacement et détails dans le catalogue Sgraffito Belgium."
+
+msgid "Sgraffito record with pictures, details, building and actors in the Sgraffito Belgium catalogue."
+msgstr "Fiche de sgraffite avec images, détails, bâtiment et acteurs dans le catalogue Sgraffito Belgium."
+
+msgid "Collection"
+msgstr "Collection"
+
+msgid "Technical side"
+msgstr "Côté technique"
+
+msgid "Navigate"
+msgstr "Itinéraire"
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Fullscreen map of Belgium with buildings holding sgraffiti, filters and a detail panel for every location."
+msgstr "Carte en plein écran de la Belgique avec les bâtiments contenant des sgraffites, des filtres et un panneau de détail pour chaque emplacement."
+
+msgid "Classic map"
+msgstr "Carte classique"
+
+msgid "Fullscreen"
+msgstr "Plein écran"
+
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Dark"
+msgstr "Sombre"

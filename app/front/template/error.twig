@@ -1,0 +1,21 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.display.twig' as display %}
+
+{% block title %}{{ title|default('Not found') }} · Sgraffito Belgium{% endblock %}
+
+{% block content %}
+	<section class="page-band page-band-error">
+		<div class="container">
+			<div class="error-card">
+				<p class="eyebrow">404</p>
+				<h1 class="page-band-title">{{ title|default('Not found') }}</h1>
+				{{ display.ornament() }}
+				<p class="page-band-lead">{{ message|default('This page could not be found.') }}</p>
+				<div class="error-actions">
+					<a href="/search" class="btn btn-gold">{% trans "Back to the catalogue" %}</a>
+					<a href="/" class="btn btn-outline-ink">{% trans "Home" %}</a>
+				</div>
+			</div>
+		</div>
+	</section>
+{% endblock %}

@@ -1,0 +1,448 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.icons.twig' as icons %}
+{% import '_default/macro.display.twig' as display %}
+
+{% block title %}{% if type == 'building' %}{% trans "Buildings catalogue" %}{% elseif type == 'actor' %}{% trans "Actors catalogue" %}{% else %}{% trans "Sgraffiti catalogue" %}{% endif %} · Sgraffito Belgium{% endblock %}
+{% block description %}{% if type == 'building' %}{% trans "Browse buildings with sgraffiti in Belgium by province, building type and style." %}{% elseif type == 'actor' %}{% trans "Browse actors linked to sgraffiti in Belgium by role, function, style and province." %}{% else %}{% trans "Browse sgraffiti in Belgium by style, theme, condition, placement, province and actor." %}{% endif %}{% endblock %}
+
+{% block header_css %}
+	<style>
+		.catalogue-table thead th {
+			white-space: nowrap;
+		}
+
+		/* Sort affordance: one stacked up/down chevron pair on every sortable
+		   header. The active direction is bold, the other stays thin. */
+		.catalogue-table thead th .sort-header {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.35rem;
+		}
+
+		.catalogue-table thead th .skeleton-pager-header-link {
+			color: inherit;
+			text-decoration: none;
+		}
+
+		.catalogue-table thead th .skeleton-pager-header-link:hover {
+			color: var(--gold-deep);
+		}
+
+		.catalogue-table thead th .skeleton-pager-header-link .ti {
+			display: none;
+		}
+
+		.catalogue-table thead th .sort-mark {
+			display: inline-flex;
+			flex-direction: column;
+			gap: 1px;
+			width: 0.5rem;
+			color: var(--gold-deep);
+			opacity: 0.45;
+			transition: opacity 0.15s ease;
+		}
+
+		.catalogue-table thead th:hover .sort-mark {
+			opacity: 0.8;
+		}
+
+		.catalogue-table thead th[aria-sort] .sort-mark {
+			opacity: 1;
+		}
+
+		.catalogue-table thead th .sort-mark svg {
+			display: block;
+			width: 100%;
+			height: auto;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		.catalogue-table thead th[aria-sort="ascending"] .sort-mark-up,
+		.catalogue-table thead th[aria-sort="descending"] .sort-mark-down {
+			stroke-width: 2.4;
+		}
+
+		.catalogue-pagination .ti-chevron-left::before {
+			content: '←';
+		}
+
+		.catalogue-pagination .ti-chevron-right::before {
+			content: '→';
+		}
+	</style>
+{% endblock header_css %}
+
+{% block content %}
+	<section class="page-band">
+		<div class="container">
+			<p class="eyebrow">{% trans "The catalogue" %}</p>
+			<h1 class="page-band-title">{% trans "Sgraffiti, buildings and actors" %}</h1>
+			<p class="page-band-lead">{% trans "Search sgraffiti, buildings and actors, and narrow the results with the filters." %}</p>
+		</div>
+	</section>
+
+	<div class="container section">
+		<nav class="catalogue-tabs" aria-label="{% trans 'Object type' %}">
+			{% for tab in types %}
+				<a class="catalogue-tab {{ tab == type ? 'active' }}" href="/search?type={{ tab }}{% if search %}&amp;q={{ search|url_encode }}{% endif %}">
+					{% if tab == 'sgraffito' %}
+						{% trans "Sgraffiti" %}
+					{% elseif tab == 'building' %}
+						{% trans "Buildings" %}
+					{% else %}
+						{% trans "Actors" %}
+					{% endif %}
+				</a>
+			{% endfor %}
+		</nav>
+
+		<form method="get" action="/search" class="catalogue-form" role="search" data-ajax-catalogue>
+			<input type="hidden" name="type" value="{{ type }}">
+
+			<div class="search-toolbar">
+				<div class="search-field">
+					{{ icons.icon('search', 'search-field-icon') }}
+					<input type="search" name="q" value="{{ search }}" placeholder="{% trans 'Search by name, street, city or style' %}" aria-label="{% trans 'Search' %}" enterkeyhint="search">
+					<button type="submit" class="btn btn-ink me-1">{% trans "Search" %}</button>
+				</div>
+				<div class="search-tools">
+					<button class="btn btn-outline-ink d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#catalogue-filters" aria-expanded="false" aria-controls="catalogue-filters">
+						{{ icons.icon('filter') }} {% trans "Filters" %}
+						<span class="filter-count" id="catalogue-filter-count"{% if active_filters == 0 %} hidden{% endif %}>{{ active_filters }}</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="row g-4 g-lg-5">
+				<div class="col-lg-3">
+					<aside id="catalogue-filters" class="collapse d-lg-block filter-panel">
+						<h2 class="filter-panel-title">{{ icons.icon('filter') }} {% trans "Filters" %}</h2>
+
+						{% if type == 'sgraffito' %}
+							<div class="filter-group">
+								<label class="filter-label" for="filter-style">{% trans "Style" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-style" name="style" data-auto-submit>
+									<option value="">{% trans "All styles" %}</option>
+									{% for option in styles %}
+										<option value="{{ option.id }}" {{ filters.style == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="filter-group">
+								<label class="filter-label" for="filter-theme">{% trans "Theme" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-theme" name="theme" data-auto-submit>
+									<option value="">{% trans "All themes" %}</option>
+									{% for option in themes %}
+										<option value="{{ option.id }}" {{ filters.theme == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="filter-group">
+								<label class="filter-label" for="filter-condition">{% trans "Condition" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-condition" name="condition" data-auto-submit>
+									<option value="">{% trans "All conditions" %}</option>
+									{% for option in conditions %}
+										<option value="{{ option.id }}" {{ filters.condition == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="filter-group">
+								<label class="filter-label" for="filter-placement">{% trans "Placement" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-placement" name="placement" data-auto-submit>
+									<option value="">{% trans "All placements" %}</option>
+									{% for option in placements %}
+										<option value="{{ option.id }}" {{ filters.placement == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="filter-group">
+								<label class="filter-label" for="filter-province">{% trans "Province" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-province" name="province" data-auto-submit>
+									<option value="">{% trans "All provinces" %}</option>
+									{% for option in provinces %}
+										<option value="{{ option.id }}" {{ filters.province == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="filter-group">
+								<label class="filter-label" for="filter-actor">{% trans "Actor" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-actor" name="actor" data-auto-submit>
+									<option value="">{% trans "All actors" %}</option>
+									{% for option in actors %}
+										<option value="{{ option.id }}" {{ filters.actor == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="filter-group">
+								<label class="filter-label" for="filter-kind">{% trans "Type" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-kind" name="kind" data-auto-submit>
+									<option value="">{% trans "Figurative and decorative" %}</option>
+									<option value="figurative" {{ filters.kind == 'figurative' ? 'selected' }}>{% trans "Figurative" %}</option>
+									<option value="decorative" {{ filters.kind == 'decorative' ? 'selected' }}>{% trans "Decorative" %}</option>
+								</select>
+							</div>
+						{% elseif type == 'building' %}
+							<div class="filter-group">
+								<label class="filter-label" for="filter-province">{% trans "Province" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-province" name="province" data-auto-submit>
+									<option value="">{% trans "All provinces" %}</option>
+									{% for option in provinces %}
+										<option value="{{ option.id }}" {{ filters.province == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="filter-group">
+								<label class="filter-label" for="filter-building-type">{% trans "Building type" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-building-type" name="building_type" data-auto-submit>
+									<option value="">{% trans "All types" %}</option>
+									{% for option in building_types %}
+										<option value="{{ option.id }}" {{ filters.building_type == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="filter-group">
+								<label class="filter-label" for="filter-style">{% trans "Style" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-style" name="style" data-auto-submit>
+									<option value="">{% trans "All styles" %}</option>
+									{% for option in styles %}
+										<option value="{{ option.id }}" {{ filters.style == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+						{% else %}
+							<div class="filter-group">
+								<label class="filter-label" for="filter-role">{% trans "Role" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-role" name="role" data-auto-submit>
+									<option value="">{% trans "All roles" %}</option>
+									{% for option in roles %}
+										<option value="{{ option.id }}" {{ filters.role == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="filter-group">
+								<label class="filter-label" for="filter-functionality">{% trans "Function" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-functionality" name="functionality" data-auto-submit>
+									<option value="">{% trans "All functions" %}</option>
+									{% for option in functionalities %}
+										<option value="{{ option.id }}" {{ filters.functionality == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="filter-group">
+								<label class="filter-label" for="filter-style">{% trans "Style" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-style" name="style" data-auto-submit>
+									<option value="">{% trans "All styles" %}</option>
+									{% for option in styles %}
+										<option value="{{ option.id }}" {{ filters.style == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+							<div class="filter-group">
+								<label class="filter-label" for="filter-province">{% trans "Province" %}</label>
+								<select class="form-select" data-select2-enhance id="filter-province" name="province" data-auto-submit>
+									<option value="">{% trans "All provinces" %}</option>
+									{% for option in provinces %}
+										<option value="{{ option.id }}" {{ filters.province == option.id ? 'selected' }}>{{ option.name }}</option>
+									{% endfor %}
+								</select>
+							</div>
+						{% endif %}
+
+						<div class="filter-actions">
+							<button type="submit" class="btn btn-gold w-100">{% trans "Apply filters" %}</button>
+							<a class="filter-reset" href="/search?type={{ type }}" data-catalogue-reset>{{ icons.icon('reset') }} {% trans "Reset" %}</a>
+						</div>
+					</aside>
+				</div>
+
+				<div class="col-lg-9">
+					<div class="catalogue-loading" id="catalogue-loading" role="status" aria-live="polite" hidden>
+						<span class="catalogue-loading-dot" aria-hidden="true"></span>
+						<span>{% trans "Loading..." %}</span>
+					</div>
+
+					<div class="catalogue-results-region" id="catalogue-results-region" data-ajax-url="/search">
+						{% include 'search/_results.twig' %}
+					</div>
+				</div>
+			</div>
+		</form>
+	</div>
+{% endblock %}
+
+{% block footer_js %}
+	<script>
+		(function () {
+			'use strict';
+
+			var form = document.querySelector('.catalogue-form');
+			var region = document.getElementById('catalogue-results-region');
+			var loading = document.getElementById('catalogue-loading');
+			if (!form || !region) {
+				return;
+			}
+
+			var results_url = region.getAttribute('data-ajax-url') || form.getAttribute('action') || '/search';
+			var filter_count = document.getElementById('catalogue-filter-count');
+			var active_request = 0;
+
+			function set_loading(is_loading) {
+				if (loading) {
+					loading.hidden = !is_loading;
+				}
+				region.classList.toggle('is-loading', is_loading);
+				region.setAttribute('aria-busy', is_loading ? 'true' : 'false');
+			}
+
+			function update_filter_count(count) {
+				if (!filter_count) {
+					return;
+				}
+				filter_count.textContent = String(count);
+				filter_count.hidden = count === 0;
+			}
+
+			function build_url() {
+				var params = new URLSearchParams();
+				var data = new FormData(form);
+
+				data.forEach(function (value, key) {
+					if (typeof value !== 'string' || value.trim() === '') {
+						return;
+					}
+					params.append(key, value);
+				});
+
+				var query = params.toString();
+				return results_url + (query !== '' ? '?' + query : '');
+			}
+
+			function replace_url(url) {
+				if (!window.history || !window.history.replaceState) {
+					return;
+				}
+
+				try {
+					window.history.replaceState(null, '', url);
+				} catch (error) {
+					// The url is only a convenience; the loaded results stay.
+				}
+			}
+
+			function load_results(url) {
+				var request = active_request + 1;
+				active_request = request;
+				set_loading(true);
+
+				fetch(url, {
+					credentials: 'same-origin',
+					headers: {
+						'Accept': 'application/json',
+						'X-Requested-With': 'XMLHttpRequest'
+					}
+				})
+					.then(function (response) {
+						if (!response.ok) {
+							throw new Error('The catalogue could not be loaded');
+						}
+						return response.json();
+					})
+					.then(function (payload) {
+						if (request !== active_request) {
+							return;
+						}
+
+						region.innerHTML = payload.html;
+						update_filter_count(payload.active_filters || 0);
+						replace_url(url);
+						set_loading(false);
+					})
+					.catch(function () {
+						if (request !== active_request) {
+							return;
+						}
+						// Keep the catalogue usable when AJAX fails: fall back
+						// to the normal full page request.
+						window.location.href = url;
+					});
+			}
+
+			function sync_select2() {
+				if (!window.jQuery || !jQuery.fn.select2) {
+					return;
+				}
+
+				jQuery(form).find('select[data-select2-enhance]').each(function () {
+					jQuery(this).trigger('change.select2');
+				});
+			}
+
+			function reset_form() {
+				form.querySelectorAll('select').forEach(function (select) {
+					select.value = '';
+				});
+
+				var search_input = form.querySelector('input[name="q"]');
+				if (search_input) {
+					search_input.value = '';
+				}
+
+				sync_select2();
+			}
+
+			function reset_and_load(url) {
+				reset_form();
+				load_results(url || build_url());
+			}
+
+			function is_catalogue_url(link) {
+				try {
+					var target = new URL(link.href, window.location.href);
+					return target.origin === window.location.origin && target.pathname === '/search';
+				} catch (error) {
+					return false;
+				}
+			}
+
+			form.addEventListener('submit', function (event) {
+				event.preventDefault();
+				load_results(build_url());
+			});
+
+			// Auto-submit filters apply through AJAX. The listeners sit on the
+			// selects themselves because select2 mirrors its change event
+			// without bubbling.
+			form.querySelectorAll('[data-auto-submit]').forEach(function (element) {
+				element.addEventListener('change', function () {
+					load_results(build_url());
+				});
+			});
+
+			// Reset, clear filters and start again reset the controls and load
+			// the clean catalogue URL.
+			form.addEventListener('click', function (event) {
+				var reset_link = event.target.closest('[data-catalogue-reset]');
+				if (!reset_link) {
+					return;
+				}
+				event.preventDefault();
+				reset_and_load(reset_link.getAttribute('href'));
+			});
+
+			// Pagination and sortable headers live in the replaced region, so
+			// handle them with one delegated listener.
+			region.addEventListener('click', function (event) {
+				var link = event.target.closest('.catalogue-pagination a, .skeleton-pager-header-link');
+				if (!link || !is_catalogue_url(link)) {
+					return;
+				}
+				event.preventDefault();
+				load_results(link.href);
+			});
+		})();
+	</script>
+{% endblock footer_js %}

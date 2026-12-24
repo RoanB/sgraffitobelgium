@@ -1,0 +1,27 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.icons.twig' as icons %}
+
+{% block title %}{% trans "Contact" %} · Sgraffito Belgium{% endblock %}
+{% block description %}{% trans "Contact the Sgraffito Belgium catalogue." %}{% endblock %}
+
+{% block content %}
+	<section class="page-band">
+		<div class="container">
+			<p class="eyebrow">{% trans "Contact" %}</p>
+			<h1 class="page-band-title">{% trans "Contact" %}</h1>
+			<p class="page-band-lead">{% trans "Questions, corrections or additions to the catalogue are welcome." %}</p>
+		</div>
+	</section>
+
+	<div class="container section">
+		<div class="row g-4 g-lg-5">
+			<div class="col-lg-7 static-page">
+				<p>{% trans "The collection is managed by" %} <a href="mailto:fe.buysse@outlook.be">fe.buysse@outlook.be</a>.</p>
+				<p>{% trans "For questions, corrections or additions to the catalogue, send an email to" %} <a href="mailto:fe.buysse@outlook.be">fe.buysse@outlook.be</a>.</p>
+				<p>{% trans "Technical questions about the website are handled by" %} <a href="mailto:roan@buysse.io">roan@buysse.io</a>. {% trans "The source code is available on" %} <a href="https://github.com/RoanB/sgraffitobelgium" rel="noopener">GitHub</a>.</p>
+				<p>{% trans "If you are reporting an error in a record, please include the link to the page." %}</p>
+				<p>{% trans "For questions about privacy, read the" %} <a href="/privacy">{% trans "privacy policy" %}</a>.</p>
+			</div>
+		</div>
+	</div>
+{% endblock %}

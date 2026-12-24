@@ -1,0 +1,203 @@
+{#
+ * Catalogue results fragment
+ *
+ * Shared by the full search page and the AJAX endpoint, so filtering and
+ * pagination render exactly the same markup.
+ #}
+{% import '_default/macro.icons.twig' as icons %}
+{% import '_default/macro.display.twig' as display %}
+
+{#
+ * aria-sort for the header that is currently sorted.
+ #}
+{% macro sort_attr(pager, field) %}
+	{% if pager.get_sort() == field %}aria-sort="{{ pager.get_direction() == 'asc' ? 'ascending' : 'descending' }}"{% endif %}
+{% endmacro %}
+
+{#
+ * Sortable header cell: the pager link plus one stacked up/down chevron
+ * pair. The direction that is currently sorted is drawn bold, the other
+ * stays thin, so the state reads at a glance.
+ #}
+{% macro sort_header(pager, label, field) %}
+	<span class="sort-header">{{ pager.create_header(label, field)|raw }}<span class="sort-mark" aria-hidden="true"><svg class="sort-mark-up" viewBox="0 0 12 7"><polyline points="1 6 6 1 11 6"/></svg><svg class="sort-mark-down" viewBox="0 0 12 7"><polyline points="1 1 6 6 11 1"/></svg></span></span>
+{% endmacro %}
+
+				<div class="results-head">
+					<p class="results-count mb-0"><strong>{{ pager.item_count }}</strong> {% trans "results" %}{% if search %} {% trans "for" %} &ldquo;{{ search }}&rdquo;{% endif %}</p>
+					{% if active_filters > 0 %}
+						<a class="results-reset" href="/search?type={{ type }}" data-catalogue-reset>{{ icons.icon('close') }} {% trans "Clear filters" %}</a>
+					{% endif %}
+				</div>
+
+				<div class="catalogue-results">
+					{% if type == 'sgraffito' %}
+						<table class="table catalogue-table align-middle">
+							<thead>
+								<tr>
+									<th class="catalogue-thumb-col"><span class="visually-hidden">{% trans "Picture" %}</span></th>
+									<th {{ _self.sort_attr(pager, 'sgraffito.name')|raw }}>{{ _self.sort_header(pager, 'Sgraffito'|trans, 'name') }}</th>
+									<th class="d-none d-md-table-cell" {{ _self.sort_attr(pager, sort_fields.style)|raw }}>{{ _self.sort_header(pager, 'Style'|trans, sort_fields.style) }}</th>
+									<th class="d-none d-lg-table-cell" {{ _self.sort_attr(pager, sort_fields.condition)|raw }}>{{ _self.sort_header(pager, 'Condition'|trans, sort_fields.condition) }}</th>
+									<th class="d-none d-sm-table-cell">{% trans "Location" %}</th>
+									<th class="d-none d-xl-table-cell" {{ _self.sort_attr(pager, 'sgraffito.created')|raw }}>{{ _self.sort_header(pager, 'Created'|trans, 'created') }}</th>
+									<th class="catalogue-link-col"></th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for sgraffito in pager.items %}
+									{% set style_name = sgraffito.get_style_name() %}
+									{% set condition_name = sgraffito.get_condition_name() %}
+									<tr>
+										<td class="catalogue-thumb-col">
+											<a href="{{ sgraffito.get_public_path() }}">
+												{{ display.picture(sgraffito.picture_id, '88x88', sgraffito.name, 'catalogue-thumb') }}
+											</a>
+										</td>
+										<td>
+											<a class="catalogue-entry" href="{{ sgraffito.get_public_path() }}">
+												<span class="catalogue-entry-title">{{ sgraffito.name|default('Sgraffito #' ~ sgraffito.id) }}</span>
+												<span class="catalogue-entry-meta">
+													{{ sgraffito.figurative_decorative|capitalize|trans }}
+													{% if style_name %}<span class="d-md-none ms-1">{{ display.style_badge(style_name, sgraffito.style_id, 'heritage-badge--sm') }}</span>{% endif %}
+													{% if locations[sgraffito.id] %}<span class="d-sm-none"> · {{ locations[sgraffito.id] }}</span>{% endif %}
+												</span>
+											</a>
+										</td>
+										<td class="d-none d-md-table-cell">{{ display.style_badge(style_name, sgraffito.style_id) }}</td>
+										<td class="d-none d-lg-table-cell">{{ display.condition_badge(condition_name, sgraffito.get_condition_tone()) }}</td>
+										<td class="d-none d-sm-table-cell">{{ locations[sgraffito.id] }}</td>
+										<td class="d-none d-xl-table-cell">{{ sgraffito.created|date('d/m/Y') }}</td>
+										<td class="catalogue-link-col">
+											<a href="{{ sgraffito.get_public_path() }}" aria-label="{% trans 'View' %}">{{ icons.icon('chevron-right') }}</a>
+										</td>
+									</tr>
+								{% else %}
+									<tr>
+										<td colspan="7" class="catalogue-empty">
+											{{ icons.icon('search', 'catalogue-empty-icon') }}
+											<p>{% trans "Nothing found in this part of the catalogue." %}</p>
+											<a href="/search?type={{ type }}" data-catalogue-reset>{% trans "Start again" %}</a>
+										</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					{% elseif type == 'building' %}
+						<table class="table catalogue-table align-middle">
+							<thead>
+								<tr>
+									<th class="catalogue-thumb-col"><span class="visually-hidden">{% trans "Picture" %}</span></th>
+									<th {{ _self.sort_attr(pager, 'building.name')|raw }}>{{ _self.sort_header(pager, 'Building'|trans, 'name') }}</th>
+									<th class="d-none d-md-table-cell" {{ _self.sort_attr(pager, sort_fields.building_type)|raw }}>{{ _self.sort_header(pager, 'Type'|trans, sort_fields.building_type) }}</th>
+									<th class="d-none d-sm-table-cell" {{ _self.sort_attr(pager, 'get_public_address')|raw }}>{{ _self.sort_header(pager, 'Address'|trans, 'get_public_address') }}</th>
+									<th>{% trans "Sgraffiti" %}</th>
+									<th class="d-none d-xl-table-cell" {{ _self.sort_attr(pager, 'building.created')|raw }}>{{ _self.sort_header(pager, 'Created'|trans, 'created') }}</th>
+									<th class="catalogue-link-col"></th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for building in pager.items %}
+									{% set type_name = building.get_type_name() %}
+									{% set type_icon = building.get_type_icon() %}
+									{% set address = building.get_public_address() %}
+									<tr>
+										<td class="catalogue-thumb-col">
+											<a href="{{ building.get_public_path() }}">
+												{{ display.picture(building.picture_id, '88x88', building.name, 'catalogue-thumb') }}
+											</a>
+										</td>
+										<td>
+											<a class="catalogue-entry" href="{{ building.get_public_path() }}">
+												<span class="catalogue-entry-title">{{ building.name|default('Building #' ~ building.id) }}</span>
+											</a>
+											{% if address %}
+												<div class="catalogue-entry-mobile-address d-sm-none">
+													<span>{{ address }}</span>
+													{{ display.navigate_links(building.get_navigation_links(), 'nav-options--compact') }}
+												</div>
+											{% endif %}
+										</td>
+										<td class="d-none d-md-table-cell"><i class="ti ti-{{ type_icon }} building-type-icon" aria-hidden="true"></i> {{ type_name }}</td>
+										<td class="d-none d-sm-table-cell">
+											<div class="catalogue-address-cell">
+												<span>{{ address }}</span>
+												{{ display.navigate_links(building.get_navigation_links(), 'nav-options--compact') }}
+											</div>
+										</td>
+										<td><span class="count-badge">{{ link_counts[building.id]|default(0) }}</span></td>
+										<td class="d-none d-xl-table-cell">{{ building.created|date('d/m/Y') }}</td>
+										<td class="catalogue-link-col">
+											<a href="{{ building.get_public_path() }}" aria-label="{% trans 'View' %}">{{ icons.icon('chevron-right') }}</a>
+										</td>
+									</tr>
+								{% else %}
+									<tr>
+										<td colspan="7" class="catalogue-empty">
+											{{ icons.icon('search', 'catalogue-empty-icon') }}
+											<p>{% trans "Nothing found in this part of the catalogue." %}</p>
+											<a href="/search?type={{ type }}" data-catalogue-reset>{% trans "Start again" %}</a>
+										</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					{% else %}
+						<table class="table catalogue-table align-middle">
+							<thead>
+								<tr>
+									<th class="catalogue-thumb-col"><span class="visually-hidden">{% trans "Picture" %}</span></th>
+									<th {{ _self.sort_attr(pager, 'actor.lastname')|raw }}>{{ _self.sort_header(pager, 'Actor'|trans, 'lastname') }}</th>
+									<th class="d-none d-md-table-cell" {{ _self.sort_attr(pager, sort_fields.role)|raw }}>{{ _self.sort_header(pager, 'Role'|trans, sort_fields.role) }}</th>
+									<th class="d-none d-lg-table-cell">{% trans "Function" %}</th>
+									<th>{% trans "Sgraffiti" %}</th>
+									<th class="d-none d-xl-table-cell" {{ _self.sort_attr(pager, 'actor.created')|raw }}>{{ _self.sort_header(pager, 'Created'|trans, 'created') }}</th>
+									<th class="catalogue-link-col"></th>
+								</tr>
+							</thead>
+							<tbody>
+								{% for actor in pager.items %}
+									{% set role_name = actor.get_role_name() %}
+									{% set functionality_name = functionality_names[actor.actor_functionality_id]|default('') %}
+									<tr>
+										<td class="catalogue-thumb-col">
+											<a href="{{ actor.get_public_path() }}">
+												{{ display.picture(actor.picture_id, '88x88', actor.firstname ~ ' ' ~ actor.lastname, 'catalogue-thumb') }}
+											</a>
+										</td>
+										<td>
+											<a class="catalogue-entry" href="{{ actor.get_public_path() }}">
+												<span class="catalogue-entry-title">{{ (actor.firstname ~ ' ' ~ actor.lastname)|trim|default('Actor #' ~ actor.id) }}</span>
+												<span class="catalogue-entry-meta catalogue-entry-meta--responsive">
+													{% if role_name %}<span class="d-md-none">{{ role_name }}{% if functionality_name %} · {% endif %}</span>{% endif %}
+													{% if functionality_name %}<span class="d-lg-none">{{ functionality_name }}</span>{% endif %}
+												</span>
+											</a>
+										</td>
+										<td class="d-none d-md-table-cell">{{ role_name }}</td>
+										<td class="d-none d-lg-table-cell">{{ functionality_name }}</td>
+										<td><span class="count-badge">{{ link_counts[actor.id]|default(0) }}</span></td>
+										<td class="d-none d-xl-table-cell">{{ actor.created|date('d/m/Y') }}</td>
+										<td class="catalogue-link-col">
+											<a href="{{ actor.get_public_path() }}" aria-label="{% trans 'View' %}">{{ icons.icon('chevron-right') }}</a>
+										</td>
+									</tr>
+								{% else %}
+									<tr>
+										<td colspan="7" class="catalogue-empty">
+											{{ icons.icon('search', 'catalogue-empty-icon') }}
+											<p>{% trans "Nothing found in this part of the catalogue." %}</p>
+											<a href="/search?type={{ type }}" data-catalogue-reset>{% trans "Start again" %}</a>
+										</td>
+									</tr>
+								{% endfor %}
+							</tbody>
+						</table>
+					{% endif %}
+				</div>
+
+				{% if pager.links %}
+					<div class="catalogue-pagination">
+						{{ pager.links|raw }}
+					</div>
+				{% endif %}

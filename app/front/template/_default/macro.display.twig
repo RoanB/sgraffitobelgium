@@ -1,0 +1,86 @@
+{% import '_default/macro.icons.twig' as icons %}
+
+{#
+ * Ornamental rule with a diamond in the middle.
+ #}
+{% macro ornament(class = '') %}
+	<div class="ornament {{ class }}" aria-hidden="true">
+		<span class="ornament-line"></span>
+		<span class="ornament-diamond"></span>
+		<span class="ornament-line"></span>
+	</div>
+{% endmacro %}
+
+{#
+ * Picture with a graceful placeholder when no file is attached.
+ *
+ * When srcset_sizes is given as a list of registered resize sizes (for
+ * example [ '320x320', '800x800' ]), a srcset is generated and the browser
+ * picks the sharpest version for the viewport and device pixel ratio.
+ * sizes_attr describes the rendered width so the browser can choose well.
+ #}
+{% macro picture(picture_id, size = null, alt = '', class = '', srcset_sizes = null, sizes_attr = null) %}
+	{% if picture_id %}
+		{% if srcset_sizes %}
+			{% set srcset_parts = [] %}
+			{% for srcset_size in srcset_sizes %}
+				{% set srcset_parts = srcset_parts | merge(['/picture/show?id=' ~ picture_id ~ '&size=' ~ srcset_size ~ ' ' ~ (srcset_size | split('x') | first) ~ 'w']) %}
+			{% endfor %}
+			<img src="/picture/show?id={{ picture_id }}{% if size %}&amp;size={{ size }}{% endif %}" srcset="{{ srcset_parts | join(', ') }}"{% if sizes_attr %} sizes="{{ sizes_attr }}"{% endif %} alt="{{ alt }}" class="{{ class }}" loading="lazy">
+		{% else %}
+			<img src="/picture/show?id={{ picture_id }}{% if size %}&amp;size={{ size }}{% endif %}" alt="{{ alt }}" class="{{ class }}" loading="lazy">
+		{% endif %}
+	{% else %}
+		<span class="picture-empty {{ class }}">{{ icons.icon('photo') }}</span>
+	{% endif %}
+{% endmacro %}
+
+{#
+ * Small label, for example a type or condition.
+ #}
+{% macro badge(label, class = '') %}
+	{% if label %}<span class="site-badge {{ class }}">{{ label }}</span>{% endif %}
+{% endmacro %}
+
+{#
+ * Colour-coded style badge
+ #
+ * The id picks one of six muted heritage tones, so the same style keeps its
+ * colour across the catalogue and the detail pages.
+ #}
+{% macro style_badge(label, id = 0, class = '') %}
+	{% if label %}
+		{% set tone = (id|default(0))|abs % 6 %}
+		<span class="heritage-badge heritage-badge--style-{{ tone }} {{ class }}">{{ label }}</span>
+	{% endif %}
+{% endmacro %}
+
+{#
+ * Colour-coded condition badge
+ #
+ * The tone comes from Sgraffito::get_condition_tone(): good, overpainted,
+ * polluted, demolished or neutral.
+ #}
+{% macro condition_badge(label, tone = 'neutral', class = '') %}
+	{% if label %}<span class="heritage-badge heritage-badge--{{ tone|default('neutral') }} {{ class }}">{{ label }}</span>{% endif %}
+{% endmacro %}
+
+{#
+ * Navigate dropdown for a public address
+ #
+ * Takes provider name => URL links (OpenStreetMap, Google Maps, Apple Maps,
+ * Waze). Uses a native details element so it also works in map popups.
+ #}
+{% macro navigate_links(links, class = '') %}
+	{% import '_default/macro.icons.twig' as icons %}
+	{% if links is not empty %}
+		<details class="nav-options {{ class }}">
+			<summary class="nav-options-toggle">{{ icons.icon('navigation') }} <span>{% trans "Navigate" %}</span></summary>
+			<ul class="nav-options-list">
+				{% for name, url in links %}
+					<li><a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a></li>
+				{% endfor %}
+			</ul>
+		</details>
+	{% endif %}
+{% endmacro %}

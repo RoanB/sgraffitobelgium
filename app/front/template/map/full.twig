@@ -1,0 +1,150 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.icons.twig' as icons %}
+
+{% block title %}{% trans "The map" %} · Sgraffito Belgium{% endblock %}
+{% block description %}{% trans "Fullscreen map of Belgium with buildings holding sgraffiti, filters and a detail panel for every location." %}{% endblock %}
+
+{% block header_css %}
+	<link rel="stylesheet" href="/leaflet.css">
+	<link rel="stylesheet" href="/maplibre-gl.css">
+	<link rel="stylesheet" href="/map.css?v=20261224e">
+	<style>
+		/* Keep the map page to the viewport: the footer would only add scroll. */
+		body:has(.map-full) .site-footer,
+		body.map-full-body .site-footer {
+			display: none;
+		}
+	</style>
+{% endblock header_css %}
+
+{% block content %}
+	<div class="map-full">
+		<div class="map-full-stage">
+			<div id="catalogue-map"
+				class="map-full-canvas"
+				data-layout="full"
+				data-url="/map/data"
+				data-label-sgraffito="{% trans 'sgraffito' %}"
+				data-label-sgraffiti="{% trans 'sgraffiti' %}"
+				data-label-more="{% trans 'more' %}"
+				data-label-none="{% trans 'No sgraffiti recorded' %}"
+				data-label-navigate="{% trans 'Navigate' %}"></div>
+
+			<div class="map-full-topbar">
+				<div class="map-full-heading">
+					<p class="eyebrow">{% trans "The map" %}</p>
+					<h1 class="map-full-title">{% trans "Sgraffiti on the map" %}</h1>
+				</div>
+
+				<div class="map-full-actions">
+					<a class="map-chip" href="/map">
+						{{ icons.icon('map') }}
+						<span class="d-none d-sm-inline">{% trans "Classic map" %}</span>
+					</a>
+
+					<button type="button" class="map-chip" id="map-fullscreen" aria-pressed="false"
+						data-label-enter="{% trans 'Fullscreen' %}"
+						data-label-exit="{% trans 'Exit fullscreen' %}">
+						<svg class="site-icon map-fullscreen-enter" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M4 8v-4h4" />
+							<path d="M20 8v-4h-4" />
+							<path d="M4 16v4h4" />
+							<path d="M20 16v4h-4" />
+						</svg>
+						<svg class="site-icon map-fullscreen-exit" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+							<path d="M8 4v4h-4" />
+							<path d="M16 4v4h4" />
+							<path d="M8 20v-4h-4" />
+							<path d="M16 20v-4h4" />
+						</svg>
+						<span class="d-none d-sm-inline" data-fullscreen-label>{% trans "Fullscreen" %}</span>
+					</button>
+				</div>
+
+				<div class="map-full-mobile-bar d-lg-none">
+					<button type="button" class="map-chip" data-bs-toggle="offcanvas" data-bs-target="#map-filters" aria-controls="map-filters">
+						{{ icons.icon('filter') }} {% trans "Filters" %}
+					</button>
+				</div>
+			</div>
+
+			<div class="offcanvas-lg offcanvas-start map-full-filters" id="map-filters" tabindex="-1" aria-labelledby="map-filters-title">
+				<div class="offcanvas-header">
+					<h2 class="offcanvas-title" id="map-filters-title">{{ icons.icon('filter') }} {% trans "Filters" %}</h2>
+					<button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#map-filters" aria-label="{% trans 'Close' %}"></button>
+				</div>
+				<div class="offcanvas-body">
+					<div class="filter-panel map-filter-panel map-full-panel">
+						<div class="filter-group">
+							<label class="filter-label" for="map-search">{% trans "Search" %}</label>
+							<input type="search" id="map-search" class="form-control" placeholder="{% trans 'Building, street, sgraffito...' %}">
+						</div>
+
+						<div class="filter-group">
+							<label class="filter-label" for="map-province">{% trans "Province" %}</label>
+							<select class="form-select" data-select2-enhance id="map-province">
+								<option value="">{% trans "All provinces" %}</option>
+								{% for option in provinces %}
+									<option value="{{ option.id }}">{{ option.name }}</option>
+								{% endfor %}
+							</select>
+						</div>
+
+						<div class="filter-group">
+							<label class="filter-label" for="map-type">{% trans "Building type" %}</label>
+							<select class="form-select" data-select2-enhance id="map-type">
+								<option value="">{% trans "All types" %}</option>
+								{% for option in building_types %}
+									<option value="{{ option.id }}">{{ option.name }}</option>
+								{% endfor %}
+							</select>
+						</div>
+
+						<div class="filter-group">
+							<label class="filter-label" for="map-style">{% trans "Style" %}</label>
+							<select class="form-select" data-select2-enhance id="map-style">
+								<option value="">{% trans "All styles" %}</option>
+								{% for option in styles %}
+									<option value="{{ option.id }}">{{ option.name }}</option>
+								{% endfor %}
+							</select>
+						</div>
+
+						<p class="map-filter-count">
+							<span><strong id="map-count">0</strong> {% trans "buildings" %}</span>
+						</p>
+
+						<button type="button" id="map-reset" class="btn btn-outline-ink w-100">
+							{{ icons.icon('reset') }} {% trans "Reset" %}
+						</button>
+					</div>
+				</div>
+			</div>
+
+			{% include 'map/detail.twig' %}
+
+			<div class="map-full-controls">
+				<div class="map-control-group" role="group" aria-label="{% trans 'Zoom' %}">
+					<button type="button" class="map-control" id="map-zoom-in" aria-label="{% trans 'Zoom in' %}">+</button>
+					<button type="button" class="map-control" id="map-zoom-out" aria-label="{% trans 'Zoom out' %}">−</button>
+				</div>
+				<div class="map-control-group" role="group" aria-label="{% trans 'Map tools' %}">
+					<button type="button" class="map-control" id="map-fit" aria-label="{% trans 'Fit all buildings' %}" title="{% trans 'Fit all buildings' %}">
+						{{ icons.icon('map') }}
+					</button>
+					<button type="button" class="map-control" data-map-reset aria-label="{% trans 'Reset filters' %}" title="{% trans 'Reset filters' %}">
+						{{ icons.icon('reset') }}
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
+
+{% block footer_js %}
+	<script src="/leaflet.js"></script>
+	<script src="/maplibre-gl.js"></script>
+	<script src="/leaflet-maplibre-gl.js"></script>
+	<script src="/map-style.js?v=20261224b"></script>
+	<script src="/map.js?v=20261224h"></script>
+{% endblock footer_js %}

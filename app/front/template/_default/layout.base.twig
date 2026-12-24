@@ -1,206 +1,207 @@
-{% import "_default/macro.tabler.twig" as tabler %}
+{% import '_default/macro.icons.twig' as icons %}
+{% set module_path = env.module.get_module_path() %}
+{% set on_search = module_path starts with '/search' or module_path starts with '/sgraffito' or module_path starts with '/building' or module_path starts with '/actor' %}
+{% set on_map = module_path starts with '/map' %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ env.session.language.name_short|default('en') }}">
+{% set page_title %}{% block title %}Sgraffito Belgium{% endblock %}{% endset %}
+{% set page_description %}{% block description %}A public catalogue of sgraffiti in Belgium, with information about the buildings and people connected to them.{% endblock %}{% endset %}
+{% set canonical = canonical_url is defined ? canonical_url : current_url %}
+{% set page_robots = meta_robots is defined ? meta_robots : 'index, follow' %}
+{% set og_type = meta_type is defined ? meta_type : 'website' %}
+{% set og_image = (meta_image is defined and meta_image) ? meta_image : site_url ~ 'sgraffito-emblem.webp' %}
+{% set page_language = env.session.language.name_short|default('en') %}
 <head>
-	<title>When digital invoicing meets ancient Egypt</title>
-
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-	<meta http-equiv="X-UA-Compatible" content="ie=edge">
-	<meta http-equiv="Content-Language" content="en" />
-	<meta name="msapplication-TileColor" content="#2d89ef">
-	<meta name="theme-color" content="#4188c9">
-	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		(function () {
+			var preference = 'auto';
+			try {
+				var saved = localStorage.getItem('sgraffito-theme');
+				if (saved === 'light' || saved === 'dark' || saved === 'auto') {
+					preference = saved;
+				}
+			} catch (error) {
+				// Storage can be disabled; automatic remains the default.
+			}
+			var dark = preference === 'dark' || (preference === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+			var root = document.documentElement;
+			root.setAttribute('data-theme', dark ? 'dark' : 'light');
+			root.setAttribute('data-theme-preference', preference);
+		})();
+	</script>
+	<title>{{ page_title|striptags|trim }}</title>
+
+	<meta name="description" content="{{ page_description|striptags|trim }}">
+	<meta name="robots" content="{{ page_robots }}">
+	{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+	<meta property="og:site_name" content="Sgraffito Belgium">
+	<meta property="og:type" content="{{ og_type }}">
+	<meta property="og:locale" content="{{ page_language == 'nl' ? 'nl_BE' : (page_language == 'fr' ? 'fr_BE' : 'en_GB') }}">
+	<meta property="og:title" content="{{ page_title|striptags|trim }}">
+	<meta property="og:description" content="{{ page_description|striptags|trim }}">
+	{% if canonical %}<meta property="og:url" content="{{ canonical }}">{% endif %}
+	{% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="{{ page_title|striptags|trim }}">
+	<meta name="twitter:description" content="{{ page_description|striptags|trim }}">
+	{% if og_image %}<meta name="twitter:image" content="{{ og_image }}">{% endif %}
+	<meta name="theme-color" content="#171009">
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="mobile-web-app-capable" content="yes">
-	<meta name="HandheldFriendly" content="True">
-	<meta name="MobileOptimized" content="320">
 
-	<link rel="icon" href="/favicon.ico" type="image/x-icon"/>
-	<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
+	<link rel="icon" href="/favicon.ico?v=20261223" type="image/x-icon">
+	<link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=20261223">
 
-	<link rel="stylesheet" href="/tabler--core/dist/css/tabler.min.css" />
-	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-flags.min.css" />
-	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-payments.min.css" />
-	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-vendors.min.css" />
-	<link rel="stylesheet" href="/select2/dist/css/select2.min.css" />
-	<link rel="stylesheet" href="/select2-bootstrap-5-theme/dist/select2-bootstrap-5-theme.min.css" />
-	<link rel="stylesheet" href="/font-awesome/css/all.min.css"/>
-	<link rel="stylesheet" href="/tabler-icons.min.css"/>
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,400,400i,500,500i,600,600i,700,700i&amp;subset=latin-ext">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Gloria+Hallelujah:300,300i,400,400i,500,500i,600,600i,700,700i&amp;subset=latin-ext">
-	<link rel="stylesheet" href="/intl-tel-input/build/css/intlTelInput.css">
-	<link rel="stylesheet" href="/base.css?v=20250820" />
+	<script type="application/ld+json">{{ {
+		'@context': 'https://schema.org',
+		'@type': 'WebSite',
+		'name': 'Sgraffito Belgium',
+		'url': site_url,
+		'inLanguage': page_language
+	}|json_encode|raw }}</script>
+	{% for item in structured_data|default([]) %}
+		<script type="application/ld+json">{{ item|json_encode|raw }}</script>
+	{% endfor %}
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+
+	<link rel="stylesheet" href="/bootstrap/dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="/select2/dist/css/select2.min.css">
+	<link rel="stylesheet" href="/select2-bootstrap-5-theme/dist/select2-bootstrap-5-theme.min.css">
+	<link rel="stylesheet" href="/tabler-icons.min.css">
+	<link rel="stylesheet" href="/base.css?v=20261224i">
 
 	{% block header_css %}{% endblock header_css %}
-
-	<script src="/jquery/dist/jquery.min.js"></script>
 </head>
 <body>
-	<div class="page">
-		{% if environment != 'production' %}
-			<div class="alert alert-warning text-center mb-0 rounded-0 text-center d-block" role="alert">
-				<strong>{% trans 'Notice' %}</strong>: {% trans 'You are currently working in a test environment.' %} {% trans 'All data and actions performed here are for testing purposes only and will not affect the live system.' %}
-			</div>
-		{% endif %}
-		<header class="navbar navbar-expand-md d-print-none">
-			<div class="container-xl">
-				<button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="Toggle navigation">
-					<span class="navbar-toggler-icon"></span>
-				</button>
-				<div class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
-					<a href="/" style="font-family: 'Gloria Hallelujah', sans-serif;">
-						<img src="/peppyrus.png" class="navbar-brand-image" style="height: 36px;">
-					</a>
-				</div>
-				<ul class="navbar-nav flex-row order-md-last">
-					<li class="nav-item dropdown">
-						<a href="#" class="nav-link d-flex lh-1 p-0 px-2" data-bs-toggle="dropdown" aria-label="Open user menu">
-							{% if user.picture_id is not empty %}
-								<span class="avatar avatar-sm" style="background-image: url('/customer/profile/personal?action=picture&tstamp={{ 'now'|date('U') }}');"></span>
-							{% else %}
-								<span class="avatar avatar-sm">
-									{% if user.admin %}
-										{{ tabler.icon('user-cog') }}
-									{% elseif admin_user is defined %}
-										{{ tabler.icon('user-share', 'text-danger') }}
-									{% else %}
-										{{ tabler.icon('user') }}
-									{% endif %}
-								</span>
-							{% endif %}
+	<a class="skip-link" href="#main">{% trans "Skip to content" %}</a>
 
-							<div class="d-none d-xl-block ps-2">
-								<div>
-									{% if user.firstname is empty and user.lastname is empty %}
-										{{ user.email }}
-									{% else %}
-										{{ user.firstname }} {{ user.lastname }}
-									{% endif %}
-								</div>
-								<div class="text-secondary">
-									<small>
-										{{ organization.name}}
-										{% if admin_user is defined %}
-											<span class="text-danger"> ({{ tabler.icon('user-gear') }} {{ admin_user.email }})</span>
-										{% endif %}
-									</small>
-								</div>
-							</div>
-						</a>
-						<div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
-							{% set organizations = user.get_organizations() %}
-							{% if organizations|length > 1 %}
-								{% for organization in organizations %}
-									<a {% if env.session.organization.id != organization.id %}href="/login?action=select&id={{ organization.id }}"{% endif %} class="dropdown-item{% if env.session.organization.id == organization.id %} active{% endif %}">
-										{{ tabler.icon('building') }} {{ organization.name }}
-									</a>
-									{% if loop.last %}
-										<div class="dropdown-divider"></div>
-									{% endif %}
-								{% endfor %}
-							{% endif %}
-							{% if user.admin == 0 %}
-								<a class="dropdown-item" href="/customer/profile">
-									{{ tabler.icon('id-badge') }} {% trans "Profile" %}
-								</a>
-								<div class="dropdown-divider"></div>
-							{% endif %}
-							<a class="dropdown-item" href="/login?action=logout">
-								{{ tabler.icon('logout') }} {% trans "Log out" %}
-							</a>
-						</div>
-					</li>
-				</ul>
-				<div id="navbar-menu" class="collapse navbar-collapse">
-					<div class="ms-4">
-						{% if user.admin %}
-							{% include "_default/menu.admin.twig" %}
+	<header class="site-header">
+		<div class="site-topbar">
+			<div class="container d-flex align-items-center justify-content-between gap-3">
+				<p class="site-topbar-note mb-0">{% trans "Catalogue of Belgian sgraffiti" %}</p>
+				<nav class="language-nav" aria-label="{% trans 'Language' %}">
+					{% for language in languages %}
+						{% if language.id == env.session.language.id %}
+							<span class="language-current">{{ language.name_short|upper }}</span>
 						{% else %}
-							{% include "_default/menu.user.twig" %}
+							<a href="?{{ env.get|default({})|merge({'language': language.name_short})|url_encode }}">{{ language.name_short|upper }}</a>
 						{% endif %}
-					</div>
-				</div>
+						{% if loop.last == false %}<span class="language-separator" aria-hidden="true">·</span>{% endif %}
+					{% endfor %}
+				</nav>
 			</div>
-		</header>
-		<div class="page-wrapper">
-			<div class="page-header d-print-none">
-				<div class="container-xl">
-					<div class="row g-2 align-items-center">
-						<div class="col">
-							<h2 class="page-title">
-								{% block header_title %}{% endblock header_title %}
-							</h2>
-						</div>
+		</div>
 
-						<div class="d-none d-md-inline-block col-md-8" >
-						{% if env.module.get_module_path() != "/index" %}
-							<ol class="breadcrumb" aria-label="breadcrumbs">
-								<li class="breadcrumb-item ms-auto">
-									<a href="/">{% trans "Home" %}</a>
-								</li>
-								{% block header_breadcrumb %}{% endblock header_breadcrumb %}
-							</ol>
-						{% endif %}
-						</div>
-					</div>
+		<div class="site-masthead">
+			<div class="container">
+				<div class="d-flex align-items-center gap-3">
+					<button class="site-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="{% trans 'Open the navigation' %}">
+						<span></span><span></span><span></span>
+					</button>
 
-				</div>
-			</div>
-			<div class="page-body">
-				<div class="container-xl">
-					{% block content %}{% endblock content %}
+					<a class="brand me-auto me-lg-0" href="/">
+						<img src="/sgraffito-mark.webp" alt="" class="brand-mark">
+						<span class="brand-text">
+							<span class="brand-title">Sgraffito <em>Belgium</em></span>
+							<span class="brand-sub">{% trans "Catalogue of wall decoration" %}</span>
+						</span>
+					</a>
+
+					<nav class="site-nav d-none d-lg-flex ms-auto" aria-label="{% trans 'Main navigation' %}">
+						<a href="/" class="{{ module_path == '/index' ? 'active' }}">{% trans "Home" %}</a>
+						<a href="/search" class="{{ on_search ? 'active' }}">{% trans "Catalogue" %}</a>
+						<a href="/map/full" rel="noopener" class="{{ on_map ? 'active' }}">{% trans "Map" %}</a>
+					</nav>
 				</div>
 			</div>
 		</div>
-		<footer class="footer footer-transparent d-print-none">
-			<div class="container-xl">
-				<div class="row text-center align-items-center flex-row-reverse">
-					<div class="col-lg-auto ms-lg-auto">
-						<ul class="list-inline list-inline-dots mb-0">
-							<li class="list-inline-item">
-								{% for language in languages %}
-									{% if language.id == env.session.language.id %}
-										<strong>{{ language.name_short|upper }}</strong>
-									{% else %}
-										<a class="link-secondary" href="?language={{ language.name_short }}">{{ language.name_short|upper }}</a>
-									{% endif %}
-									{% if loop.last == false %} - {% endif %}
-								{% endfor %}
-							</li>
-							<li class="list-inline-item"><a href="{{ api_url }}" target="_blank" class="link-secondary" rel="noopener">Documentation</a></li>
-						</ul>
-					</div>
-					<div class="col-12 col-lg-auto mt-3 mt-lg-0">
-						<ul class="list-inline list-inline-dots mb-0">
-							<li class="list-inline-item">
-								Copyright © 2025
-								<a href="http://peppyrus.be" class="link-secondary">Peppyrus</a>.
-							</li>
-						</ul>
-					</div>
+
+		<div class="collapse d-lg-none" id="site-nav">
+			<nav class="site-nav-mobile" aria-label="{% trans 'Main navigation' %}">
+				<a href="/" class="{{ module_path == '/index' ? 'active' }}">
+					{{ icons.icon('home') }} {% trans "Home" %}
+				</a>
+				<a href="/search" class="{{ on_search ? 'active' }}">
+					{{ icons.icon('search') }} {% trans "Catalogue" %}
+				</a>
+				<a href="/map/full" rel="noopener" class="{{ on_map ? 'active' }}">
+					{{ icons.icon('map') }} {% trans "Map" %}
+				</a>
+			</nav>
+		</div>
+	</header>
+
+	<main id="main">
+		{% block content %}{% endblock content %}
+	</main>
+
+	<footer class="site-footer">
+		<div class="container">
+			<div class="row g-4 g-lg-5">
+				<div class="col-lg-4">
+					<a class="footer-brand" href="/">
+						<img src="/sgraffito-mark.webp" alt="" class="footer-mark">
+						<span>Sgraffito Belgium</span>
+					</a>
+					<p class="footer-intro">{% trans "A public catalogue of sgraffiti in Belgium, with the buildings and people connected to them." %}</p>
+					<p class="footer-contact">
+						<span>{% trans "Collection" %}: <a href="mailto:fe.buysse@outlook.be">fe.buysse@outlook.be</a></span>
+						<span>{% trans "Technical side" %}: <a href="mailto:roan@buysse.io">roan@buysse.io</a></span>
+					</p>
+				</div>
+
+				<div class="col-6 col-lg-2">
+					<h2 class="footer-heading">{% trans "Explore" %}</h2>
+					<ul class="footer-list">
+						<li><a href="/">{% trans "Home" %}</a></li>
+						<li><a href="/search">{% trans "The catalogue" %}</a></li>
+						<li><a href="/search?type=sgraffito">{% trans "Sgraffiti" %}</a></li>
+						<li><a href="/search?type=building">{% trans "Buildings" %}</a></li>
+						<li><a href="/search?type=actor">{% trans "Actors" %}</a></li>
+						<li><a href="/map">{% trans "The map" %}</a></li>
+						<li><a href="/map/full">{% trans "Fullscreen map" %}</a></li>
+					</ul>
+				</div>
+
+				<div class="col-6 col-lg-3">
+					<h2 class="footer-heading">{% trans "About" %}</h2>
+					<ul class="footer-list">
+						<li><a href="/about">{% trans "About the project" %}</a></li>
+						<li><a href="/contact">{% trans "Contact" %}</a></li>
+						<li><a href="/privacy">{% trans "Privacy policy" %}</a></li>
+						<li><a href="https://github.com/RoanB/sgraffitobelgium" rel="noopener">{% trans "GitHub repository" %}</a></li>
+					</ul>
+				</div>
+
+				<div class="col-lg-3">
+					<h2 class="footer-heading">{% trans "Credits" %}</h2>
+					<p class="footer-credits">
+						{% trans "Map data by OpenStreetMap contributors and OpenMapTiles, rendered with OpenFreeMap, map library by Leaflet, icons by Tabler Icons, interface built with Bootstrap." %}
+					</p>
 				</div>
 			</div>
-		</footer>
-	</div>
-	<script src="/select2/dist/js/select2.full.min.js"></script>
-	<script src="/tabler--core/dist/js/tabler.min.js"></script>
-	<script src="/tigron-confirm-modal/js/bootstrap.confirm-modal.js"></script>
-	<script src="/intl-tel-input/build/js/intlTelInput.min.js"></script>
-	<script src="/base.js?v=20250612"></script>
-	{% if environment != 'development' and env.session.admin_user is not defined %}
-		<script>
-			(function(w,d,t,u,n,a,m){w['MauticTrackingObject']=n;
-				w[n]=w[n]||function(){(w[n].q=w[n].q||[]).push(arguments)},a=d.createElement(t),
-				m=d.getElementsByTagName(t)[0];a.async=1;a.src=u;m.parentNode.insertBefore(a,m)
-			})(window,document,'script','https://mautic.tigron.be/mtc.js','mt');
 
-			{% if env.session.user is defined %}
-				mt('send', 'pageview', {firstname: '{{ env.session.user.firstname }}', lastname: '{{ env.session.user.lastname }}', email: '{{ env.session.user.email }}', tags: 'peppyrus' });
-			{% else %}
-				mt('send', 'pageview', { tags: 'peppyrus' });
-			{% endif %}
-		</script>
-	{% endif %}
+			<div class="footer-bottom">
+				<span>© {{ 'now'|date('Y') }} Sgraffito Belgium</span>
+				<span class="footer-bottom-note">{% trans "Catalogue of sgraffiti, buildings and actors in Belgium." %}</span>
+				<div class="theme-switch" role="group" aria-label="{% trans 'Theme' %}">
+					<button type="button" class="theme-switch-option" data-theme-option="auto" aria-label="{% trans 'Automatic' %}" title="{% trans 'Automatic' %}"><i class="ti ti-contrast" aria-hidden="true"></i></button>
+					<button type="button" class="theme-switch-option" data-theme-option="light" aria-label="{% trans 'Light' %}" title="{% trans 'Light' %}"><i class="ti ti-sun" aria-hidden="true"></i></button>
+					<button type="button" class="theme-switch-option" data-theme-option="dark" aria-label="{% trans 'Dark' %}" title="{% trans 'Dark' %}"><i class="ti ti-moon" aria-hidden="true"></i></button>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<script src="/jquery/dist/jquery.min.js"></script>
+	<script src="/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="/select2/dist/js/select2.full.min.js"></script>
+	<script src="/base.js?v=20261224f"></script>
+	{% block footer_js %}{% endblock footer_js %}
 </body>
 </html>

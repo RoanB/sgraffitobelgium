@@ -1,0 +1,56 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.icons.twig' as icons %}
+
+{% block title %}{% trans "Privacy policy" %} · Sgraffito Belgium{% endblock %}
+{% block description %}{% trans "Privacy policy for the Sgraffito Belgium catalogue." %}{% endblock %}
+
+{% block content %}
+	<section class="page-band">
+		<div class="container">
+			<p class="eyebrow">{% trans "Legal" %}</p>
+			<h1 class="page-band-title">{% trans "Privacy policy" %}</h1>
+			<p class="page-band-lead">{% trans "How this website handles personal data." %}</p>
+		</div>
+	</section>
+
+	<div class="container section">
+		<article class="static-page static-page-narrow">
+			<section class="static-section">
+				<h2>{% trans "Controller" %}</h2>
+				<p>{% trans "Sgraffito Belgium is a catalogue project. The collection and editorial records are managed by" %} <a href="mailto:fe.buysse@outlook.be">fe.buysse@outlook.be</a>. {% trans "The technical operation of this website is managed by" %} <a href="mailto:roan@buysse.io">roan@buysse.io</a>. {% trans "Questions or requests about this policy can be sent to either address." %}</p>
+			</section>
+
+			<section class="static-section">
+				<h2>{% trans "The public catalogue" %}</h2>
+				<p>{% trans "The public catalogue can be used without an account. It has no contact forms, comments or newsletter subscriptions, and it does not use analytics, advertising or tracking cookies." %}</p>
+				<p>{% trans "The site uses a functional PHP session cookie to remember the language you choose and to keep the session working. This cookie is set by this website and is not used for tracking." %}</p>
+				<p>{% trans "The web server records technical request data, including your IP address, browser user agent, requested URL and time of the request. These logs are used for security, error diagnosis and abuse prevention. They are not used for marketing or profiling." %}</p>
+			</section>
+
+			<section class="static-section">
+				<h2>{% trans "External services" %}</h2>
+				<p>{% trans "The site loads interface fonts from Google Fonts. The map loads vector tiles, sprites and fonts from OpenFreeMap, which uses map data from OpenStreetMap contributors. When your browser requests these resources, the provider can see your IP address and browser data. The other interface files, including Bootstrap, Leaflet, MapLibre, Tabler Icons and select2, are served from this website." %}</p>
+				<p>
+					<a href="https://policies.google.com/privacy" rel="noopener">{% trans "Google privacy policy" %}</a>
+					·
+					<a href="https://wiki.osmfoundation.org/wiki/Privacy_Policy" rel="noopener">{% trans "OpenStreetMap privacy policy" %}</a>
+				</p>
+			</section>
+
+			<section class="static-section">
+				<h2>{% trans "Editorial admin" %}</h2>
+				<p>{% trans "Authorised editors use a separate admin area at /admin. The admin uses login and session cookies to authenticate editors. Editor accounts store an email address and a hashed password. This data is not public." %}</p>
+			</section>
+
+			<section class="static-section">
+				<h2>{% trans "Your rights" %}</h2>
+				<p>{% trans "Under the General Data Protection Regulation you can ask which personal data is processed, request correction or deletion, or object to processing. Send a request to" %} <a href="mailto:fe.buysse@outlook.be">fe.buysse@outlook.be</a> / <a href="mailto:roan@buysse.io">roan@buysse.io</a>. {% trans "You can also contact the" %} <a href="https://www.gegevensbeschermingsautoriteit.be" rel="noopener">{% trans "Belgian Data Protection Authority" %}</a>.</p>
+			</section>
+
+			<section class="static-section">
+				<h2>{% trans "Changes" %}</h2>
+				<p>{% trans "This policy may be updated when the website or its data processing changes. The latest version is always on this page." %}</p>
+			</section>
+		</article>
+	</div>
+{% endblock %}

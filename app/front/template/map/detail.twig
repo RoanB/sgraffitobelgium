@@ -1,0 +1,43 @@
+{#
+ * Building detail panel for the map.
+ *
+ * Opened when a pin is clicked. The content is fetched on demand from the
+ * Map\Building endpoint; the labels live here so the javascript stays free of
+ * hardcoded translations.
+ #
+#}
+{% import '_default/macro.icons.twig' as icons %}
+
+<div class="map-detail-backdrop" data-map-detail-close></div>
+
+<aside class="map-detail" id="map-detail"
+	data-url="/map/building"
+	data-label-building="{% trans 'Building' %}"
+	data-label-style="{% trans 'Style' %}"
+	data-label-theme="{% trans 'Theme' %}"
+	data-label-condition="{% trans 'Condition' %}"
+	data-label-placement="{% trans 'Placement' %}"
+	data-label-method="{% trans 'Application method' %}"
+	data-label-description="{% trans 'Description' %}"
+	data-label-notes="{% trans 'Notes' %}"
+	data-label-actors="{% trans 'Actors' %}"
+	data-label-loading="{% trans 'Loading the details...' %}"
+	data-label-error="{% trans 'The details could not be loaded.' %}"
+	data-label-empty="{% trans 'No sgraffiti linked to this building.' %}"
+	data-label-sgraffito="{% trans 'sgraffito' %}"
+	data-label-previous="{% trans 'Previous' %}"
+	data-label-next="{% trans 'Next' %}"
+	data-label-show="{% trans 'Show sgraffito' %}"
+	data-label-navigate="{% trans 'Navigate' %}"
+	aria-hidden="true">
+	<div class="map-detail-grip" aria-hidden="true"></div>
+
+	<div class="map-detail-head">
+		<p class="eyebrow">{% trans "Details" %}</p>
+		<button type="button" class="map-detail-close" data-map-detail-close aria-label="{% trans 'Close' %}">
+			{{ icons.icon('close') }}
+		</button>
+	</div>
+
+	<div class="map-detail-body" id="map-detail-body"></div>
+</aside>

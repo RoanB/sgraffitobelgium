@@ -1,0 +1,101 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.icons.twig' as icons %}
+
+{% block title %}{% trans "The map" %} · Sgraffito Belgium{% endblock %}
+{% block description %}{% trans "Open the map of Belgium to explore buildings with sgraffiti, filter by province, building type and style and open each location." %}{% endblock %}
+
+{% block header_css %}
+	<link rel="stylesheet" href="/leaflet.css">
+	<link rel="stylesheet" href="/maplibre-gl.css">
+	<link rel="stylesheet" href="/map.css?v=20261224e">
+{% endblock header_css %}
+
+{% block content %}
+	<section class="page-band">
+		<div class="container">
+			<p class="eyebrow">{% trans "The map" %}</p>
+			<h1 class="page-band-title">{% trans "Sgraffiti on the map" %}</h1>
+			<p class="page-band-lead">{% trans "Explore the recorded buildings in Belgium and open a pin to see the building and its sgraffiti." %}</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="row g-4">
+				<div class="col-lg-4 order-2 order-lg-1">
+					<div class="filter-panel map-filter-panel">
+						<h2 class="filter-panel-title">{{ icons.icon('filter') }} {% trans "Filters" %}</h2>
+
+						<div class="filter-group">
+							<label class="filter-label" for="map-search">{% trans "Search" %}</label>
+							<input type="search" id="map-search" class="form-control" placeholder="{% trans 'Building, street, sgraffito...' %}">
+						</div>
+
+						<div class="filter-group">
+							<label class="filter-label" for="map-province">{% trans "Province" %}</label>
+							<select class="form-select" data-select2-enhance id="map-province">
+								<option value="">{% trans "All provinces" %}</option>
+								{% for option in provinces %}
+									<option value="{{ option.id }}">{{ option.name }}</option>
+								{% endfor %}
+							</select>
+						</div>
+
+						<div class="filter-group">
+							<label class="filter-label" for="map-type">{% trans "Building type" %}</label>
+							<select class="form-select" data-select2-enhance id="map-type">
+								<option value="">{% trans "All types" %}</option>
+								{% for option in building_types %}
+									<option value="{{ option.id }}">{{ option.name }}</option>
+								{% endfor %}
+							</select>
+						</div>
+
+						<div class="filter-group">
+							<label class="filter-label" for="map-style">{% trans "Style" %}</label>
+							<select class="form-select" data-select2-enhance id="map-style">
+								<option value="">{% trans "All styles" %}</option>
+								{% for option in styles %}
+									<option value="{{ option.id }}">{{ option.name }}</option>
+								{% endfor %}
+							</select>
+						</div>
+
+						<p class="map-filter-count">
+							<span><strong id="map-count">0</strong> {% trans "buildings" %}</span>
+						</p>
+
+						<button type="button" id="map-reset" class="btn btn-outline-ink w-100">
+							{{ icons.icon('reset') }} {% trans "Reset" %}
+						</button>
+					</div>
+				</div>
+
+				<div class="col-lg-8 order-1 order-lg-2">
+					<div class="map-frame">
+						<div id="catalogue-map"
+							data-url="/map/data"
+							data-label-sgraffito="{% trans 'sgraffito' %}"
+							data-label-sgraffiti="{% trans 'sgraffiti' %}"
+							data-label-more="{% trans 'more' %}"
+							data-label-none="{% trans 'No sgraffiti recorded' %}"
+							data-label-navigate="{% trans 'Navigate' %}"></div>
+						<div class="map-frame-foot">
+							<span>{{ icons.icon('pin') }} {% trans "Click a pin to open the building" %}</span>
+							<span class="map-attribution">{% trans "Map" %} © <a href="https://openfreemap.org" rel="noopener">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" rel="noopener">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" rel="noopener">OpenStreetMap</a></span>
+							<a class="map-attribution" href="/map/full" rel="noopener">{% trans "Open the fullscreen map" %}</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+{% endblock %}
+
+{% block footer_js %}
+	<script src="/leaflet.js"></script>
+	<script src="/maplibre-gl.js"></script>
+	<script src="/leaflet-maplibre-gl.js"></script>
+	<script src="/map-style.js?v=20261224b"></script>
+	<script src="/map.js?v=20261224h"></script>
+{% endblock footer_js %}

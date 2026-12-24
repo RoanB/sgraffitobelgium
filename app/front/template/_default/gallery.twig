@@ -1,0 +1,29 @@
+{#
+ * Gallery of an object: thumbnails that open a shared lightbox modal.
+ #}
+{% if object_pictures is not empty %}
+	<div class="detail-gallery">
+		{% for object_picture in object_pictures %}
+			<button type="button" class="gallery-thumb"
+				data-gallery-picture="/picture/show?id={{ object_picture.picture_id }}&amp;size=800x800"
+				data-bs-toggle="modal" data-bs-target="#gallery-modal"
+				aria-label="{% trans 'Open picture' %} {{ loop.index }}">
+				<img src="/picture/show?id={{ object_picture.picture_id }}&amp;size=160x160" alt="" loading="lazy">
+			</button>
+		{% endfor %}
+	</div>
+
+	<div class="modal fade gallery-modal" id="gallery-modal" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-lg modal-dialog-centered">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h2 class="modal-title">{% trans "Gallery" %}</h2>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+				</div>
+				<div class="modal-body">
+					<img id="gallery-modal-image" src="" alt="">
+				</div>
+			</div>
+		</div>
+	</div>
+{% endif %}

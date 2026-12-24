@@ -15,3 +15,4 @@
 .DS_Store
 *.swp
 .phpunit.result.cache
+/app/front/media/doc/robots.txt

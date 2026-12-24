@@ -1,0 +1,133 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.icons.twig' as icons %}
+{% import '_default/macro.display.twig' as display %}
+
+{% block title %}{{ sgraffito.get_display_name() }}{% if style_name %} · {{ style_name }}{% endif %} · Sgraffito Belgium{% endblock %}
+{% block description %}{{ sgraffito.get_display_name() }}{% if style_name %}, {{ style_name }}{% endif %}{% if condition_name %}, {{ condition_name }}{% endif %}. {% trans "Sgraffito record with pictures, details, building and actors in the Sgraffito Belgium catalogue." %}{% endblock %}
+
+{% block content %}
+	<section class="detail-head">
+		<div class="container">
+			<nav class="detail-breadcrumb" aria-label="breadcrumb">
+				<a href="/search">{% trans "Catalogue" %}</a>
+				{{ icons.icon('chevron-right') }}
+				<a href="/search?type=sgraffito">{% trans "Sgraffiti" %}</a>
+				{{ icons.icon('chevron-right') }}
+				<span>{{ sgraffito.get_display_name() }}</span>
+			</nav>
+
+			<p class="eyebrow">{% trans "Sgraffito" %}</p>
+			<h1 class="detail-title">{{ sgraffito.get_display_name() }}</h1>
+			<p class="detail-sub detail-sub-badges">
+				{% if style_name %}{{ display.style_badge(style_name, sgraffito.style_id) }}{% endif %}
+				{% if condition_name %}{{ display.condition_badge(condition_name, sgraffito.get_condition_tone()) }}{% endif %}
+			</p>
+		</div>
+	</section>
+
+	<div class="container detail-body">
+		<div class="row g-4 g-lg-5">
+			<div class="col-lg-7">
+				<figure class="detail-figure">
+					<div class="detail-arch">
+						{{ display.picture(sgraffito.picture_id, '800x800', sgraffito.get_display_name(), 'detail-image') }}
+					</div>
+				</figure>
+
+				{% include '_default/gallery.twig' %}
+
+				{% if sgraffito.get_public_description() %}
+					<section class="detail-section">
+						<h2 class="detail-section-title">{% trans "Description" %}</h2>
+						<div class="detail-prose">{{ sgraffito.get_public_description() }}</div>
+					</section>
+				{% endif %}
+
+				{% if sgraffito.get_public_notes() %}
+					<section class="detail-section">
+						<h2 class="detail-section-title">{% trans "Notes" %}</h2>
+						<div class="detail-prose detail-prose-notes">{{ sgraffito.get_public_notes() }}</div>
+					</section>
+				{% endif %}
+			</div>
+
+			<div class="col-lg-5">
+				<aside class="detail-aside">
+					<section class="ledger-card">
+						<h2 class="ledger-title">{% trans "Object details" %}</h2>
+						<dl class="ledger">
+							<dt>{% trans "Type" %}</dt>
+							<dd>{{ sgraffito.figurative_decorative|capitalize|trans }}</dd>
+
+							{% if style_name %}
+								<dt>{% trans "Style" %}</dt>
+								<dd><a href="/search?type=sgraffito&amp;style={{ sgraffito.style_id }}">{{ display.style_badge(style_name, sgraffito.style_id) }}</a></dd>
+							{% endif %}
+
+							{% if theme_name %}
+								<dt>{% trans "Theme" %}</dt>
+								<dd><a href="/search?type=sgraffito&amp;theme={{ sgraffito.theme_id }}">{{ theme_name }}</a></dd>
+							{% endif %}
+
+							{% if method_name %}
+								<dt>{% trans "Application method" %}</dt>
+								<dd>{{ method_name }}</dd>
+							{% endif %}
+
+							{% if placement_name %}
+								<dt>{% trans "Placement" %}</dt>
+								<dd><a href="/search?type=sgraffito&amp;placement={{ sgraffito.sgraffito_placement_id }}">{{ placement_name }}</a></dd>
+							{% endif %}
+
+							{% if condition_name %}
+								<dt>{% trans "Condition" %}</dt>
+								<dd><a href="/search?type=sgraffito&amp;condition={{ sgraffito.sgraffito_condition_id }}">{{ display.condition_badge(condition_name, sgraffito.get_condition_tone()) }}</a></dd>
+							{% endif %}
+						</dl>
+					</section>
+
+					<section class="related-card">
+						<h2 class="related-title">{{ icons.icon('building') }} {% trans "Buildings" %}</h2>
+
+						{% for building in buildings %}
+							<div class="related-entry">
+								<a class="related-entry-link" href="{{ building.get_public_path() }}">
+									<span class="related-entry-body">
+										<span class="related-entry-title">{{ building.get_public_name() }}</span>
+										{% if building.get_public_address() %}
+											<span class="related-entry-meta">{{ building.get_public_address() }}</span>
+										{% endif %}
+									</span>
+								</a>
+								<div class="related-entry-actions">
+									{{ display.navigate_links(building.get_navigation_links(), 'nav-options--compact') }}
+									<a class="chevron-link" href="{{ building.get_public_path() }}" aria-label="{% trans 'View' %}">{{ icons.icon('chevron-right') }}</a>
+								</div>
+							</div>
+						{% else %}
+							<p class="related-empty">{% trans "No buildings linked to this sgraffito." %}</p>
+						{% endfor %}
+					</section>
+
+					<section class="related-card">
+						<h2 class="related-title">{{ icons.icon('users') }} {% trans "Actors" %}</h2>
+
+						{% for actor in actors %}
+							<a class="related-entry" href="{{ actor.get_public_path() }}">
+								<span class="related-entry-body">
+									<span class="related-entry-title">{{ actor.get_display_name() }}</span>
+									{% if actor.get_role_name() %}
+										<span class="related-entry-meta">{{ actor.get_role_name() }}</span>
+									{% endif %}
+								</span>
+								{{ icons.icon('chevron-right') }}
+							</a>
+						{% else %}
+							<p class="related-empty">{% trans "No actors linked to this sgraffito." %}</p>
+						{% endfor %}
+					</section>
+				</aside>
+			</div>
+		</div>
+	</div>
+{% endblock %}
