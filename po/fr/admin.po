@@ -755,3 +755,6 @@ msgstr "Les fiches archivées ne sont pas incluses. Les exports administrateur c
 
 msgid "Dataset"
 msgstr "Jeu de données"
+
+msgid "Not available"
+msgstr "Non disponible"

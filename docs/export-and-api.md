@@ -16,14 +16,15 @@ Supported datasets:
 - `sgraffito`
 - `building`
 - `actor`
-- `all`, for JSON-LD and GeoJSON only
+- `all`, for JSON-LD and GeoJSON only; GeoJSON covers sgraffito and
+  building features
 
 Supported formats:
 
 - `csv`
 - `xls` (legacy Excel BIFF8 workbook through PhpSpreadsheet)
 - `jsonld`
-- `geojson`
+- `geojson` for buildings and sgraffiti, not actors
 
 Admin exports include hidden fields such as hidden addresses and notes.
 Public exports used by the API apply the same visibility rules as the public
@@ -57,15 +58,16 @@ rows as CSV/XLS, with flat field names.
 
 GeoJSON is a `FeatureCollection`. Building features use the building
 coordinates. Sgraffito features use the coordinates of the first linked
-building with coordinates. Actor features use the coordinates of the first
-linked sgraffito building. Public exports skip buildings whose address is not
-public and coordinate-less records.
+building with coordinates. Public exports skip buildings whose address is not
+public and coordinate-less records. GeoJSON is not available for the actor
+dataset.
 
 ## Admin export module
 
 The admin page is available at `/admin/export` and has an **Export** entry in
 the main admin menu. It shows a table of datasets with download buttons for
-CSV, Excel (XLS), GeoJSON and JSON-LD.
+CSV, Excel (XLS), GeoJSON and JSON-LD. GeoJSON is shown as not available for
+actors.
 
 Downloads use the same route with `dataset` and `format` query parameters, for
 example:
@@ -93,8 +95,9 @@ main hostname.
 | `/api/export/jsonld` | Public catalogue export as JSON-LD |
 | `/api/export/geojson` | Public catalogue export as GeoJSON |
 
-Both export endpoints accept an optional `dataset` query parameter:
-`all`, `sgraffito`, `building` or `actor`. The default is `all`.
+JSON-LD accepts datasets `all`, `sgraffito`, `building` and `actor`. GeoJSON
+accepts `all`, `sgraffito` and `building`; requesting GeoJSON for `actor`
+returns 400. The default is `all`.
 
 Examples:
 

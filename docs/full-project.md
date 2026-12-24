@@ -154,10 +154,11 @@ generated specification at `/api/openapi.json`.
 | Endpoint | Purpose |
 |---|---|
 | `/api/export/jsonld` | Public catalogue export as JSON-LD (`dataset` query optional) |
-| `/api/export/geojson` | Public catalogue export as GeoJSON (`dataset` query optional) |
+| `/api/export/geojson` | Public buildings and sgraffiti as GeoJSON (`dataset` query optional) |
 
-Datasets are `all` (default), `sgraffito`, `building` and `actor`. Public
-visibility rules apply. API keys are configured in application config under
+JSON-LD accepts datasets `all` (default), `sgraffito`, `building` and `actor`.
+GeoJSON accepts `all` (default), `sgraffito` and `building`; actor GeoJSON
+returns 400. Public visibility rules apply. API keys are configured in application config under
 `api_keys` as key => `name` and `description`; when no keys are configured the
 starter API stays open, and when keys exist the `X-Api-Key` header or
 `api_key` query parameter is required. Details are in

@@ -755,3 +755,6 @@ msgstr "Gearchiveerde records zijn niet inbegrepen. Beheerexports bevatten verbo
 
 msgid "Dataset"
 msgstr "Dataset"
+
+msgid "Not available"
+msgstr "Niet beschikbaar"

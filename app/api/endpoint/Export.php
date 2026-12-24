@@ -27,7 +27,7 @@ class Export extends \Skeleton\Application\Api\Endpoint {
 	/**
 	 * Export the public catalogue as GeoJSON
 	 *
-	 * @param string $dataset Optional dataset: all, sgraffito, building or actor
+	 * @param string $dataset Optional dataset: all, sgraffito or building
 	 * @return \App\Api\Component\Geojson GeoJSON FeatureCollection
 	 * @security \App\Api\Security\Apikey
 	 * @throws \Skeleton\Application\Api\Exception\Bad\Request

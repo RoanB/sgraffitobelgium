@@ -66,6 +66,10 @@ class Catalogue_Export {
 			throw new \InvalidArgumentException('Dataset all is only supported for JSON-LD and GeoJSON');
 		}
 
+		if ($format === 'geojson' && $dataset === 'actor') {
+			throw new \InvalidArgumentException('GeoJSON export is not available for actors');
+		}
+
 		switch ($format) {
 			case 'csv':
 				$data = self::rows($dataset, $public_only);
@@ -174,7 +178,11 @@ class Catalogue_Export {
 	 * @return array $document
 	 */
 	public static function geojson(string $dataset, bool $public_only = false): array {
-		$datasets = $dataset === 'all' ? array_keys(self::datasets()) : [ $dataset ];
+		if ($dataset === 'actor') {
+			throw new \InvalidArgumentException('GeoJSON export is not available for actors');
+		}
+
+		$datasets = $dataset === 'all' ? [ 'sgraffito', 'building' ] : [ $dataset ];
 		$features = [];
 
 		foreach ($datasets as $current_dataset) {
