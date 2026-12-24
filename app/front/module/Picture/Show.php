@@ -6,7 +6,7 @@
  * the public counterpart of the admin Picture/Show module, so the front
  * never needs access to the admin application.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Picture;
@@ -62,27 +62,7 @@ class Show extends Module {
 
 		// Only serve pictures that belong to a non-archived object. Without
 		// this check any file in the shared store could be fetched by id.
-		$db = \Skeleton\Database\Database::get();
-		$is_public = $db->get_one(
-			'SELECT 1 FROM (
-				SELECT picture_id, archived FROM sgraffito
-				UNION ALL SELECT picture_id, archived FROM building
-				UNION ALL SELECT picture_id, archived FROM actor
-			) AS attached
-			WHERE attached.picture_id = ? AND attached.archived IS NULL
-			UNION ALL
-			SELECT 1 FROM object_picture op
-			WHERE op.picture_id = ?
-			  AND (
-				(op.classname = ? AND EXISTS (SELECT 1 FROM sgraffito x WHERE x.id = op.object_id AND x.archived IS NULL))
-				OR (op.classname = ? AND EXISTS (SELECT 1 FROM building x WHERE x.id = op.object_id AND x.archived IS NULL))
-				OR (op.classname = ? AND EXISTS (SELECT 1 FROM actor x WHERE x.id = op.object_id AND x.archived IS NULL))
-			  )
-			LIMIT 1',
-			[ $file_id, $file_id, 'Sgraffito', 'Building', 'Actor' ]
-		);
-
-		if ($is_public === null) {
+		if (\Public_View::is_public_picture($file_id) === false) {
 			http_response_code(404);
 			exit();
 		}

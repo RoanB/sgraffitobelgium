@@ -8,7 +8,7 @@
  * *_visible flags; every public template goes through this class so that
  * rule lives in one place.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 class Public_View {
@@ -174,6 +174,46 @@ class Public_View {
 		}
 
 		return $url;
+	}
+
+	/**
+	 * Check whether a picture may be served publicly
+	 *
+	 * Only pictures attached as main picture to, or as gallery picture of, a
+	 * non-archived sgraffito, building or actor are public. Anything else in
+	 * the shared file store must not be exposed.
+	 *
+	 * @access public
+	 * @param mixed $picture_id Picture/file id, may be empty or invalid
+	 * @return bool $is_public
+	 */
+	public static function is_public_picture($picture_id): bool {
+		$picture_id = (int) $picture_id;
+		if ($picture_id <= 0) {
+			return false;
+		}
+
+		$db = \Skeleton\Database\Database::get();
+		$is_public = $db->get_one(
+			'SELECT 1 FROM (
+				SELECT picture_id, archived FROM sgraffito
+				UNION ALL SELECT picture_id, archived FROM building
+				UNION ALL SELECT picture_id, archived FROM actor
+			) AS attached
+			WHERE attached.picture_id = ? AND attached.archived IS NULL
+			UNION ALL
+			SELECT 1 FROM object_picture op
+			WHERE op.picture_id = ?
+			  AND (
+				(op.classname = ? AND EXISTS (SELECT 1 FROM sgraffito x WHERE x.id = op.object_id AND x.archived IS NULL))
+				OR (op.classname = ? AND EXISTS (SELECT 1 FROM building x WHERE x.id = op.object_id AND x.archived IS NULL))
+				OR (op.classname = ? AND EXISTS (SELECT 1 FROM actor x WHERE x.id = op.object_id AND x.archived IS NULL))
+			  )
+			LIMIT 1',
+			[ $picture_id, $picture_id, 'Sgraffito', 'Building', 'Actor' ]
+		);
+
+		return $is_public !== null;
 	}
 
 	/**
