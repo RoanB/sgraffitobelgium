@@ -20,6 +20,9 @@ $project_classes = [
 	'Util' => '/../lib/base/Util.php',
 	'List_Filter' => '/../lib/base/List/Filter.php',
 	'Public_View' => '/../lib/base/Public/View.php',
+	'Iiif_Service' => '/../lib/base/Iiif/Service.php',
+	'Iiif_Image' => '/../lib/base/Iiif/Image.php',
+	'Iiif_Presentation' => '/../lib/base/Iiif/Presentation.php',
 ];
 
 spl_autoload_register(function (string $classname) use ($project_classes) {
