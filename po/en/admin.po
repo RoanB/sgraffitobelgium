@@ -719,3 +719,27 @@ msgstr ""
 
 msgid "ZIP"
 msgstr ""
+
+msgid "Map icon"
+msgstr ""
+
+msgid "Tabler icon shown on the public map and building pages."
+msgstr ""
+
+msgid "Visible"
+msgstr ""
+
+msgid "Hidden"
+msgstr ""
+
+msgid "Address hidden"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""
+
+msgid "Light"
+msgstr ""
+
+msgid "Dark"
+msgstr ""

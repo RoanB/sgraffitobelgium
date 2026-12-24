@@ -719,3 +719,27 @@ msgstr "Je wachtwoord"
 
 msgid "ZIP"
 msgstr "Postcode"
+
+msgid "Map icon"
+msgstr "Kaarticoon"
+
+msgid "Tabler icon shown on the public map and building pages."
+msgstr "Tabler-icoon op de publieke kaart en de gebouwpagina's."
+
+msgid "Visible"
+msgstr "Zichtbaar"
+
+msgid "Hidden"
+msgstr "Verborgen"
+
+msgid "Address hidden"
+msgstr "Adres verborgen"
+
+msgid "Automatic"
+msgstr "Automatisch"
+
+msgid "Light"
+msgstr "Licht"
+
+msgid "Dark"
+msgstr "Donker"

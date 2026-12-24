@@ -98,7 +98,7 @@
 									{% endif %}
 								</td>
 								<td><a href="/sgraffito/detail?id={{ sgraffito.id }}">{{ sgraffito.get_display_name() }}</a></td>
-								<td>{{ sgraffito.figurative_decorative|capitalize }}</td>
+								<td>{{ sgraffito.figurative_decorative|capitalize|trans }}</td>
 								<td>{{ sgraffito.get_style_name() }}</td>
 								<td>{{ sgraffito.get_condition_name() }}</td>
 								<td>{{ sgraffito.get_buildings_label() }}</td>

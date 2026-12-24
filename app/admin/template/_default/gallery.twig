@@ -21,7 +21,7 @@
 				{% for object_picture in object_pictures %}
 					<div class="col-auto">
 						<div class="position-relative">
-							<img src="/picture/show?id={{ object_picture.picture_id }}&amp;size=160x160" class="img-thumbnail" style="max-height: 150px;" />
+							{{ tabler.picture_lightbox(object_picture.picture_id, '160x160', 'img-thumbnail', 'max-height: 150px;') }}
 							<form method="post" action="/picture/remove" class="position-absolute top-0 end-0 p-1">
 								<input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
 								<input type="hidden" name="object_picture_id" value="{{ object_picture.id }}" />
@@ -43,7 +43,7 @@
 Dropzone.autoDiscover = false;
 var gallery_csrf_token = document.querySelector('meta[name="csrf-token"]').content;
 new Dropzone('#gallery-dropzone', {
-	url: '/picture/upload',
+	url: '{{ base_uri }}/picture/upload',
 	paramName: 'file',
 	acceptedFiles: 'image/*',
 	dictDefaultMessage: '',
@@ -57,7 +57,7 @@ new Dropzone('#gallery-dropzone', {
 			body.append('object_id', '{{ gallery_object.id }}');
 			body.append('picture_id', response.picture_id);
 
-			fetch('/picture/attach', {
+			fetch('{{ base_uri }}/picture/attach', {
 				method: 'POST',
 				headers: {'X-Csrf-Token': gallery_csrf_token},
 				body: body

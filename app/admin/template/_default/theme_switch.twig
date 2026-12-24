@@ -1,0 +1,12 @@
+{% import "_default/macro.tabler.twig" as tabler %}
+<div class="theme-switch" role="group" aria-label="{% trans 'Theme' %}">
+	<button type="button" class="theme-switch-option" data-theme-option="auto" aria-label="{% trans 'Automatic' %}" title="{% trans 'Automatic' %}">
+		{{ tabler.icon('contrast') }}
+	</button>
+	<button type="button" class="theme-switch-option" data-theme-option="light" aria-label="{% trans 'Light' %}" title="{% trans 'Light' %}">
+		{{ tabler.icon('sun') }}
+	</button>
+	<button type="button" class="theme-switch-option" data-theme-option="dark" aria-label="{% trans 'Dark' %}" title="{% trans 'Dark' %}">
+		{{ tabler.icon('moon') }}
+	</button>
+</div>

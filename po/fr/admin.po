@@ -719,3 +719,27 @@ msgstr "Votre mot de passe"
 
 msgid "ZIP"
 msgstr "Code postal"
+
+msgid "Map icon"
+msgstr "Icône de carte"
+
+msgid "Tabler icon shown on the public map and building pages."
+msgstr "Icône Tabler affichée sur la carte publique et les pages des bâtiments."
+
+msgid "Visible"
+msgstr "Visible"
+
+msgid "Hidden"
+msgstr "Masqué"
+
+msgid "Address hidden"
+msgstr "Adresse masquée"
+
+msgid "Automatic"
+msgstr "Automatique"
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Dark"
+msgstr "Sombre"

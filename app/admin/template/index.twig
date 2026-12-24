@@ -42,7 +42,7 @@
 	</div>
 
 	<div class="row g-3 mb-3">
-		<div class="col-12 col-lg-7">
+		<div class="col-12">
 			<div class="card h-100">
 				<div class="card-header">
 					<h3 class="card-title">{% trans "Recently added sgraffiti" %}</h3>
@@ -70,7 +70,7 @@
 									</td>
 									<td class="text-end">
 										<span class="badge {{ sgraffito.figurative_decorative == 'figurative' ? 'bg-primary-lt' : 'bg-secondary-lt' }}">
-											{{ sgraffito.figurative_decorative|capitalize }}
+											{{ sgraffito.figurative_decorative|capitalize|trans }}
 										</span>
 									</td>
 									<td class="text-end text-muted text-nowrap">{{ sgraffito.created|date }}</td>
@@ -85,45 +85,6 @@
 			</div>
 		</div>
 
-		<div class="col-12 col-lg-5">
-			<div class="card h-100">
-				<div class="card-header">
-					<h3 class="card-title">{% trans "Awaiting attention" %}</h3>
-					<div class="card-actions">
-						<a href="/sgraffito" class="link-secondary">{% trans "All sgraffiti" %}</a>
-					</div>
-				</div>
-				<div class="card-body">
-					{% if awaiting_attention is not empty %}
-						{% for sgraffito in awaiting_attention %}
-							{% if sgraffito.condition_identifier == 'overpainted' %}
-								{% set condition_class = 'bg-orange-lt' %}
-							{% elseif sgraffito.condition_identifier == 'polluted' %}
-								{% set condition_class = 'bg-yellow-lt' %}
-							{% elseif sgraffito.condition_identifier == 'demolished' %}
-								{% set condition_class = 'bg-danger-lt' %}
-							{% else %}
-								{% set condition_class = 'bg-secondary-lt' %}
-							{% endif %}
-							<div class="heritage-attention-row">
-								<span class="badge {{ condition_class }}">{{ sgraffito.condition_name }}</span>
-								<a href="/sgraffito/detail?id={{ sgraffito.id }}" class="heritage-entry-title text-reset">
-									{% if sgraffito.style_name is not empty %}{{ sgraffito.style_name }}{% else %}{% trans "Sgraffito" %} #{{ sgraffito.id }}{% endif %}
-								</a>
-								<span class="ms-auto text-muted text-nowrap">{{ sgraffito.created|date('d/m/Y') }}</span>
-							</div>
-						{% endfor %}
-					{% else %}
-						<p class="text-muted mb-0">{% trans "Nothing needs attention right now." %}</p>
-					{% endif %}
-				</div>
-				{% if attention_total > awaiting_attention|length %}
-					<div class="card-footer text-center">
-						<a href="/sgraffito" class="link-secondary">{{ attention_total }} {% trans "sgraffiti not in good condition" %}</a>
-					</div>
-				{% endif %}
-			</div>
-		</div>
 	</div>
 
 	<div class="row g-3">

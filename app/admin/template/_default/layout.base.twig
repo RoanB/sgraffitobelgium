@@ -6,6 +6,24 @@
 
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+	<script>
+		(function () {
+			var preference = 'auto';
+			try {
+				var saved = localStorage.getItem('sgraffito-theme');
+				if (saved === 'light' || saved === 'dark' || saved === 'auto') {
+					preference = saved;
+				}
+			} catch (error) {
+				// Storage can be disabled; automatic remains the default.
+			}
+			var dark = preference === 'dark' || (preference === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+			var root = document.documentElement;
+			root.setAttribute('data-theme', dark ? 'dark' : 'light');
+			root.setAttribute('data-theme-preference', preference);
+			root.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+		})();
+	</script>
 	<meta http-equiv="X-UA-Compatible" content="ie=edge">
 	<meta http-equiv="Content-Language" content="en" />
 	<meta name="msapplication-TileColor" content="#8c6729">
@@ -29,7 +47,7 @@
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-payments.min.css" />
 	<link rel="stylesheet" href="/tabler--core/dist/css/tabler-vendors.min.css" />
 	<link rel="stylesheet" href="/tabler-icons.min.css"/>
-	<link rel="stylesheet" href="/base.css?v=20261223i" />
+	<link rel="stylesheet" href="/base.css?v=20261224d" />
 
 	{% block header_css %}{% endblock header_css %}
 
@@ -39,7 +57,8 @@
 	<script src="/jquery/dist/jquery.min.js"></script>
 	<script src="/dropzone/dist/min/dropzone.min.js"></script>
 	<script src="/select2/dist/js/select2.min.js"></script>
-	<script src="/base.js?v=20261223e"></script>
+	<script>window.base_uri = '{{ base_uri }}';</script>
+	<script src="/base.js?v=20261224a"></script>
 </head>
 <body>
 	<div class="page">
@@ -162,14 +181,31 @@
 					<div class="col-12 col-lg-auto mt-3 mt-lg-0">
 						<ul class="list-inline list-inline-dots mb-0">
 							<li class="list-inline-item">
-								Copyright © 2025
-								<a href="http://sgraffitobelgium.be" class="link-secondary">Sgraffitobelgium</a>.
+								Copyright © {{ 'now'|date('Y') }}
+								<a href="https://github.com/RoanB/sgraffitobelgium" class="link-secondary" rel="noopener">Sgraffito Belgium</a>.
+							</li>
+							<li class="list-inline-item">
+								{% include '_default/theme_switch.twig' %}
 							</li>
 						</ul>
 					</div>
 				</div>
 			</div>
 		</footer>
+	</div>
+
+	<div class="modal fade picture-lightbox-modal" id="picture-lightbox" tabindex="-1" aria-hidden="true">
+		<div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h4 class="modal-title">{% trans 'Picture' %}</h4>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="{% trans 'Close' %}"></button>
+				</div>
+				<div class="modal-body text-center">
+					<img id="picture-lightbox-image" alt="" />
+				</div>
+			</div>
+		</div>
 	</div>
 
 	<div class="modal fade" id="archive-modal" tabindex="-1">

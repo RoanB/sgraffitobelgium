@@ -38,6 +38,7 @@ class Detail extends Module {
 
 		if (isset($_POST['building_type'])) {
 			$data = $_POST['building_type'];
+			$building_type->icon = \Building_Type::sanitize_icon($data['icon'] ?? '');
 			$building_type->text_en_name = $data['text_en_name'];
 			$building_type->text_nl_name = $data['text_nl_name'];
 			$building_type->text_fr_name = $data['text_fr_name'];
@@ -49,5 +50,6 @@ class Detail extends Module {
 
 		$template = Template::get();
 		$template->assign('building_type', $building_type);
+		$template->assign('icon_options', \Building_Type::get_icon_options());
 	}
 }

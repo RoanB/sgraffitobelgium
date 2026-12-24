@@ -67,37 +67,6 @@ class Index extends Module {
 			[ 'Style', 'name', $language_id ]
 		));
 
-		// Sgraffiti that are not in a good state, newest first: the conservation
-		// to-do list
-		$template->assign('attention_total', (int) $db->get_one(
-			'SELECT COUNT(*)
-			 FROM sgraffito s
-			 JOIN sgraffito_condition c ON c.id = s.sgraffito_condition_id
-			 WHERE s.archived IS NULL
-			   AND c.identifier != ?',
-			[ 'good' ]
-		));
-
-		$template->assign('awaiting_attention', $db->get_all(
-			'SELECT s.id, s.created, c.identifier AS condition_identifier,
-			        COALESCE(ct.content, c.identifier) AS condition_name,
-			        (SELECT t.content FROM object_text t
-			         WHERE t.classname = ? AND t.label = ? AND t.object_id = s.style_id AND t.language_id = ?
-			         LIMIT 1) AS style_name
-			 FROM sgraffito s
-			 JOIN sgraffito_condition c ON c.id = s.sgraffito_condition_id
-			 LEFT JOIN object_text ct
-			        ON ct.object_id = c.id
-			       AND ct.classname = ?
-			       AND ct.label = ?
-			       AND ct.language_id = ?
-			 WHERE s.archived IS NULL
-			   AND c.identifier != ?
-			 ORDER BY s.created DESC, s.id DESC
-			 LIMIT 6',
-			[ 'Style', 'name', $language_id, 'Sgraffito_Condition', 'name', $language_id, 'good' ]
-		));
-
 		$template->assign('by_condition', $this->with_percentage($db->get_all(
 			'SELECT c.id, COALESCE(t.content, c.identifier) AS name, COUNT(s.id) AS total
 			 FROM sgraffito_condition c

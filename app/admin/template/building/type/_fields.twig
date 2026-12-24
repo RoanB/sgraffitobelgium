@@ -16,6 +16,23 @@
 	</div>
 {% endif %}
 <div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Map icon" %}</label>
+	<div class="col">
+		{% set selected_icon = building_type.icon ?: 'building' %}
+		<div class="d-flex align-items-center gap-2">
+			<span class="building-type-icon-preview" aria-hidden="true">
+				<i class="ti ti-{{ selected_icon }}" id="building-type-icon-preview"></i>
+			</span>
+			<select name="building_type[icon]" class="form-select" id="building-type-icon-select">
+				{% for icon_name, icon_label in icon_options %}
+					<option value="{{ icon_name }}" {% if selected_icon == icon_name %}selected{% endif %}>{{ icon_label }} ({{ icon_name }})</option>
+				{% endfor %}
+			</select>
+		</div>
+		<div class="form-hint mt-1">{% trans "Tabler icon shown on the public map and building pages." %}</div>
+	</div>
+</div>
+<div class="mb-3 row">
 	<label class="col-3 col-form-label">{% trans "Name (EN)" %}</label>
 	<div class="col">
 		<input type="text" name="building_type[text_en_name]" class="form-control{{ tabler.field_class(errors, 'text_en_name') }}" value="{{ attribute(building_type, 'text_' ~ current_language ~ '_name') }}" />
@@ -36,3 +53,18 @@
 		{{ tabler.field_error(errors, 'text_fr_name') }}
 	</div>
 </div>
+<script>
+	(function () {
+		'use strict';
+
+		var select = document.getElementById('building-type-icon-select');
+		var preview = document.getElementById('building-type-icon-preview');
+		if (!select || !preview) {
+			return;
+		}
+
+		select.addEventListener('change', function () {
+			preview.className = 'ti ti-' + select.value;
+		});
+	})();
+</script>

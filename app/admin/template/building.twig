@@ -86,7 +86,12 @@
 						<tbody>
 						{% for building in pager.items %}
 							<tr>
-								<td>{{ building.name }}</td>
+								<td>
+									{{ building.name }}
+									{% if building.address_visible is empty %}
+										<span class="badge bg-warning-lt ms-1">{% trans "Address hidden" %}</span>
+									{% endif %}
+								</td>
 								<td>
 									{% set type = building.get_type_name() %}
 									{% if type is not empty %}<span class="badge bg-secondary-lt">{{ type }}</span>{% endif %}

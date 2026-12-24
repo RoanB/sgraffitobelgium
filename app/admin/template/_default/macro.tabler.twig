@@ -44,6 +44,13 @@
 {# Show the error message belonging to a field, below the field itself #}
 {% macro field_error(errors, field) %}{% if errors is defined and errors[field] is defined %}<div class="invalid-feedback">{{ errors[field]|trans }}</div>{% endif %}{% endmacro %}
 
+{# Picture thumbnail that opens the shared picture lightbox (see layout.base.twig) #}
+{% macro picture_lightbox(picture_id, size = '160x160', image_class = 'img-thumbnail', image_style = 'max-height: 200px;') %}
+	<button type="button" class="picture-lightbox" data-picture-src="/picture/show?id={{ picture_id }}&amp;size=800x800" title="{% trans 'Enlarge picture' %}">
+		<img src="/picture/show?id={{ picture_id }}&amp;size={{ size }}" class="{{ image_class }}" style="{{ image_style }}" alt="" />
+	</button>
+{% endmacro %}
+
 {# Actor name with its role as a subtle badge, used wherever an actor is shown #}
 {% macro actor_name(actor, href = null) %}
 	{%- set role = actor.get_role_name() -%}
