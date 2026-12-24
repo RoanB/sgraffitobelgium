@@ -1,0 +1,267 @@
+#!/usr/bin/env php
+<?php
+/**
+ * Clean up IIIF derivative cache files.
+ *
+ * Usage:
+ *   php util/bin/iiif-cleanup [--all | --older-than=7d] [--max-size=512M] [--dry-run]
+ *
+ * By default files older than seven days are removed. `--all` removes every
+ * derivative, `--older-than` changes the age threshold, `--max-size` trims the
+ * oldest files until the cache is smaller than the cap and `--dry-run` only
+ * reports what would happen. Empty subdirectories are removed as well.
+ *
+ * @author Roan Buysse <roan@buysse.io>
+ */
+
+ini_set('display_errors', 1);
+
+include __DIR__ . '/../../lib/base/Bootstrap.php';
+Bootstrap::boot();
+
+$all = false;
+$dry_run = false;
+$older_than = '7d';
+$max_size = null;
+
+foreach (getopt('', [ 'all', 'dry-run', 'older-than:', 'max-size:' ]) as $option => $value) {
+	switch ($option) {
+		case 'all':
+			$all = true;
+			break;
+		case 'dry-run':
+			$dry_run = true;
+			break;
+		case 'older-than':
+			$older_than = (string) $value;
+			break;
+		case 'max-size':
+			$max_size = (string) $value;
+			break;
+	}
+}
+
+if ($all === true) {
+	$older_than = null;
+}
+
+$config = \Skeleton\Core\Config::get();
+$directory = rtrim((string) realpath((string) $config->tmp_path), '/') . '/iiif/';
+
+if (is_dir($directory) === false) {
+	echo "No IIIF cache directory: {$directory}\n";
+	exit(0);
+}
+
+$cutoff_timestamp = null;
+if ($older_than !== null) {
+	$cutoff_timestamp = parse_older_than($older_than);
+	if ($cutoff_timestamp === null) {
+		fwrite(STDERR, "Invalid --older-than value: {$older_than}\n");
+		fwrite(STDERR, "Use a number followed by d, h, m or s, for example --older-than=7d\n");
+		exit(1);
+	}
+}
+
+$max_size_bytes = null;
+if ($max_size !== null) {
+	$max_size_bytes = parse_bytes($max_size);
+	if ($max_size_bytes === null) {
+		fwrite(STDERR, "Invalid --max-size value: {$max_size}\n");
+		fwrite(STDERR, "Use bytes or a B, K, M, G or T suffix, for example --max-size=512M\n");
+		exit(1);
+	}
+}
+
+$files = collect_files($directory);
+$total_before = array_sum(array_column($files, 'size'));
+
+echo sprintf(
+	"IIIF cache: %d files, %s\n",
+	count($files),
+	format_bytes($total_before)
+);
+
+$deleted_files = [];
+if ($older_than !== null && $cutoff_timestamp !== null) {
+	$deleted_files = delete_by_age($files, $cutoff_timestamp, $dry_run);
+}
+
+// After the age pass, check the optional size cap against what is left.
+$remaining_files = collect_files($directory);
+if ($max_size_bytes !== null) {
+	$remaining_files = delete_by_size($remaining_files, $max_size_bytes, $dry_run);
+}
+
+$total_after = array_sum(array_column($remaining_files, 'size'));
+$deleted_count = count($deleted_files);
+$deleted_size = array_sum(array_column($deleted_files, 'size'));
+
+echo sprintf(
+	"%s: %d files, %s removed\n",
+	$dry_run === true ? 'Would delete' : 'Deleted',
+	$deleted_count,
+	format_bytes($deleted_size)
+);
+
+echo sprintf(
+	"Remaining: %d files, %s\n",
+	count($remaining_files),
+	format_bytes($total_after)
+);
+
+remove_empty_dirs($directory);
+
+function parse_older_than(string $value): ?int {
+	if (preg_match('/^(\d+)\s*([smhdw])$/i', $value, $matches) !== 1) {
+		return null;
+	}
+
+	$seconds = (int) $matches[1];
+	switch (strtolower($matches[2])) {
+		case 's':
+			break;
+		case 'm':
+			$seconds *= 60;
+			break;
+		case 'h':
+			$seconds *= 3600;
+			break;
+		case 'd':
+			$seconds *= 86400;
+			break;
+		case 'w':
+			$seconds *= 7 * 86400;
+			break;
+		default:
+			return null;
+	}
+
+	return time() - $seconds;
+}
+
+function parse_bytes(string $value): ?int {
+	if (preg_match('/^(\d+(?:\.\d+)?)\s*([BKMGTP]?)$/i', $value, $matches) !== 1) {
+		return null;
+	}
+
+	$bytes = (float) $matches[1];
+	$unit = strtoupper($matches[2]);
+	if ($unit !== '') {
+		$bytes *= pow(1024, strpos('BKMGTP', $unit) === false ? 0 : strpos('BKMGTP', $unit));
+	}
+
+	return (int) round($bytes);
+}
+
+function collect_files(string $directory): array {
+	$files = [];
+
+	$iterator = new RecursiveIteratorIterator(
+		new RecursiveDirectoryIterator($directory, FilesystemIterator::SKIP_DOTS)
+	);
+
+	foreach ($iterator as $file) {
+		if ($file->isFile() === false) {
+			continue;
+		}
+
+		$files[] = [
+			'path' => $file->getPathname(),
+			'size' => $file->getSize(),
+			'mtime' => $file->getMTime(),
+		];
+	}
+
+	return $files;
+}
+
+function delete_by_age(array $files, int $cutoff_timestamp, bool $dry_run): array {
+	$deleted = [];
+
+	foreach ($files as $file) {
+		if ($file['mtime'] > $cutoff_timestamp) {
+			continue;
+		}
+
+		if ($dry_run === false && @unlink($file['path']) === false) {
+			continue;
+		}
+
+		$deleted[] = $file;
+	}
+
+	return $deleted;
+}
+
+function delete_by_size(array $files, int $max_size_bytes, bool $dry_run): array {
+	$total_size = array_sum(array_column($files, 'size'));
+	if ($total_size <= $max_size_bytes) {
+		return $files;
+	}
+
+	usort($files, static function (array $left, array $right): int {
+		return $left['mtime'] <=> $right['mtime'];
+	});
+
+	$deleted = [];
+	foreach ($files as $file) {
+		if ($total_size <= $max_size_bytes) {
+			break;
+		}
+
+		if ($dry_run === false && @unlink($file['path']) === false) {
+			continue;
+		}
+
+		$total_size -= $file['size'];
+		$deleted[] = $file;
+	}
+
+	return array_values(array_udiff($files, $deleted, static function (array $left, array $right): int {
+		return $left['path'] <=> $right['path'];
+	}));
+}
+
+function remove_empty_dirs(string $directory): void {
+	$children = scandir($directory);
+	if ($children === false) {
+		return;
+	}
+
+	foreach ($children as $child) {
+		if ($child === '.' || $child === '..') {
+			continue;
+		}
+
+		$path = $directory . DIRECTORY_SEPARATOR . $child;
+		if (is_dir($path) === false) {
+			continue;
+		}
+
+		$grandchildren = scandir($path);
+		if ($grandchildren === false) {
+			continue;
+		}
+
+		if (count(array_diff($grandchildren, [ '.', '..' ])) === 0) {
+			@rmdir($path);
+			continue;
+		}
+
+		remove_empty_dirs($path);
+	}
+}
+
+function format_bytes(int $bytes): string {
+	$units = [ 'B', 'K', 'M', 'G', 'T' ];
+	$index = 0;
+	$value = (float) $bytes;
+
+	while ($value >= 1024.0 && isset($units[$index + 1]) === true) {
+		$value /= 1024.0;
+		$index++;
+	}
+
+	return sprintf('%.1f %s', $value, $units[$index]);
+}

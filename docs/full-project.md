@@ -407,6 +407,7 @@ php util/bin/skeleton migrate:up
 | `util/bin/user` | Create a user or reset an existing user's password from CLI, optionally promoting to admin |
 | `util/bin/geocode` | Backfill building coordinates with Nominatim, one request per second, optional `--overwrite` |
 | `util/bin/lint-templates` | Parse-check every admin Twig template with the app Twig configuration |
+| `util/bin/iiif-cleanup` | Clean IIIF derivative cache by age, size or `--all`, with `--dry-run` support |
 | `util/bin/complete-transactions` | Legacy maintenance helper that marks transaction id 1 as completed |
 
 ## 12. Translations

@@ -155,6 +155,35 @@ Link: <https://sgraffitobelgium.buysse.io/favicon.ico>; rel="icon"; type="image/
 The IIIF application also serves `/iiif/favicon.ico` from the public front's
 favicon file.
 
+### Cache cleanup
+
+There is no automatic cleanup, so the derivative cache grows as viewers request
+more combinations. `util/bin/iiif-cleanup` removes cached derivatives only;
+originals stay in `store/file/`.
+
+```sh
+# Remove derivatives older than seven days (default)
+php util/bin/iiif-cleanup
+
+# Change the age threshold
+php util/bin/iiif-cleanup --older-than=30d
+
+# Remove every derivative
+php util/bin/iiif-cleanup --all
+
+# Trim oldest files until the cache is smaller than 512 MB
+php util/bin/iiif-cleanup --max-size=512M
+
+# Preview without deleting
+php util/bin/iiif-cleanup --all --dry-run
+```
+
+A weekly cron entry is enough for most installations:
+
+```cron
+0 3 * * 1 php /web/roanbuysse/buysse.io/sgraffitobelgium/util/bin/iiif-cleanup --older-than=7d
+```
+
 ## Presentation API details
 
 Manifests are generated for public, non-archived sgraffiti, buildings and

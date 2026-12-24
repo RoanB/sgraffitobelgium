@@ -116,6 +116,9 @@ building manifests, and hidden notes or descriptions are not exposed. All IIIF
 responses carry CORS and favicon `Link` headers. Image derivatives are cached
 under `tmp/iiif/`.
 
+Because that cache is generated on demand, it can be cleaned safely with
+`php util/bin/iiif-cleanup`; see `docs/iiif-app.md` for the supported options.
+
 The Image API validator passes all 31 level 2 checks when its official test
 image is used; the Presentation API validator accepts the collection and
 manifests for version 3.0. Pagination, version 2 endpoints, Content Search
