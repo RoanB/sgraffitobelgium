@@ -79,5 +79,11 @@ class Module extends \Skeleton\Application\Web\Event\Module {
 		$template->add_environment('sticky_session', $sticky_session);
 
 		$template->assign('environment', \Skeleton\Core\Config::get()->environment);
+
+		// Expose the base URI without a trailing slash ('' at the root,
+		// '/admin' for the admin application) so templates can build URLs
+		// used from JavaScript, which the HTML rewrite does not touch.
+		$application = \Skeleton\Core\Application::get();
+		$template->assign('base_uri', rtrim((string) $application->config->base_uri, '/'));
 	}
 }

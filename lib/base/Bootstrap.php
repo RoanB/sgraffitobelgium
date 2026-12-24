@@ -106,6 +106,9 @@ class Bootstrap {
 		 * Skeleton-File-picture
 		 */
 		\Skeleton\File\Picture\Config::$tmp_path = $config->tmp_path . '/picture/';
+		\Skeleton\File\Picture\Config::add_resize_configuration('1200x1200', 1200, 1200);
+		\Skeleton\File\Picture\Config::add_resize_configuration('800x800', 800, 800);
+		\Skeleton\File\Picture\Config::add_resize_configuration('320x320', 320, 320);
 		\Skeleton\File\Picture\Config::add_resize_configuration('160x160', 160, 160);
 		\Skeleton\File\Picture\Config::add_resize_configuration('88x88', 88, 88);
 		\Skeleton\File\Picture\Config::add_resize_configuration('50x50', 88, 88);

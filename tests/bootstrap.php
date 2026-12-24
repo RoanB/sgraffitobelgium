@@ -19,6 +19,7 @@ $project_classes = [
 	'Csrf' => '/../lib/base/Csrf.php',
 	'Util' => '/../lib/base/Util.php',
 	'List_Filter' => '/../lib/base/List/Filter.php',
+	'Public_View' => '/../lib/base/Public/View.php',
 ];
 
 spl_autoload_register(function (string $classname) use ($project_classes) {

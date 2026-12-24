@@ -23,6 +23,14 @@ class Sgraffito {
 	private static $object_text_fields = [ 'notes', 'description' ];
 
 	/**
+	 * Cached condition id to badge tone map
+	 *
+	 * @access private
+	 * @var array|null $condition_tones
+	 */
+	private static ?array $condition_tones = null;
+
+	/**
 	 * Get a human readable name for this sgraffito
 	 *
 	 * Falls back to the id and figurative/decorative value for records that
@@ -38,6 +46,36 @@ class Sgraffito {
 		}
 
 		return '#' . $this->id . ' - ' . ucfirst((string) $this->figurative_decorative);
+	}
+
+	/**
+	 * Get the public path of this sgraffito
+	 *
+	 * @access public
+	 * @return string $path
+	 */
+	public function get_public_path(): string {
+		return '/sgraffito/' . (int) $this->id . '-' . \Public_View::slugify($this->get_display_name());
+	}
+
+	/**
+	 * Get the description if it may be shown publicly
+	 *
+	 * @access public
+	 * @return string $description
+	 */
+	public function get_public_description(): string {
+		return \Public_View::visible_text($this, 'description');
+	}
+
+	/**
+	 * Get the notes if they may be shown publicly
+	 *
+	 * @access public
+	 * @return string $notes
+	 */
+	public function get_public_notes(): string {
+		return \Public_View::visible_text($this, 'notes');
 	}
 
 	/**
@@ -188,6 +226,42 @@ class Sgraffito {
 	}
 
 	/**
+	 * Get the colour tone for this sgraffito's condition
+	 *
+	 * Maps the condition identifiers to a small semantic set used by the
+	 * public badges: good, overpainted, polluted or demolished. Unknown
+	 * conditions get a neutral tone.
+	 *
+	 * @access public
+	 * @return string $tone
+	 */
+	public function get_condition_tone(): string {
+		if (self::$condition_tones === null) {
+			self::$condition_tones = [];
+
+			$rows = Database::get()->get_all('SELECT id, identifier FROM sgraffito_condition');
+			foreach ($rows as $row) {
+				$identifier = strtolower((string) $row['identifier']);
+				$tone = 'neutral';
+
+				if (strpos($identifier, 'good') !== false || strpos($identifier, 'intact') !== false) {
+					$tone = 'good';
+				} elseif (strpos($identifier, 'over') !== false || strpos($identifier, 'restor') !== false) {
+					$tone = 'overpainted';
+				} elseif (strpos($identifier, 'pollut') !== false || strpos($identifier, 'damage') !== false) {
+					$tone = 'polluted';
+				} elseif (strpos($identifier, 'demol') !== false || strpos($identifier, 'lost') !== false) {
+					$tone = 'demolished';
+				}
+
+				self::$condition_tones[(int) $row['id']] = $tone;
+			}
+		}
+
+		return self::$condition_tones[(int) $this->sgraffito_condition_id] ?? 'neutral';
+	}
+
+	/**
 	 * Get the placement name, used in the overview list
 	 *
 	 * @access public
@@ -195,6 +269,31 @@ class Sgraffito {
 	 */
 	public function get_placement_name(): string {
 		return $this->get_object_text_name(\Sgraffito_Placement::class, $this->sgraffito_placement_id);
+	}
+
+	/**
+	 * Get a short public label for the buildings this sgraffito is in
+	 *
+	 * Skips buildings whose address visibility flag is off.
+	 *
+	 * @access public
+	 * @return string $label
+	 */
+	public function get_public_buildings_label(): string {
+		$labels = [];
+		foreach ($this->get_buildings() as $building) {
+			if (isset($building->address_visible) && (int) $building->address_visible !== 1) {
+				continue;
+			}
+
+			if (!empty($building->city)) {
+				$labels[] = $building->city;
+			} else {
+				$labels[] = trim($building->street . ' ' . $building->house_number);
+			}
+		}
+
+		return implode(', ', array_unique(array_filter($labels)));
 	}
 
 	/**
