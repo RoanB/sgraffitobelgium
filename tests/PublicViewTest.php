@@ -127,7 +127,7 @@ final class PublicViewTest extends TestCase {
 
 	public function testSlugify(): void {
 		$this->assertSame('herenhuis-korenmarkt', Public_View::slugify('Herenhuis Korenmarkt'));
-		$this->assertSame('sgraffite-a-gent', Public_View::slugify('Sgraffite à Gand'));
+		$this->assertSame('sgraffite-a-gand', Public_View::slugify('Sgraffite à Gand'));
 		$this->assertSame('item', Public_View::slugify('!!!'));
 	}
 
