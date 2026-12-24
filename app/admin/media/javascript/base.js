@@ -99,7 +99,7 @@ function toggle_advanced(e) {
 		advanced = true;
 	}
 
-	$.post("/?action=set_advanced", {advanced: advanced}, function () {},
+	$.post(window.base_uri + "/?action=set_advanced", {advanced: advanced}, function () {},
 		"json"
 	);
 }
