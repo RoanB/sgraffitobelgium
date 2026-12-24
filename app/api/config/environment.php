@@ -25,4 +25,7 @@ return [
 	//         'description' => 'What this application uses the API for',
 	//     ],
 	// ],
+	//
+	// The keys can be added here or in the git-ignored root
+	// config/environment.php. Keep real key values out of git.
 ];

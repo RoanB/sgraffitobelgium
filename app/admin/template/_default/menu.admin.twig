@@ -37,14 +37,6 @@
 			</span>
 		</a>
 	</li>
-	<li class="nav-item">
-		<a class="nav-link" href="/export">
-			<span class="nav-link-title">
-				{{ tabler.icon('download') }}
-				{% trans "Export" %}
-			</span>
-		</a>
-	</li>
 	{% if user.admin %}
 		<li class="nav-item">
 			<a class="nav-link" href="/user">
@@ -99,5 +91,13 @@
 				</div>
 			</div>
 		</div>
+	</li>
+	<li class="nav-item">
+		<a class="nav-link" href="/export">
+			<span class="nav-link-title">
+				{{ tabler.icon('download') }}
+				{% trans "Export" %}
+			</span>
+		</a>
 	</li>
 </ul>
