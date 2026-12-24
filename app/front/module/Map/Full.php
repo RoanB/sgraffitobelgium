@@ -6,7 +6,7 @@
  * and a native fullscreen toggle. It reuses the display logic, the data
  * endpoint and the javascript of the classic map.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Map;

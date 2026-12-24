@@ -7,7 +7,7 @@
  * /admin, has its own login. This module only redirects visitors who end up
  * on the old /login URL back to the catalogue.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;

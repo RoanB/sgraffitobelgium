@@ -2,7 +2,7 @@
 /**
  * Application_Method class
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use \Skeleton\Database\Database;

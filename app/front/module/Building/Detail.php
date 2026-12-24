@@ -5,7 +5,7 @@
  * Read-only view of one building with its address (when public), pictures,
  * description and the sgraffiti it holds.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Building;

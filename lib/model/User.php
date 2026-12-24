@@ -2,7 +2,7 @@
 /**
  * User
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use \Skeleton\Database\Database;

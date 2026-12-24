@@ -5,7 +5,7 @@
  * Shows an overview of the catalogue: counters, recent sgraffiti, the
  * distribution over the provinces and the styles.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;

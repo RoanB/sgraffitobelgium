@@ -4,7 +4,7 @@
  *
  * Initializes the Skeleton framework
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 class Bootstrap {

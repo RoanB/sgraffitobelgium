@@ -5,7 +5,7 @@
  * Lists the static pages and the active catalogue records using their clean
  * public routes.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;

@@ -6,7 +6,7 @@
  * bootstrap event. Forms submit it as a hidden csrf_token field (injected by
  * base.js) and AJAX requests send it as an X-Csrf-Token header.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 class Csrf {

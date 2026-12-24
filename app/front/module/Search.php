@@ -6,7 +6,7 @@
  * actors. Each type has its own filters and its own pager, so the table
  * headers can sort the results.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;

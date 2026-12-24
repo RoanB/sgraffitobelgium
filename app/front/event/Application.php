@@ -2,7 +2,7 @@
 /**
  * Event
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Event;

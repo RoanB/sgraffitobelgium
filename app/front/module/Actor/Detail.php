@@ -5,7 +5,7 @@
  * Read-only view of one actor with their role, functionality, dates and the
  * sgraffiti linked to them.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Actor;

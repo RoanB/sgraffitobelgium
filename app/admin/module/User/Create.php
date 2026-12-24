@@ -2,7 +2,7 @@
 /**
  * Web Module Administrative User Create
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Admin\Module\User;

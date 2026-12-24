@@ -5,7 +5,7 @@
  * Gallery pictures attached to another object (sgraffito, building or actor),
  * stored in the object_picture table.
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 use \Skeleton\Database\Database;

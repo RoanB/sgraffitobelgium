@@ -5,7 +5,7 @@
  * Attaches an uploaded picture to an object gallery (object_picture table)
  * and cancels the file expiration.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Admin\Module\Picture;

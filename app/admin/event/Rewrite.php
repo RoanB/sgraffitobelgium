@@ -9,7 +9,7 @@ declare(strict_types=1);
  * injection. Every rendered form gets a hidden csrf_token field appended
  * directly after its opening tag, so submitting never depends on JavaScript.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Admin\Event;

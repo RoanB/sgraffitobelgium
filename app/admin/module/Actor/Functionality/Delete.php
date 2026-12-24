@@ -2,7 +2,7 @@
 /**
  * Web Module Administrative Actor Functionality Delete
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Admin\Module\Actor\Functionality;

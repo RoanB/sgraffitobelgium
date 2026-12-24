@@ -6,7 +6,7 @@
  * to it, reduced to what the map side panel shows. Only public data is
  * included: the model getters apply the visibility flags set in the admin.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Map;

@@ -6,7 +6,7 @@
  * actors. Hidden fields stay hidden: the model getters apply the visibility
  * flags set in the admin.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Sgraffito;

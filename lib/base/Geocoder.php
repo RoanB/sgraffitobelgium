@@ -7,7 +7,7 @@
  * traffic: always send a User-Agent, never call it in a loop without pausing,
  * and cache the result (the coordinates are stored on the building).
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 class Geocoder {

@@ -14,7 +14,7 @@
  * GET requests. The current values are always backfilled into the
  * definitions so the filter form can render its state.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 class List_Filter {

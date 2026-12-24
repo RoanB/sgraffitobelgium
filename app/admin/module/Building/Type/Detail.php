@@ -2,7 +2,7 @@
 /**
  * Web Module Administrative Building Type Detail
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Admin\Module\Building\Type;

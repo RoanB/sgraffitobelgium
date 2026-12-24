@@ -4,7 +4,7 @@
  *
  * Only accessible for administrators.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Admin\Module;

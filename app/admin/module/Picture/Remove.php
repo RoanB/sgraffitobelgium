@@ -4,7 +4,7 @@
  *
  * Removes a picture link from an object gallery. The file itself is kept.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Admin\Module\Picture;

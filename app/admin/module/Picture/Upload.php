@@ -2,7 +2,7 @@
 /**
  * Web Module Administrative Picture Upload
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Admin\Module\Picture;

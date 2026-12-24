@@ -2,7 +2,7 @@
 /**
  * Web Module Administrative Sgraffito Condition Detail
  *
- * @author Roan Buysse <roan@tigron.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Admin\Module\Sgraffito\Condition;

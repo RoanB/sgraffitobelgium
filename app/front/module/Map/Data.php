@@ -6,7 +6,7 @@
  * the sgraffiti attached to each building. Only data the public front may show
  * is included: the address follows the building's address_visible flag.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module\Map;

@@ -5,7 +5,7 @@
  * Interactive map of the buildings that hold sgraffiti. The building data is
  * fetched from the JSON endpoint in Map/Data.php and filtered in the browser.
  *
- * @author Roan Buysse <roan@buysse.be>
+ * @author Roan Buysse <roan@buysse.io>
  */
 
 namespace App\Front\Module;

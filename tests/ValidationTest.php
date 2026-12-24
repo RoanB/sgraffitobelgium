@@ -49,7 +49,7 @@ final class ValidationTest extends TestCase {
 	}
 
 	public function testEmail(): void {
-		$this->assertTrue(Validation::email('roan@buysse.be'));
+		$this->assertTrue(Validation::email('roan@buysse.io'));
 		$this->assertFalse(Validation::email('not-an-email'));
 	}
 
