@@ -743,3 +743,15 @@ msgstr "Clair"
 
 msgid "Dark"
 msgstr "Sombre"
+
+msgid "Export"
+msgstr "Exporter"
+
+msgid "Download catalogue data"
+msgstr "Télécharger les données du catalogue"
+
+msgid "Archived records are not included. Admin exports include hidden fields."
+msgstr "Les fiches archivées ne sont pas incluses. Les exports administrateur contiennent les champs masqués."
+
+msgid "Dataset"
+msgstr "Jeu de données"

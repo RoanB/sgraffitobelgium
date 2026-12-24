@@ -743,3 +743,15 @@ msgstr ""
 
 msgid "Dark"
 msgstr ""
+
+msgid "Export"
+msgstr ""
+
+msgid "Download catalogue data"
+msgstr ""
+
+msgid "Archived records are not included. Admin exports include hidden fields."
+msgstr ""
+
+msgid "Dataset"
+msgstr ""

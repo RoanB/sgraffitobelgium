@@ -743,3 +743,15 @@ msgstr "Licht"
 
 msgid "Dark"
 msgstr "Donker"
+
+msgid "Export"
+msgstr "Exporteren"
+
+msgid "Download catalogue data"
+msgstr "Catalogusgegevens downloaden"
+
+msgid "Archived records are not included. Admin exports include hidden fields."
+msgstr "Gearchiveerde records zijn niet inbegrepen. Beheerexports bevatten verborgen velden."
+
+msgid "Dataset"
+msgstr "Dataset"

@@ -1,0 +1,51 @@
+{% extends '_default/layout.base.twig' %}
+{% import '_default/macro.tabler.twig' as tabler %}
+
+{% block header_title %}{% trans "Export" %}{% endblock header_title %}
+
+{% block header_breadcrumb %}
+	<li class="breadcrumb-item active" aria-current="page"><a href="#">{% trans "Export" %}</a></li>
+{% endblock header_breadcrumb %}
+
+{% block content %}
+	<div class="row row-cards">
+		<div class="col-12">
+			<div class="card">
+				<div class="card-header">
+					<h3 class="card-title">{% trans "Download catalogue data" %}</h3>
+				</div>
+				<div class="card-body">
+					<p class="text-secondary mb-3">
+						{% trans "Archived records are not included. Admin exports include hidden fields." %}
+					</p>
+					<div class="table-responsive">
+						<table class="table card-table table-vcenter">
+							<thead>
+							<tr>
+								<th>{% trans "Dataset" %}</th>
+								{% for format_key, format_label in formats %}
+									<th>{{ format_label }}</th>
+								{% endfor %}
+							</tr>
+							</thead>
+							<tbody>
+							{% for dataset_key, dataset_label in datasets %}
+								<tr>
+									<td><strong>{{ dataset_label }}</strong></td>
+									{% for format_key, format_label in formats %}
+										<td>
+											<a class="btn btn-sm btn-outline-primary" href="/export?dataset={{ dataset_key }}&amp;format={{ format_key }}">
+												{{ tabler.icon('download', 'me-1') }}{{ format_label }}
+											</a>
+										</td>
+									{% endfor %}
+								</tr>
+							{% endfor %}
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+{% endblock %}
