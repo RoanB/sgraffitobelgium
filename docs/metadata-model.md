@@ -67,6 +67,7 @@ erDiagram
 	}
 
 	OBJECT_TEXT {
+		int id PK
 		string classname
 		int object_id
 		int language_id FK
@@ -85,7 +86,8 @@ erDiagram
 	}
 
 	PICTURE {
-		int file_id PK
+		int id PK
+		int file_id FK
 		int width
 		int height
 		int crop_width
@@ -159,7 +161,8 @@ erDiagram
 
 	LANGUAGE {
 		int id PK
-		string code
+		string name
+		string name_short
 	}
 
 	SGRAFFITO }o--o{ BUILDING : "sgraffito_building"
