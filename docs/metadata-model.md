@@ -103,7 +103,7 @@ erDiagram
 		int picture_id FK
 	}
 
-	STYLE {
+	"STYLE" {
 		int id PK
 		string identifier
 	}
@@ -167,7 +167,7 @@ erDiagram
 
 	SGRAFFITO }o--o{ BUILDING : "sgraffito_building"
 	SGRAFFITO }o--o{ ACTOR : "sgraffito_actor"
-	SGRAFFITO }o--|| STYLE : "style"
+	SGRAFFITO }o--|| "STYLE" : "style"
 	SGRAFFITO }o--|| THEME : "theme"
 	SGRAFFITO }o--|| APPLICATION_METHOD : "application method"
 	SGRAFFITO }o--|| SGRAFFITO_PLACEMENT : "placement"
@@ -179,7 +179,7 @@ erDiagram
 	BUILDING ||--o| FILE : "main picture"
 	ACTOR }o--|| ACTOR_ROLE : "role"
 	ACTOR }o--|| ACTOR_FUNCTIONALITY : "functionality"
-	ACTOR }o--|| STYLE : "style"
+	ACTOR }o--|| "STYLE" : "style"
 	ACTOR ||--o| FILE : "main picture"
 	FILE ||--o| PICTURE : "resize metadata"
 	OBJECT_PICTURE }o--|| FILE : "gallery picture"
