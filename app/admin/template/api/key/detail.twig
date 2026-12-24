@@ -1,0 +1,66 @@
+{% import '_default/macro.tabler.twig' as tabler %}
+{% extends '_default/layout.base.twig' %}
+
+{% block header_title %}{% trans "Edit API key" %}{% endblock header_title %}
+
+{% block header_breadcrumb %}
+	<li class="breadcrumb-item"><a href="/api/key">{% trans "API keys" %}</a></li>
+	<li class="breadcrumb-item active" aria-current="page"><a href="#">{{ api_key.name }}</a></li>
+{% endblock header_breadcrumb %}
+
+{% block content %}
+	{% if env.sticky_session.message == 'created' %}
+		{{ tabler.alert('success', 'The API key has been created successfully.'|trans, '', true) }}
+	{% elseif env.sticky_session.message == 'saved' %}
+		{{ tabler.alert('success', 'The API key has been saved successfully.'|trans, '', true) }}
+	{% elseif env.sticky_session.message == 'regenerated' %}
+		{{ tabler.alert('success', 'The API key has been regenerated.'|trans, '', true) }}
+	{% endif %}
+
+	{% if env.sticky_session.api_key_secret is defined and env.sticky_session.api_key_secret is not empty %}
+		<div class="alert alert-warning" role="alert">
+			<div class="alert-icon">
+				<i class="ti ti-alert-triangle warning"></i>
+			</div>
+			<div>
+				<h4 class="alert-heading">{% trans "Copy this API key now" %}</h4>
+				<div class="alert-description">{% trans "This key is shown only once and cannot be retrieved later." %}</div>
+				<input type="text" class="form-control font-monospace mt-2" readonly value="{{ env.sticky_session.api_key_secret }}" onclick="this.select();" />
+			</div>
+		</div>
+	{% endif %}
+
+	{% if errors is defined and errors|length > 0 %}
+		{{ tabler.alert('danger', 'Please correct the fields marked in red.'|trans, '', true) }}
+	{% endif %}
+
+	<div class="row">
+		<div class="col-12">
+			<form method="post" action="/api/key/detail?id={{ api_key.id }}">
+				<div class="card">
+					<div class="card-header">
+						<h3 class="card-title">{% trans "API key" %}</h3>
+					</div>
+					<div class="card-body">
+						<div class="mb-3 row">
+							<label class="col-3 col-form-label">{% trans "Key prefix" %}</label>
+							<div class="col">
+								<input type="text" class="form-control" value="{{ api_key.get_masked_key() }}" disabled />
+							</div>
+						</div>
+						{% include 'api/key/_fields.twig' %}
+					</div>
+					<div class="card-footer d-flex align-items-center">
+						<button type="submit" form="regenerate-api-key-form" class="btn btn-outline-secondary me-auto">{% trans "Regenerate key" %}</button>
+						<div class="ms-auto text-end">
+							<a href="/api/key" class="btn btn-link">{% trans "Cancel" %}</a>
+							<button type="submit" class="btn btn-primary">{% trans "Save" %}</button>
+						</div>
+					</div>
+				</div>
+			</form>
+
+			<form id="regenerate-api-key-form" method="post" action="/api/key/detail?id={{ api_key.id }}&amp;action=regenerate" class="d-none"></form>
+		</div>
+	</div>
+{% endblock %}

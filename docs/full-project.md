@@ -111,11 +111,16 @@ module namespace mapping.
 | `/admin/building/type` | `Building_Type` CRUD | Manage building types and Tabler icons |
 | `/admin/province` | `Province` CRUD | Manage provinces and translations |
 | `/admin/user` | `User` CRUD | Administrator-only user management |
+| `/admin/api/key` | `Api\Key` CRUD | Administrator-only management of API keys for `/api` |
 | `/admin/picture/upload` | `Picture\Upload` | Upload an expiring picture file and return JSON |
 | `/admin/picture/attach` | `Picture\Attach` | Attach a gallery picture to sgraffito, building or actor |
 | `/admin/picture/remove` | `Picture\Remove` | Remove a gallery link without deleting the file |
 | `/admin/picture/show` | `Picture\Show` | Serve a picture derivative in the admin |
 | `/admin/export` | `Export` | Download CSV, XLS, GeoJSON and JSON-LD exports |
+
+The main admin menu groups catalogue sections, then **General objects**,
+then **Technical** as the always-last item. **Technical** contains **Export**
+for all administrators and **API keys** for administrators only.
 
 List modules use the Skeleton pager with sticky filters, typed filters from
 `List_Filter`, sorting, and free-text search. Delete modules only accept POST
@@ -158,11 +163,12 @@ generated specification at `/api/openapi.json`.
 
 JSON-LD accepts datasets `all` (default), `sgraffito`, `building` and `actor`.
 GeoJSON accepts `all` (default), `sgraffito` and `building`; actor GeoJSON
-returns 400. Public visibility rules apply. API keys are configured in application config under
-`api_keys` as key => `name` and `description`; when no keys are configured the
-starter API stays open, and when keys exist the `X-Api-Key` header or
-`api_key` query parameter is required. Details are in
-`docs/export-and-api.md`.
+returns 400. Public visibility rules apply. API keys are managed in the admin
+interface at `/admin/api/key` with a name and description per client
+application. Only a SHA-256 hash and a short prefix are stored; the generated
+secret is shown once. When no active keys exist the starter API stays open,
+and when keys exist the `X-Api-Key` header or `api_key` query parameter is
+required. Details are in `docs/export-and-api.md`.
 
 ## 4. Database schema
 
@@ -230,6 +236,9 @@ are created by their Composer packages' migrations.
   `password` (hashed), `firstname`, `lastname`, `zipcode`, `city`,
   `admin` boolean, timestamps, `archived`, `reset_token` (hashed),
   `reset_expires`.
+- **`api_key`**: admin-managed API client keys (`id`, `name`, `description`,
+  `key_hash` unique SHA-256 hash, `key_prefix`, timestamps and `archived`).
+  The full secret is never stored.
 - **`language`**: interface and object text languages (`en`, `nl`, `fr`).
 - **`object_text`**: translated text per `classname`, `object_id`,
   `language_id`, `label`, `content`, timestamps. Unique per class, label and
@@ -267,6 +276,7 @@ All catalogue models use Skeleton object traits (`Model`, `Get`, `Save`,
 | `Actor_Role`, `Actor_Functionality`, `Style`, `Theme`, `Sgraffito_Condition`, `Sgraffito_Placement`, `Application_Method` | matching directories | Translated lookup tables |
 | `Province`, `Country`, `Language` | matching files | Location and language lookups; `Language::get_default()` reads the configured default |
 | `User` | `User.php` | Password hashing and verification, API/console creation helper, password reset tokens and mail, email lookup |
+| `Api_Key` | `Api/Key.php` | Admin-managed API keys: secret generation, SHA-256 hashing, active key lookup and validation |
 | `Sgraffito\Building`, `Sgraffito\Actor` | helper classes | Link-table relations where applicable |
 
 ## 6. Shared helpers (`lib/base`)
@@ -362,8 +372,10 @@ All catalogue models use Skeleton object traits (`Model`, `Get`, `Save`,
   pauses one second per request; `--overwrite` recalculates.
 - **List UX:** all admin list tables use pager sorting, sticky search/filter
   state, `List_Filter` typed controls, select2 dropdowns and the archive
-  delete confirmation modal. Hidden fields stay in the admin visible to
-  logged-in users; only public output strips them.
+  delete confirmation modal. Hidden fields stay visible in the admin editing
+  screens to logged-in users. Exports are downloads and always apply the
+  public visibility rules, so hidden notes, descriptions, addresses,
+  coordinates and hidden-address buildings are never included.
 - **Assets and UI:** Tabler and Bootstrap assets in `app/admin/media`,
   `base.js` version query is bumped in `app/admin/template/_default/layout.base.twig`
   when browser cache must refresh. Theme light/dark preference is stored in
@@ -463,10 +475,10 @@ php util/bin/skeleton migrate:up
   next to them.
 - `config/environment.php` credentials are not reproduced anywhere in this
   repository's documentation or tests. Keep any new secret (mail credentials,
-  API keys, Sentry DSN) in environment config or hosting secrets, never in
-  docs, templates, migration seed data or git. API client keys are configured
-  under `api_keys` with a `name` and `description`; the key value is the array
-  key or a `key` field.
+  Sentry DSN) in environment config or hosting secrets, never in docs,
+  templates, migration seed data or git. API client keys are managed in the
+  admin interface at `/admin/api/key`; only their SHA-256 hash and display
+  prefix are stored in `api_key`, and the full secret is shown once.
 - `store/` and `tmp/` are runtime directories and must not be committed or
   synced from a developer machine. `app/front/media/doc/robots.txt` is
   git-ignored and deployment-specific.
@@ -559,9 +571,11 @@ node --check app/front/media/javascript/<file>.js
   Presentation validator accepts the root collection and manifests.
 - Admin export downloads and the OpenAPI endpoints are documented in
   `docs/export-and-api.md`. `Catalogue_Export` was checked for CSV, XLS,
-  JSON-LD and GeoJSON output; `/api`, `/api/openapi.json`,
-  `/api/export/jsonld` and `/api/export/geojson` were checked live, including
-  API key rejection and acceptance when a temporary key was configured.
+  JSON-LD and GeoJSON output, including omission of hidden notes,
+  descriptions, addresses and coordinates in admin and API exports;
+  `/api`, `/api/openapi.json`, `/api/export/jsonld` and
+  `/api/export/geojson` were checked live, including API key rejection and
+  acceptance with a temporary admin-managed key.
 
 ## 17. Deployment
 
@@ -611,8 +625,8 @@ The local webroot `.htaccess` sends everything except `documentation/` to
   need an alternative transport.
 - **API starter:** the OpenAPI application currently exposes only JSON-LD and
   GeoJSON exports. OAI-PMH, per-resource endpoints and further API formats are
-  not implemented yet. The starter API remains open while no API keys are
-  configured.
+  not implemented yet. The starter API remains open while no active API keys
+  are configured in the admin interface.
 
 ## 19. Documentation index
 

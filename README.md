@@ -37,8 +37,8 @@ a public read-only front application with search, detail pages and a map.
   [docs/iiif-app.md](docs/iiif-app.md).
 - Admin export module under `/admin/export` for CSV, Excel (XLS), GeoJSON and
   JSON-LD downloads. See [docs/export-and-api.md](docs/export-and-api.md).
-- Public OpenAPI 3 application under `/api` with Swagger UI, optional API keys
-  and starter JSON-LD and GeoJSON export endpoints. See
+- Public OpenAPI 3 application under `/api` with Swagger UI, admin-managed
+  API keys and starter JSON-LD and GeoJSON export endpoints. See
   [docs/export-and-api.md](docs/export-and-api.md).
 
 ## Requirements
@@ -212,6 +212,8 @@ migrations and clear `tmp/twig/*` after template changes. See
   validators.
 - [docs/export-and-api.md](docs/export-and-api.md): admin export module,
   OpenAPI application and API keys.
+- [docs/metadata-model.md](docs/metadata-model.md): visual object model,
+  publication routes and standards mapping.
 - [DEPLOY.md](DEPLOY.md): deployment guide.
 
 No credentials or secret values are stored in documentation. Local database

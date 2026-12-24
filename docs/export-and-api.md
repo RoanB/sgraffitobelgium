@@ -9,7 +9,12 @@ This document describes two additions:
 
 `Catalogue_Export` in `lib/base/Catalogue/Export.php` builds all exports and
 is shared by the admin module and the API endpoints. It never exports
-archived records (`archived IS NULL` only).
+archived records (`archived IS NULL` only). Every export, including admin
+downloads, applies the same public visibility rules as the public front and
+IIIF: hidden notes and descriptions are blank, hidden building addresses and
+their coordinates are blank, hidden-address buildings are omitted from
+sgraffito links, and answers that would reveal hidden content are never
+exported.
 
 Supported datasets:
 
@@ -26,10 +31,10 @@ Supported formats:
 - `jsonld`
 - `geojson` for buildings and sgraffiti, not actors
 
-Admin exports include hidden fields such as hidden addresses and notes.
-Public exports used by the API apply the same visibility rules as the public
-front and IIIF: hidden addresses, coordinates, descriptions, notes and hidden
-buildings attached to a sgraffito are omitted.
+The visibility flags `notes_visible`, `description_visible` and
+`address_visible` are respected in CSV, XLS, JSON-LD, GeoJSON, admin
+downloads and API responses. Content is included only when its flag allows
+sharing it.
 
 ### Tabular data
 
@@ -58,16 +63,19 @@ rows as CSV/XLS, with flat field names.
 
 GeoJSON is a `FeatureCollection`. Building features use the building
 coordinates. Sgraffito features use the coordinates of the first linked
-building with coordinates. Public exports skip buildings whose address is not
+building with coordinates. All exports skip buildings whose address is not
 public and coordinate-less records. GeoJSON is not available for the actor
 dataset.
 
 ## Admin export module
 
 The admin page is available at `/admin/export` and has an **Export** entry in
-the main admin menu. It shows a table of datasets with download buttons for
-CSV, Excel (XLS), GeoJSON and JSON-LD. GeoJSON is shown as not available for
-actors.
+the **Technical** dropdown. The Technical dropdown is always the last item in
+the admin main menu; it also contains **API keys** for administrators. The
+page shows a table of datasets with download buttons for CSV, Excel (XLS),
+GeoJSON and JSON-LD. GeoJSON is shown as not available for actors. Admin
+downloads apply public visibility rules and do not include hidden notes,
+descriptions, addresses, coordinates or hidden-address buildings.
 
 Downloads use the same route with `dataset` and `format` query parameters, for
 example:
@@ -80,7 +88,8 @@ example:
 ```
 
 The module requires the normal admin login. Responses are sent as file
-attachments with appropriate Content-Type headers.
+attachments with appropriate Content-Type headers. Hidden content is never
+included, even when the download is requested by an administrator.
 
 ## OpenAPI application
 
@@ -109,29 +118,33 @@ curl 'https://sgraffitobelgium.buysse.io/api/export/geojson?dataset=building'
 ```
 
 JSON-LD is served as `application/ld+json` and GeoJSON as
-`application/geo+json`. The endpoints use the public visibility rules.
+`application/geo+json`. Both endpoints use the same public visibility rules
+as admin exports, including the notes, description and address flags.
 
 ### API keys
 
-API keys are configured per client application in the application config
-(`app/api/config/environment.php`, or the root git-ignored
-`config/environment.php`). Each key has a name and description:
+API keys are managed in the admin interface at `/admin/api/key`. The
+**API keys** entry is in the **Technical** dropdown and is visible to
+administrators only. Each key belongs to one client application and has a
+name, an optional description, a short display prefix and a generated secret.
 
-```php
-'api_keys' => [
-    'the-client-secret-key' => [
-        'name' => 'Example application',
-        'description' => 'What this client uses the API for',
-    ],
-],
-```
+Create a key with **Add API key**. The full secret is shown once immediately
+after creation or regeneration, with a selectable read-only field. Only its
+SHA-256 hash and a short prefix are stored in the `api_key` table, so a lost
+secret must be regenerated; the previous secret stops working immediately.
+Keys can be edited, regenerated or archived from the detail page. Archived
+keys are excluded from authentication.
 
-A list form with `key`, `name` and `description` fields is also accepted.
 Clients pass the key in the `X-Api-Key` header or as the `api_key` query
-parameter. When no keys are configured the starter API remains open; once at
-least one key is configured, a matching key is required and invalid requests
-receive HTTP 401 with an `Unauthorized` response. The key value and metadata
-are never committed in this repository.
+parameter. When no active keys exist the starter API remains open; once at
+least one key exists, a matching key is required and missing or invalid
+requests receive HTTP 401 with an `Unauthorized` response. The key value is
+never stored in plaintext, committed in this repository or reproduced in
+documentation.
+
+The admin key pages require an administrator login and all POST requests use
+the normal admin CSRF token. The migration `20261224_140000_api_keys.php`
+creates the `api_key` table.
 
 The OpenAPI specification includes the `api_key` security scheme on both
 export paths and documents the optional `dataset` parameter and the 200, 400
@@ -157,5 +170,12 @@ php util/bin/lint-templates
 curl https://sgraffitobelgium.buysse.io/api/openapi.json
 curl https://sgraffitobelgium.buysse.io/api/export/jsonld
 curl https://sgraffitobelgium.buysse.io/api/export/geojson
-curl -H 'X-Api-Key: <configured-key>' https://sgraffitobelgium.buysse.io/api/export/jsonld
+curl -H 'X-Api-Key: <admin-generated-key>' https://sgraffitobelgium.buysse.io/api/export/jsonld
 ```
+
+API keys were checked by creating a temporary key in the admin-managed
+`api_key` table, confirming the API rejected missing and invalid keys with
+401 and accepted the key through both `X-Api-Key` and `api_key`, then
+archiving the temporary key. Export visibility was checked across CSV, XLS,
+JSON-LD, GeoJSON, admin downloads and API responses so hidden notes,
+descriptions, addresses and coordinates are omitted.

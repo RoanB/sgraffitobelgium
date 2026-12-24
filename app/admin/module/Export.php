@@ -3,8 +3,8 @@
  * Administrative export module
  *
  * Exports non-archived catalogue records as CSV, XLS, JSON-LD or GeoJSON.
- * Admin exports include hidden fields because they are only available behind
- * the admin login.
+ * Every export applies the public visibility rules, so hidden notes,
+ * descriptions and addresses are never included, even behind the admin login.
  *
  * @author Roan Buysse <roan@buysse.io>
  */
@@ -51,7 +51,7 @@ class Export extends Module {
 			}
 
 			try {
-				$result = \Catalogue_Export::export($dataset, $format, false);
+				$result = \Catalogue_Export::export($dataset, $format);
 			} catch (\Exception $e) {
 				\Util::log_request('Export failed: ' . $dataset . '/' . $format . ': ' . $e->getMessage());
 				http_response_code(500);

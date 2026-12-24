@@ -16,38 +16,38 @@
 				</div>
 				<div class="card-body">
 					<p class="text-secondary mb-3">
-						{% trans "Archived records are not included. Admin exports include hidden fields." %}
+						{% trans "Archived records and hidden content are not included." %}
 					</p>
-					<div class="table-responsive">
-						<table class="table card-table table-vcenter">
-							<thead>
+				</div>
+				<div class="table-responsive">
+					<table class="table card-table table-vcenter text-nowrap datatable table-striped table-hover">
+						<thead>
+						<tr>
+							<th>{% trans "Dataset" %}</th>
+							{% for format_key, format_label in formats %}
+								<th>{{ format_label }}</th>
+							{% endfor %}
+						</tr>
+						</thead>
+						<tbody>
+						{% for dataset_key, dataset_label in datasets %}
 							<tr>
-								<th>{% trans "Dataset" %}</th>
+								<td><strong>{{ dataset_label }}</strong></td>
 								{% for format_key, format_label in formats %}
-									<th>{{ format_label }}</th>
+									<td>
+										{% if format_key == 'geojson' and dataset_key == 'actor' %}
+											<span class="text-secondary">{% trans "Not available" %}</span>
+										{% else %}
+											<a class="btn btn-sm btn-primary" href="/export?dataset={{ dataset_key }}&amp;format={{ format_key }}">
+												{{ tabler.icon('download', 'me-1') }}{{ format_label }}
+											</a>
+										{% endif %}
+									</td>
 								{% endfor %}
 							</tr>
-							</thead>
-							<tbody>
-							{% for dataset_key, dataset_label in datasets %}
-								<tr>
-									<td><strong>{{ dataset_label }}</strong></td>
-									{% for format_key, format_label in formats %}
-										<td>
-											{% if format_key == 'geojson' and dataset_key == 'actor' %}
-												<span class="text-secondary">{% trans "Not available" %}</span>
-											{% else %}
-												<a class="btn btn-sm btn-outline-primary" href="/export?dataset={{ dataset_key }}&amp;format={{ format_key }}">
-													{{ tabler.icon('download', 'me-1') }}{{ format_label }}
-												</a>
-											{% endif %}
-										</td>
-									{% endfor %}
-								</tr>
-							{% endfor %}
-							</tbody>
-						</table>
-					</div>
+						{% endfor %}
+						</tbody>
+					</table>
 				</div>
 			</div>
 		</div>

@@ -16,16 +16,6 @@ return [
 		'email' => 'roan@buysse.io',
 	],
 
-	// API keys are configured per client application. The array key is the
-	// secret key; the value carries the application name and description:
-	//
-	// 'api_keys' => [
-	//     'the-secret-key' => [
-	//         'name' => 'Example application',
-	//         'description' => 'What this application uses the API for',
-	//     ],
-	// ],
-	//
-	// The keys can be added here or in the git-ignored root
-	// config/environment.php. Keep real key values out of git.
+	// API keys are managed in the admin interface at /admin/api/key. Each key
+	// has a name, description and generated secret; only its hash is stored.
 ];

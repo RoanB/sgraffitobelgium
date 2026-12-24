@@ -16,13 +16,4 @@ return [
 
 	'database' => 'mysqli://user:password@host/databasename',
 
-	// Optional API client keys for the /api application. The array key is the
-	// secret key; each value has a name and description:
-	//
-	// 'api_keys' => [
-	//     'the-secret-key' => [
-	//         'name' => 'Example application',
-	//         'description' => 'What this application uses the API for',
-	//     ],
-	// ],
 ];

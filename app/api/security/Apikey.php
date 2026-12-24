@@ -5,15 +5,10 @@ declare(strict_types=1);
 /**
  * API key security scheme
  *
- * Reads the configured keys from the application config. Keys are configured
- * with a name and description per client application:
- *
- * 'api_keys' => [
- *     'secret-key' => [
- *         'name' => 'Client application',
- *         'description' => 'Purpose of this integration',
- *     ],
- * ]
+ * API keys are managed in the admin interface at /admin/api/key. Each key is
+ * stored as a SHA-256 hash with a name, description and short display prefix.
+ * Every client application gets its own key so access can be revoked
+ * independently.
  *
  * @author Roan Buysse <roan@buysse.io>
  */
@@ -53,28 +48,22 @@ class Apikey extends \Skeleton\Application\Api\Security\Http {
 			'type' => 'apiKey',
 			'in' => 'header',
 			'name' => 'X-Api-Key',
-			'description' => 'API key configured per client application with name and description.',
+			'description' => 'API key managed in the admin interface for a client application.',
 		];
 	}
 
 	/**
 	 * Validate the API key
 	 *
-	 * When no keys are configured the starter API remains open. Once keys are
-	 * configured, a matching X-Api-Key header or api_key query parameter is
-	 * required.
+	 * When no active keys exist in the admin interface the starter API remains
+	 * open. Once at least one key exists, a matching X-Api-Key header or
+	 * api_key query parameter is required.
 	 *
 	 * @access public
 	 * @throws \App\Api\Exception\Unauthorized
 	 */
 	public function handle() {
-		$config = \Skeleton\Core\Application::get()->config;
-		$keys = [];
-		if (isset($config->api_keys) === true && is_array($config->api_keys) === true) {
-			$keys = $config->api_keys;
-		}
-
-		if (count($keys) === 0) {
+		if (\Api_Key::has_active_keys() === false) {
 			return;
 		}
 
@@ -83,21 +72,8 @@ class Apikey extends \Skeleton\Application\Api\Security\Http {
 			throw new \App\Api\Exception\Unauthorized('Missing API key');
 		}
 
-		foreach ($keys as $key => $metadata) {
-			$value = null;
-			if (is_int($key) === true && is_array($metadata) === true && isset($metadata['key']) === true) {
-				$value = (string) $metadata['key'];
-			} elseif (is_string($key) === true) {
-				$value = $key;
-			}
-
-			if ($value === null || $value === '') {
-				continue;
-			}
-
-			if (hash_equals($value, $provided) === true) {
-				return;
-			}
+		if (\Api_Key::is_valid_key($provided) === true) {
+			return;
 		}
 
 		throw new \App\Api\Exception\Unauthorized('Invalid API key');

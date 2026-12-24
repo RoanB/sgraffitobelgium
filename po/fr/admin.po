@@ -758,3 +758,57 @@ msgstr "Jeu de données"
 
 msgid "Not available"
 msgstr "Non disponible"
+
+msgid "API keys"
+msgstr "Clés API"
+
+msgid "API key"
+msgstr "Clé API"
+
+msgid "Add API key"
+msgstr "Ajouter une clé API"
+
+msgid "Create API key"
+msgstr "Créer une clé API"
+
+msgid "New API key"
+msgstr "Nouvelle clé API"
+
+msgid "Edit API key"
+msgstr "Modifier la clé API"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Key prefix"
+msgstr "Préfixe de clé"
+
+msgid "The API remains open until the first API key is created."
+msgstr "L'API reste ouverte jusqu'à la création de la première clé API."
+
+msgid "No API keys configured yet."
+msgstr "Aucune clé API configurée pour le moment."
+
+msgid "The API key has been created successfully."
+msgstr "La clé API a été créée."
+
+msgid "The API key has been saved successfully."
+msgstr "La clé API a été enregistrée."
+
+msgid "The API key has been regenerated."
+msgstr "La clé API a été régénérée."
+
+msgid "Copy this API key now"
+msgstr "Copiez cette clé API maintenant"
+
+msgid "This key is shown only once and cannot be retrieved later."
+msgstr "Cette clé n'est affichée qu'une seule fois et ne pourra plus être récupérée."
+
+msgid "Regenerate key"
+msgstr "Régénérer la clé"
+
+msgid "Technical"
+msgstr "Technique"
+
+msgid "Archived records and hidden content are not included."
+msgstr "Les fiches archivées et le contenu masqué ne sont pas inclus."

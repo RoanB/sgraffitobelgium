@@ -92,12 +92,27 @@
 			</div>
 		</div>
 	</li>
-	<li class="nav-item">
-		<a class="nav-link" href="/export">
-			<span class="nav-link-title">
-				{{ tabler.icon('download') }}
-				{% trans "Export" %}
+	<li class="nav-item dropdown">
+		<a class="nav-link dropdown-toggle" href="#navbar-technical" data-bs-toggle="dropdown" data-bs-auto-close="outside" role="button" aria-expanded="false">
+			<span class="nav-link-title">{{ tabler.icon('settings') }}
+				{% trans "Technical" %}
 			</span>
 		</a>
+		<div class="dropdown-menu">
+			<div class="dropdown-menu-columns">
+				<div class="dropdown-menu-column">
+					{% if user.admin %}
+						<a class="dropdown-item" href="/api/key">
+							{{ tabler.icon('key') }}
+							{% trans "API keys" %}
+						</a>
+					{% endif %}
+					<a class="dropdown-item" href="/export">
+						{{ tabler.icon('download') }}
+						{% trans "Export" %}
+					</a>
+				</div>
+			</div>
+		</div>
 	</li>
 </ul>

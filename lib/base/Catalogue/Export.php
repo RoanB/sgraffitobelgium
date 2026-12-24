@@ -4,8 +4,10 @@
  *
  * Exports the non-archived catalogue records as CSV, XLS, JSON-LD and
  * GeoJSON. Used by the admin export module and the public OpenAPI export
- * endpoint. Admin exports include hidden fields; public exports apply the
- * same visibility rules as the public front.
+ * endpoint. Every export applies the same visibility rules as the public
+ * front: hidden notes, descriptions, building addresses, coordinates and
+ * hidden-address buildings are never included, regardless of who downloads
+ * the export.
  *
  * @author Roan Buysse <roan@buysse.io>
  */
@@ -47,10 +49,9 @@ class Catalogue_Export {
 	 * @access public
 	 * @param string $dataset Dataset name or all for JSON-LD/GeoJSON
 	 * @param string $format Output format
-	 * @param bool $public_only Apply public visibility rules
 	 * @return array{ content_type: string, filename: string, content: string } $result
 	 */
-	public static function export(string $dataset, string $format, bool $public_only = false): array {
+	public static function export(string $dataset, string $format): array {
 		$dataset = strtolower(trim($dataset));
 		$format = strtolower(trim($format));
 
@@ -72,28 +73,28 @@ class Catalogue_Export {
 
 		switch ($format) {
 			case 'csv':
-				$data = self::rows($dataset, $public_only);
+				$data = self::rows($dataset);
 				return [
 					'content_type' => 'text/csv; charset=utf-8',
 					'filename' => 'sgraffito-belgium-' . $dataset . '.csv',
 					'content' => self::to_csv($data['headers'], $data['rows']),
 				];
 			case 'xls':
-				$data = self::rows($dataset, $public_only);
+				$data = self::rows($dataset);
 				return [
 					'content_type' => 'application/vnd.ms-excel',
 					'filename' => 'sgraffito-belgium-' . $dataset . '.xls',
 					'content' => self::to_xls($dataset, $data['headers'], $data['rows']),
 				];
 			case 'jsonld':
-				$data = self::jsonld($dataset, $public_only);
+				$data = self::jsonld($dataset);
 				return [
 					'content_type' => 'application/ld+json; charset=utf-8',
 					'filename' => 'sgraffito-belgium-' . $dataset . '.jsonld',
 					'content' => (string) json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT),
 				];
 			case 'geojson':
-				$data = self::geojson($dataset, $public_only);
+				$data = self::geojson($dataset);
 				return [
 					'content_type' => 'application/geo+json; charset=utf-8',
 					'filename' => 'sgraffito-belgium-' . $dataset . '.geojson',
@@ -109,22 +110,21 @@ class Catalogue_Export {
 	 *
 	 * @access public
 	 * @param string $dataset sgraffito, building or actor
-	 * @param bool $public_only Apply public visibility rules
 	 * @return array{ headers: array, rows: array } $data
 	 */
-	public static function rows(string $dataset, bool $public_only = false): array {
+	public static function rows(string $dataset): array {
 		if (isset(self::datasets()[$dataset]) === false) {
 			throw new \InvalidArgumentException('Unsupported export dataset: ' . $dataset);
 		}
 
 		if ($dataset === 'sgraffito') {
-			return self::sgraffito_rows($public_only);
+			return self::sgraffito_rows();
 		}
 		if ($dataset === 'building') {
-			return self::building_rows($public_only);
+			return self::building_rows();
 		}
 
-		return self::actor_rows($public_only);
+		return self::actor_rows();
 	}
 
 	/**
@@ -132,10 +132,9 @@ class Catalogue_Export {
 	 *
 	 * @access public
 	 * @param string $dataset Dataset name or all
-	 * @param bool $public_only Apply public visibility rules
 	 * @return array $document
 	 */
-	public static function jsonld(string $dataset, bool $public_only = false): array {
+	public static function jsonld(string $dataset): array {
 		$datasets = $dataset === 'all' ? array_keys(self::datasets()) : [ $dataset ];
 		$graph = [];
 
@@ -144,7 +143,7 @@ class Catalogue_Export {
 				throw new \InvalidArgumentException('Unsupported export dataset: ' . $current_dataset);
 			}
 
-			$data = self::rows($current_dataset, $public_only);
+			$data = self::rows($current_dataset);
 			foreach ($data['rows'] as $row) {
 				$link = (string) ($row['url'] ?? '');
 				$resource = [
@@ -174,10 +173,9 @@ class Catalogue_Export {
 	 *
 	 * @access public
 	 * @param string $dataset Dataset name or all
-	 * @param bool $public_only Apply public visibility rules
 	 * @return array $document
 	 */
-	public static function geojson(string $dataset, bool $public_only = false): array {
+	public static function geojson(string $dataset): array {
 		if ($dataset === 'actor') {
 			throw new \InvalidArgumentException('GeoJSON export is not available for actors');
 		}
@@ -190,9 +188,9 @@ class Catalogue_Export {
 				throw new \InvalidArgumentException('Unsupported export dataset: ' . $current_dataset);
 			}
 
-			$data = self::rows($current_dataset, $public_only);
+			$data = self::rows($current_dataset);
 			foreach ($data['rows'] as $row) {
-				$coordinates = self::coordinates_for_row($current_dataset, $row, $public_only);
+				$coordinates = self::coordinates_for_row($current_dataset, $row);
 				if ($coordinates === null) {
 					continue;
 				}
@@ -219,10 +217,9 @@ class Catalogue_Export {
 	 * Build sgraffito rows
 	 *
 	 * @access private
-	 * @param bool $public_only Apply public visibility rules
 	 * @return array{ headers: array, rows: array } $data
 	 */
-	private static function sgraffito_rows(bool $public_only): array {
+	private static function sgraffito_rows(): array {
 		$headers = [
 			'id', 'name', 'url', 'figurative_decorative', 'style', 'theme',
 			'application_method', 'placement', 'condition', 'picture_id',
@@ -246,11 +243,11 @@ class Catalogue_Export {
 			$building_ids = [];
 			$buildings = [];
 			foreach ($sgraffito->get_buildings() as $building) {
-				if ($public_only === true && (int) $building->address_visible !== 1) {
+				if (self::address_visible($building) === false) {
 					continue;
 				}
 				$building_ids[] = (int) $building->id;
-				$buildings[] = $public_only === true ? \Public_View::building_name($building) : $building->get_display_name();
+				$buildings[] = \Public_View::building_name($building);
 			}
 
 			$actor_ids = [];
@@ -275,12 +272,12 @@ class Catalogue_Export {
 				'buildings' => implode('; ', $buildings),
 				'actor_ids' => implode(', ', $actor_ids),
 				'actors' => implode('; ', $actors),
-				'description_en' => ($public_only === false || $description_visible === true) ? ($description['en'] ?? '') : '',
-				'description_nl' => ($public_only === false || $description_visible === true) ? ($description['nl'] ?? '') : '',
-				'description_fr' => ($public_only === false || $description_visible === true) ? ($description['fr'] ?? '') : '',
-				'notes_en' => ($public_only === false || $notes_visible === true) ? ($notes['en'] ?? '') : '',
-				'notes_nl' => ($public_only === false || $notes_visible === true) ? ($notes['nl'] ?? '') : '',
-				'notes_fr' => ($public_only === false || $notes_visible === true) ? ($notes['fr'] ?? '') : '',
+				'description_en' => $description_visible === true ? ($description['en'] ?? '') : '',
+				'description_nl' => $description_visible === true ? ($description['nl'] ?? '') : '',
+				'description_fr' => $description_visible === true ? ($description['fr'] ?? '') : '',
+				'notes_en' => $notes_visible === true ? ($notes['en'] ?? '') : '',
+				'notes_nl' => $notes_visible === true ? ($notes['nl'] ?? '') : '',
+				'notes_fr' => $notes_visible === true ? ($notes['fr'] ?? '') : '',
 				'description_visible' => $description_visible ? 1 : 0,
 				'notes_visible' => $notes_visible ? 1 : 0,
 				'created' => (string) $sgraffito->created,
@@ -295,10 +292,9 @@ class Catalogue_Export {
 	 * Build building rows
 	 *
 	 * @access private
-	 * @param bool $public_only Apply public visibility rules
 	 * @return array{ headers: array, rows: array } $data
 	 */
-	private static function building_rows(bool $public_only): array {
+	private static function building_rows(): array {
 		$headers = [
 			'id', 'name', 'url', 'build_year', 'street', 'house_number', 'zip',
 			'city', 'province', 'country', 'building_type', 'building_type_icon',
@@ -319,7 +315,7 @@ class Catalogue_Export {
 			$notes_visible = self::text_visible($building, 'notes');
 			$description = self::translations('Building', (int) $building->id, 'description');
 			$notes = self::translations('Building', (int) $building->id, 'notes');
-			$show_address = $public_only === false || $address_visible === true;
+			$show_address = $address_visible === true;
 
 			$province_name = '';
 			if (!empty($building->province_id)) {
@@ -337,7 +333,7 @@ class Catalogue_Export {
 
 			$rows[] = [
 				'id' => (int) $building->id,
-				'name' => $public_only === true ? \Public_View::building_name($building) : $building->get_display_name(),
+				'name' => \Public_View::building_name($building),
 				'url' => \Public_View::site_url($building->get_public_path()),
 				'build_year' => (string) $building->build_year,
 				'street' => $show_address === true ? (string) $building->street : '',
@@ -352,12 +348,12 @@ class Catalogue_Export {
 				'longitude' => ($show_address === true && \Public_View::has_coordinates($building) === true) ? (string) $building->longitude : '',
 				'picture_id' => (int) $building->picture_id,
 				'address_visible' => $address_visible ? 1 : 0,
-				'description_en' => ($public_only === false || $description_visible === true) ? ($description['en'] ?? '') : '',
-				'description_nl' => ($public_only === false || $description_visible === true) ? ($description['nl'] ?? '') : '',
-				'description_fr' => ($public_only === false || $description_visible === true) ? ($description['fr'] ?? '') : '',
-				'notes_en' => ($public_only === false || $notes_visible === true) ? ($notes['en'] ?? '') : '',
-				'notes_nl' => ($public_only === false || $notes_visible === true) ? ($notes['nl'] ?? '') : '',
-				'notes_fr' => ($public_only === false || $notes_visible === true) ? ($notes['fr'] ?? '') : '',
+				'description_en' => $description_visible === true ? ($description['en'] ?? '') : '',
+				'description_nl' => $description_visible === true ? ($description['nl'] ?? '') : '',
+				'description_fr' => $description_visible === true ? ($description['fr'] ?? '') : '',
+				'notes_en' => $notes_visible === true ? ($notes['en'] ?? '') : '',
+				'notes_nl' => $notes_visible === true ? ($notes['nl'] ?? '') : '',
+				'notes_fr' => $notes_visible === true ? ($notes['fr'] ?? '') : '',
 				'description_visible' => $description_visible ? 1 : 0,
 				'notes_visible' => $notes_visible ? 1 : 0,
 				'created' => (string) $building->created,
@@ -372,10 +368,9 @@ class Catalogue_Export {
 	 * Build actor rows
 	 *
 	 * @access private
-	 * @param bool $public_only Apply public visibility rules
 	 * @return array{ headers: array, rows: array } $data
 	 */
-	private static function actor_rows(bool $public_only): array {
+	private static function actor_rows(): array {
 		$headers = [
 			'id', 'firstname', 'lastname', 'name', 'url', 'role', 'functionality',
 			'style', 'birth_date', 'death_date', 'picture_id',
@@ -407,12 +402,12 @@ class Catalogue_Export {
 				'birth_date' => (string) $actor->birth_date,
 				'death_date' => (string) $actor->death_date,
 				'picture_id' => (int) $actor->picture_id,
-				'description_en' => ($public_only === false || $description_visible === true) ? ($description['en'] ?? '') : '',
-				'description_nl' => ($public_only === false || $description_visible === true) ? ($description['nl'] ?? '') : '',
-				'description_fr' => ($public_only === false || $description_visible === true) ? ($description['fr'] ?? '') : '',
-				'notes_en' => ($public_only === false || $notes_visible === true) ? ($notes['en'] ?? '') : '',
-				'notes_nl' => ($public_only === false || $notes_visible === true) ? ($notes['nl'] ?? '') : '',
-				'notes_fr' => ($public_only === false || $notes_visible === true) ? ($notes['fr'] ?? '') : '',
+				'description_en' => $description_visible === true ? ($description['en'] ?? '') : '',
+				'description_nl' => $description_visible === true ? ($description['nl'] ?? '') : '',
+				'description_fr' => $description_visible === true ? ($description['fr'] ?? '') : '',
+				'notes_en' => $notes_visible === true ? ($notes['en'] ?? '') : '',
+				'notes_nl' => $notes_visible === true ? ($notes['nl'] ?? '') : '',
+				'notes_fr' => $notes_visible === true ? ($notes['fr'] ?? '') : '',
 				'description_visible' => $description_visible ? 1 : 0,
 				'notes_visible' => $notes_visible ? 1 : 0,
 				'created' => (string) $actor->created,
@@ -429,12 +424,11 @@ class Catalogue_Export {
 	 * @access private
 	 * @param string $dataset Dataset name
 	 * @param array $row Export row
-	 * @param bool $public_only Apply public visibility rules
 	 * @return array{ 0: float, 1: float }|null $coordinates Longitude, latitude
 	 */
-	private static function coordinates_for_row(string $dataset, array $row, bool $public_only): ?array {
+	private static function coordinates_for_row(string $dataset, array $row): ?array {
 		if ($dataset === 'building') {
-			if ($public_only === true && (int) ($row['address_visible'] ?? 0) !== 1) {
+			if ((int) ($row['address_visible'] ?? 0) !== 1) {
 				return null;
 			}
 
@@ -452,7 +446,7 @@ class Catalogue_Export {
 			} catch (\Exception $e) {
 				return null;
 			}
-			return self::coordinates_for_sgraffito($sgraffito, $public_only);
+			return self::coordinates_for_sgraffito($sgraffito);
 		}
 
 		try {
@@ -461,7 +455,7 @@ class Catalogue_Export {
 			return null;
 		}
 		foreach ($actor->get_sgraffiti() as $sgraffito) {
-			$coordinates = self::coordinates_for_sgraffito($sgraffito, $public_only);
+			$coordinates = self::coordinates_for_sgraffito($sgraffito);
 			if ($coordinates !== null) {
 				return $coordinates;
 			}
@@ -475,12 +469,11 @@ class Catalogue_Export {
 	 *
 	 * @access private
 	 * @param \Sgraffito $sgraffito Sgraffito
-	 * @param bool $public_only Apply public visibility rules
 	 * @return array{ 0: float, 1: float }|null $coordinates
 	 */
-	private static function coordinates_for_sgraffito(\Sgraffito $sgraffito, bool $public_only): ?array {
+	private static function coordinates_for_sgraffito(\Sgraffito $sgraffito): ?array {
 		foreach ($sgraffito->get_buildings() as $building) {
-			if ($public_only === true && (int) $building->address_visible !== 1) {
+			if (self::address_visible($building) === false) {
 				continue;
 			}
 			$coordinates = self::parse_coordinates((string) $building->longitude, (string) $building->latitude);

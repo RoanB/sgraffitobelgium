@@ -58,7 +58,7 @@ class Export extends \Skeleton\Application\Api\Endpoint {
 		}
 
 		try {
-			$result = \Catalogue_Export::export($dataset, $format, true);
+			$result = \Catalogue_Export::export($dataset, $format);
 		} catch (\InvalidArgumentException $e) {
 			$exception = new \Skeleton\Application\Api\Exception\Bad\Request();
 			$exception->set_errors([ 'dataset' => $e->getMessage() ]);

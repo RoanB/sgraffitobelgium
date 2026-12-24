@@ -758,3 +758,57 @@ msgstr ""
 
 msgid "Not available"
 msgstr ""
+
+msgid "API keys"
+msgstr ""
+
+msgid "API key"
+msgstr ""
+
+msgid "Add API key"
+msgstr ""
+
+msgid "Create API key"
+msgstr ""
+
+msgid "New API key"
+msgstr ""
+
+msgid "Edit API key"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Key prefix"
+msgstr ""
+
+msgid "The API remains open until the first API key is created."
+msgstr ""
+
+msgid "No API keys configured yet."
+msgstr ""
+
+msgid "The API key has been created successfully."
+msgstr ""
+
+msgid "The API key has been saved successfully."
+msgstr ""
+
+msgid "The API key has been regenerated."
+msgstr ""
+
+msgid "Copy this API key now"
+msgstr ""
+
+msgid "This key is shown only once and cannot be retrieved later."
+msgstr ""
+
+msgid "Regenerate key"
+msgstr ""
+
+msgid "Technical"
+msgstr ""
+
+msgid "Archived records and hidden content are not included."
+msgstr ""

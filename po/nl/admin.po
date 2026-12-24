@@ -758,3 +758,57 @@ msgstr "Dataset"
 
 msgid "Not available"
 msgstr "Niet beschikbaar"
+
+msgid "API keys"
+msgstr "API-sleutels"
+
+msgid "API key"
+msgstr "API-sleutel"
+
+msgid "Add API key"
+msgstr "API-sleutel toevoegen"
+
+msgid "Create API key"
+msgstr "API-sleutel aanmaken"
+
+msgid "New API key"
+msgstr "Nieuwe API-sleutel"
+
+msgid "Edit API key"
+msgstr "API-sleutel bewerken"
+
+msgid "Description"
+msgstr "Beschrijving"
+
+msgid "Key prefix"
+msgstr "Sleutelprefix"
+
+msgid "The API remains open until the first API key is created."
+msgstr "De API blijft open tot de eerste API-sleutel wordt aangemaakt."
+
+msgid "No API keys configured yet."
+msgstr "Nog geen API-sleutels geconfigureerd."
+
+msgid "The API key has been created successfully."
+msgstr "De API-sleutel is aangemaakt."
+
+msgid "The API key has been saved successfully."
+msgstr "De API-sleutel is bewaard."
+
+msgid "The API key has been regenerated."
+msgstr "De API-sleutel is opnieuw gegenereerd."
+
+msgid "Copy this API key now"
+msgstr "Kopieer deze API-sleutel nu"
+
+msgid "This key is shown only once and cannot be retrieved later."
+msgstr "Deze sleutel wordt maar één keer getoond en kan later niet meer worden opgehaald."
+
+msgid "Regenerate key"
+msgstr "Sleutel opnieuw genereren"
+
+msgid "Technical"
+msgstr "Technisch"
+
+msgid "Archived records and hidden content are not included."
+msgstr "Gearchiveerde records en verborgen inhoud zijn niet inbegrepen."

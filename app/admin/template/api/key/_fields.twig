@@ -1,0 +1,15 @@
+{% import '_default/macro.tabler.twig' as tabler %}
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Name" %}</label>
+	<div class="col">
+		<input type="text" name="api_key[name]" class="form-control{{ tabler.field_class(errors, 'name') }}" value="{{ api_key.name }}" maxlength="128" />
+		{{ tabler.field_error(errors, 'name') }}
+	</div>
+</div>
+<div class="mb-3 row">
+	<label class="col-3 col-form-label">{% trans "Description" %}</label>
+	<div class="col">
+		<textarea name="api_key[description]" class="form-control{{ tabler.field_class(errors, 'description') }}" rows="4">{{ api_key.description }}</textarea>
+		{{ tabler.field_error(errors, 'description') }}
+	</div>
+</div>
