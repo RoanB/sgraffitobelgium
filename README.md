@@ -35,6 +35,11 @@ a public read-only front application with search, detail pages and a map.
   language-mapped metadata, a PHP GD image server, CORS, a favicon endpoint
   and the same visibility rules as the public front. See
   [docs/iiif-app.md](docs/iiif-app.md).
+- Admin export module under `/admin/export` for CSV, Excel (XLS), GeoJSON and
+  JSON-LD downloads. See [docs/export-and-api.md](docs/export-and-api.md).
+- Public OpenAPI 3 application under `/api` with Swagger UI, optional API keys
+  and starter JSON-LD and GeoJSON export endpoints. See
+  [docs/export-and-api.md](docs/export-and-api.md).
 
 ## Requirements
 
@@ -91,7 +96,12 @@ rm -rf tmp/twig/*
 | IIIF | `/iiif/` | IIIF Image API 3 (level 2) and Presentation API 3 endpoints |
 | IIIF | `/iiif/collection/all` | Root IIIF collection |
 | IIIF | `/iiif/picture/<id>/info.json` | IIIF image information |
+| API | `/api` | Swagger UI for the OpenAPI 3 export API |
+| API | `/api/openapi.json` | Generated OpenAPI specification |
+| API | `/api/export/jsonld` | Public JSON-LD export |
+| API | `/api/export/geojson` | Public GeoJSON export |
 | Admin | `/admin` | Editorial management (login required) |
+| Admin | `/admin/export` | CSV, XLS, GeoJSON and JSON-LD exports |
 
 Old detail routes such as `/building/detail?id=5` remain accepted and redirect
 permanently to the canonical `id-slug` route.
@@ -135,9 +145,11 @@ endpoint and implementation details are in [docs/iiif-app.md](docs/iiif-app.md).
 | `app/admin/module/` | Admin controllers |
 | `app/admin/template/` | Admin Twig templates |
 | `app/iiif/module/` | IIIF controllers for manifests, collections, canvases, annotations and images |
+| `app/api/` | OpenAPI 3 export application with Swagger UI and export endpoints |
 | `lib/model/` | Skeleton models for sgraffiti, buildings, actors and taxonomy |
 | `lib/base/` | Shared helpers such as `Public_View`, validation, utilities and the IIIF service, image and presentation classes |
 | `lib/base/Iiif/` | IIIF URL, parameter parsing, GD image processing and presentation helpers |
+| `lib/base/Catalogue/` | Shared catalogue export and export response components |
 | `migration/` | Versioned database migrations and migration assets |
 | `po/` | Dutch, English and French translations for front and admin |
 | `tests/` | PHPUnit unit tests |
@@ -198,6 +210,8 @@ migrations and clear `tmp/twig/*` after template changes. See
   admin workflows.
 - [docs/iiif-app.md](docs/iiif-app.md): IIIF endpoints, implementation and
   validators.
+- [docs/export-and-api.md](docs/export-and-api.md): admin export module,
+  OpenAPI application and API keys.
 - [DEPLOY.md](DEPLOY.md): deployment guide.
 
 No credentials or secret values are stored in documentation. Local database

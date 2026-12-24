@@ -33,6 +33,7 @@ three Skeleton applications sharing one codebase, database and file store:
 | Front | `app/front` | `/` | `sgraffitobelgium.buysse.io` | Public read-only catalogue |
 | Admin | `app/admin` | `/admin` | `sgraffitobelgium.buysse.io` | Private editorial management |
 | IIIF | `app/iiif` | `/iiif` | `sgraffitobelgium.buysse.io` | IIIF Image API 3 and Presentation API 3 |
+| API | `app/api` | `/api` | `sgraffitobelgium.buysse.io` | OpenAPI 3 export API and Swagger UI |
 
 Skeleton selects the application from hostname and longest matching base URI.
 All requests enter through the webroot `handler.php`. Views use Twig; shared
@@ -46,8 +47,10 @@ in `lib/model`; the database is MySQL/MariaDB managed by numbered migrations.
 | `app/front/` | Public application: controllers in `module/`, Twig views in `template/`, CSS/JS/font/image assets in `media/` |
 | `app/admin/` | Admin application: controllers in `module/`, Twig views in `template/`, Tabler/Bootstrap assets in `media/` |
 | `app/iiif/` | IIIF application: routes, CORS event and JSON controllers |
+| `app/api/` | OpenAPI application: routes, component, endpoint, event, exception and security classes |
 | `lib/base/` | Shared helper classes and `Bootstrap.php` |
 | `lib/base/Iiif/` | `Iiif_Service`, `Iiif_Image` and `Iiif_Presentation` helpers |
+| `lib/base/Catalogue/` | `Catalogue_Export` and export response component helpers |
 | `lib/model/` | Skeleton models and model relation helpers |
 | `migration/` | Versioned database migrations and picture seed assets |
 | `po/` | Interface translations for English, Dutch and French |
@@ -112,6 +115,7 @@ module namespace mapping.
 | `/admin/picture/attach` | `Picture\Attach` | Attach a gallery picture to sgraffito, building or actor |
 | `/admin/picture/remove` | `Picture\Remove` | Remove a gallery link without deleting the file |
 | `/admin/picture/show` | `Picture\Show` | Serve a picture derivative in the admin |
+| `/admin/export` | `Export` | Download CSV, XLS, GeoJSON and JSON-LD exports |
 
 List modules use the Skeleton pager with sticky filters, typed filters from
 `List_Filter`, sorting, and free-text search. Delete modules only accept POST
@@ -140,6 +144,24 @@ and archive records instead of removing rows. All admin POSTs require CSRF.
 with `.jpg` or `.png` are handled by IIIF routes instead of Skeleton's static
 media handler. Full details, including upscaling rules, `pct:` path handling,
 caching, validation and limitations, are in `docs/iiif-app.md`.
+
+### API application (`/api`)
+
+The OpenAPI 3 application is mounted under `/api` and uses
+`tigron/skeleton-application-api`. The Swagger UI is served at `/api` and the
+generated specification at `/api/openapi.json`.
+
+| Endpoint | Purpose |
+|---|---|
+| `/api/export/jsonld` | Public catalogue export as JSON-LD (`dataset` query optional) |
+| `/api/export/geojson` | Public catalogue export as GeoJSON (`dataset` query optional) |
+
+Datasets are `all` (default), `sgraffito`, `building` and `actor`. Public
+visibility rules apply. API keys are configured in application config under
+`api_keys` as key => `name` and `description`; when no keys are configured the
+starter API stays open, and when keys exist the `X-Api-Key` header or
+`api_key` query parameter is required. Details are in
+`docs/export-and-api.md`.
 
 ## 4. Database schema
 
@@ -261,6 +283,8 @@ All catalogue models use Skeleton object traits (`Model`, `Get`, `Save`,
 | `Iiif_Service` | IIIF URLs, info.json builder, sizes/tiles, region/size/rotation/quality/format parsing and upscaling rules |
 | `Iiif_Image` | GD image open, EXIF orientation, crop, resize, mirror, rotate, grayscale/bitonal conversion and encoding |
 | `Iiif_Presentation` | Manifest, collection, canvas, annotation page and annotation generation with language maps and visibility checks |
+| `Catalogue_Export` | Shared CSV, XLS, JSON-LD and GeoJSON export helper for admin downloads and API exports |
+| `Catalogue_Export_Response` | Shared OpenAPI response component for export documents |
 
 ## 7. Front application details
 
@@ -439,7 +463,9 @@ php util/bin/skeleton migrate:up
 - `config/environment.php` credentials are not reproduced anywhere in this
   repository's documentation or tests. Keep any new secret (mail credentials,
   API keys, Sentry DSN) in environment config or hosting secrets, never in
-  docs, templates, migration seed data or git.
+  docs, templates, migration seed data or git. API client keys are configured
+  under `api_keys` with a `name` and `description`; the key value is the array
+  key or a `key` field.
 - `store/` and `tmp/` are runtime directories and must not be committed or
   synced from a developer machine. `app/front/media/doc/robots.txt` is
   git-ignored and deployment-specific.
@@ -530,6 +556,11 @@ node --check app/front/media/javascript/<file>.js
   API) are documented in `docs/iiif-app.md`. The Image API validator must use
   its own 1000x1000 test image; all 31 level 2 checks pass with it, and the
   Presentation validator accepts the root collection and manifests.
+- Admin export downloads and the OpenAPI endpoints are documented in
+  `docs/export-and-api.md`. `Catalogue_Export` was checked for CSV, XLS,
+  JSON-LD and GeoJSON output; `/api`, `/api/openapi.json`,
+  `/api/export/jsonld` and `/api/export/geojson` were checked live, including
+  API key rejection and acceptance when a temporary key was configured.
 
 ## 17. Deployment
 
@@ -577,6 +608,10 @@ The local webroot `.htaccess` sends everything except `documentation/` to
 - **Mail:** password recovery depends on the shared host's PHP `mail()` and
   sender SPF/DKIM configuration; if mail delivery is unavailable, reset links
   need an alternative transport.
+- **API starter:** the OpenAPI application currently exposes only JSON-LD and
+  GeoJSON exports. OAI-PMH, per-resource endpoints and further API formats are
+  not implemented yet. The starter API remains open while no API keys are
+  configured.
 
 ## 19. Documentation index
 
@@ -585,6 +620,8 @@ The local webroot `.htaccess` sends everything except `documentation/` to
 - `docs/public-front.md`: public front routes, search, map, SEO and theme.
 - `docs/admin-galleries-visibility-search.md`: editorial admin workflows.
 - `docs/iiif-app.md`: IIIF endpoints, implementation, validation and limits.
+- `docs/export-and-api.md`: admin export module, OpenAPI application, export
+  formats and API keys.
 - `DEPLOY.md`: shared-hosting deployment steps and production checklist.
 - `spec/spec-design-admin-galleries-visibility-search.md`: detailed visibility,
   gallery, search, validation and archive requirements.
